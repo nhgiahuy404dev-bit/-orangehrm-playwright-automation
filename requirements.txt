@@ -1,0 +1,5 @@
+pytest>=7.4.0
+playwright>=1.40.0
+pytest-playwright>=0.4.3
+pytest-bdd>=6.1.1
+allure-pytest>=2.13.2
