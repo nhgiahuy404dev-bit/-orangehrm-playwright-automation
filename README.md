@@ -1,3 +1,3 @@
 # OrangeHRM Playwright Test Automation
-
-Automated test suite for OrangeHRM Demo login and auth flows.
+Branch: feature/REQ-AUTH-001-orangehrm-login-automation
+Suite: Authentication & Login
