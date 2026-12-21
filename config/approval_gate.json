@@ -1,0 +1,23 @@
+{
+  "gate_name": "MODEL_01_TO_MODEL_02_HANDOVER",
+  "approval_required": true,
+  "required_question_vi": "Bạn muốn chọn những Test Case ID nào để chuyển sang giai đoạn Automation?",
+  "handover_package_fields": [
+    "request_summary",
+    "project_information",
+    "target_website",
+    "testing_scope",
+    "requirements",
+    "acceptance_criteria",
+    "website_analysis",
+    "test_scenarios",
+    "complete_test_cases",
+    "approved_test_case_ids",
+    "automation_candidate_assessment",
+    "test_data_requirements",
+    "preconditions",
+    "known_risks",
+    "source_references",
+    "user_approval_status"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "default_target": {
+    "application_name": "OrangeHRM Demo",
+    "login_url": "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
+    "default_module": "Login",
+    "environment_type": "Public Demo"
+  },
+  "safety_constraints": {
+    "is_public_demo": true,
+    "allow_brute_force": false,
+    "allow_load_testing": false,
+    "allow_destructive_actions": false,
+    "store_credentials_in_logs": false,
+    "mask_sensitive_data": true
+  },
+  "browser_exploration": {
+    "page_load_timeout_ms": 30000,
+    "element_wait_timeout_ms": 10000,
+    "capture_screenshots": true,
+    "headless": true
+  }
+}

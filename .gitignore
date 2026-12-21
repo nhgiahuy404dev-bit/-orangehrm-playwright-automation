@@ -1,0 +1,9 @@
+.env
+workspace/.librechat_profile/
+workspace/workflow_state/
+workspace/reports/
+workspace/test_cases/
+test-results/
+playwright-report/
+__pycache__/
+*.pyc

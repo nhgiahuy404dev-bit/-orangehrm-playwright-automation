@@ -1,0 +1,139 @@
+{
+  "project": {
+    "name": "AI QA Agent System",
+    "root_directory": "D:\\Workspace\\AI_Agents",
+    "version": "1.0.0"
+  },
+  "agent": {
+    "id": "MODEL_01",
+    "name": "QA Request Analyzer",
+    "role": "QA Analyst",
+    "stage": 1,
+    "next_agent": "MODEL_02_AUTOMATION_ENGINEER",
+    "provider": "librechat",
+    "librechat_agent_id": "agent_a7iXK6kKUKH3hl0F6g9MI",
+    "librechat_base_url": "https://ai.bado.vn",
+    "instructions": {
+      "vi": "instructions/instruction_01.md"
+    },
+    "default_prompt": "prompts/agent_01.md"
+  },
+  "behavior_rules": {
+    "communication_language": "vi",
+    "technical_terms_language": "en",
+    "principle": "ANALYZE_FIRST_ASK_ONLY_WHEN_NECESSARY",
+    "max_questions_per_turn": 1,
+    "require_user_approval_gate": true,
+    "auto_approve_test_cases": false,
+    "allow_code_implementation": false,
+    "allow_test_execution": false
+  },
+  "workspace_paths": {
+    "requests": "workspace",
+    "reports": "reports",
+    "logs": "logs",
+    "prompts": "prompts",
+    "config": "config"
+  },
+  "librechat_agents": {
+    "base_url": "https://ai.bado.vn",
+    "auth_mode": "browser_session",
+    "MODEL_01": "agent_a7iXK6kKUKH3hl0F6g9MI",
+    "MODEL_02": "agent_CNkYmRYfUPAlM6JUUBASQ",
+    "MODEL_03": "agent_HJzIwEHjHPVwh-bdIQgbO",
+    "MODEL_04": "agent_mY45PzJNjbuZeFg4uqV7y",
+    "MODEL_05": "agent_mM1etSk7gwY38m51Umz5o"
+  },
+  "librechat_agent_names": {
+    "MODEL_01": "QA REQUEST ANALYZER",
+    "MODEL_02": "GITHUB & AUTOMATION WORKFLOW MANAGER",
+    "MODEL_03": "PLAYWRIGHT AUTOMATION ENGINEER & TEST EXECUTION AGENT",
+    "MODEL_04": "CODE REVIEWER & RELEASE MANAGER",
+    "MODEL_05": "QA ORCHESTRATOR & WORKFLOW CONTROLLER"
+  },
+  "model_05_orchestration": {
+    "controller_model": "MODEL_05",
+    "use_single_agent_for_all_stages": true,
+    "single_agent_model_id": "MODEL_05",
+    "pipeline_order": [
+      "MODEL_01",
+      "MODEL_02",
+      "MODEL_03",
+      "MODEL_02_PUBLISH",
+      "MODEL_04"
+    ],
+    "require_read_step_after_each_model": true,
+    "run_final_summary_on_pause_or_block": true,
+    "run_artifacts_directory": "workspace/reports/model_runs",
+    "max_prompt_chars": 60000,
+    "max_output_chars_per_model_in_handover": 8000,
+    "stage_gates": {
+      "MODEL_01": {
+        "gate": "GATE_1_TEST_CASES",
+        "question": "Bạn có duyệt bộ Test Case của Model 01 để chuyển sang Model 02 không?"
+      },
+      "MODEL_02": {
+        "gate": "GATE_2_REPOSITORY",
+        "question": "Bạn có xác nhận kế hoạch Git của Model 02 để chuyển sang Model 03 (Playwright) không?"
+      },
+      "MODEL_03": {
+        "gate": "GATE_3_TEST_RESULTS",
+        "question": "Bạn có xác nhận kết quả Playwright của Model 03 để quay lại Model 02 (Commit, Push & PR) không?"
+      },
+      "MODEL_02_PUBLISH": {
+        "gate": "GATE_4_COMMIT_AND_PR",
+        "question": "Bạn có duyệt kết quả Commit, Push và Pull Request của Model 02 để chuyển sang Model 04 (Review & Approval) không?"
+      },
+      "MODEL_04": {
+        "gate": "GATE_6_MERGE",
+        "question": "Bạn có ủy quyền merge thay đổi sau review của Model 04 không?"
+      }
+    },
+    "required_keywords_by_model": {
+      "MODEL_01": ["test", "tc", "scenario", "scope"],
+      "MODEL_02": ["git", "branch", "commit", "status"],
+      "MODEL_03": ["playwright", "pytest", "result", "evidence"],
+      "MODEL_02_PUBLISH": ["commit", "push", "pr", "branch"],
+      "MODEL_04": ["review", "severity", "approval", "merge"]
+    }
+  },
+  "model_03_project": {
+    "root": ".",
+    "test_plan": "workspace/test_cases/model01_orangehrm_login.md",
+    "source_files": [
+      "pages/orangehrm_login.py",
+      "tests/conftest.py",
+      "tests/test_orangehrm_login.py",
+      "tests/test_project_config.py",
+      "requirements.txt"
+    ],
+    "test_files": [
+      "tests/test_project_config.py",
+      "tests/test_orangehrm_login.py"
+    ],
+    "evidence_directory": "workspace/evidence",
+    "report_directory": "workspace/reports"
+  },
+  "test_design": {
+    "priority_levels": [
+      "Critical",
+      "High",
+      "Medium",
+      "Low"
+    ],
+    "test_types": [
+      "Functional",
+      "UI",
+      "Validation",
+      "Security",
+      "Integration",
+      "Regression",
+      "Boundary"
+    ],
+    "automation_candidate_statuses": [
+      "Yes",
+      "No",
+      "Needs Review"
+    ]
+  }
+}
