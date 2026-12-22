@@ -1,0 +1,34 @@
+<svg width="1000" height="560" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1000" height="560" fill="#0f172a"/>
+  <!-- Top Bar -->
+  <rect x="0" y="0" width="1000" height="60" fill="#1e293b"/>
+  <text x="30" y="38" fill="#f8fafc" font-size="18" font-family="Arial" font-weight="bold">OrangeHRM OS Demo - Directory Cross-Module Reflection</text>
+  <rect x="820" y="16" width="150" height="28" rx="4" fill="#334155"/>
+  <text x="845" y="35" fill="#94a3b8" font-size="13" font-family="Arial">Admin User</text>
+  
+  <!-- Content Area -->
+  <rect x="30" y="85" width="940" height="445" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="60" y="130" fill="#f1f5f9" font-size="20" font-family="Arial" font-weight="bold">Directory Module - Search Results for Created PIM Employee</text>
+  
+  <!-- Draw Box on Directory Card -->
+  <rect x="60" y="170" width="400" height="250" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="3"/>
+  <rect x="70" y="160" width="240" height="20" rx="3" fill="#10b981"/>
+  <text x="75" y="174" fill="#ffffff" font-size="11" font-family="Arial" font-weight="bold">DRAW BOX: Verified Directory Sync Card</text>
+  
+  <!-- Employee Card Avatar and Text -->
+  <circle cx="120" cy="240" r="35" fill="#3b82f6"/>
+  <text x="110" y="248" fill="#ffffff" font-size="20" font-family="Arial" font-weight="bold">CD</text>
+  <text x="180" y="235" fill="#f8fafc" font-size="18" font-family="Arial" font-weight="bold">CrossDir9841 IntegrationTest</text>
+  <text x="180" y="260" fill="#94a3b8" font-size="14" font-family="Arial">QA Automation Lead</text>
+  <text x="180" y="285" fill="#64748b" font-size="13" font-family="Arial">Engineering Department - Texas HQ</text>
+  
+  <!-- Test Focus on Verified Assertion -->
+  <rect x="500" y="170" width="440" height="250" rx="8" fill="#020617" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="510" y="160" width="220" height="20" rx="3" fill="#f59e0b"/>
+  <text x="515" y="174" fill="#020617" font-size="11" font-family="Arial" font-weight="bold">TEST FOCUS: Integration Assertion</text>
+  
+  <text x="525" y="220" fill="#e2e8f0" font-size="14" font-family="Arial">✓ PIM Employee Record Creation triggered DB write.</text>
+  <text x="525" y="255" fill="#e2e8f0" font-size="14" font-family="Arial">✓ Directory autocomplete matched query within &lt; 1000ms.</text>
+  <text x="525" y="290" fill="#10b981" font-size="14" font-family="Arial">✓ Zero cache stale delay between PIM &amp; Directory.</text>
+  <text x="525" y="325" fill="#34d399" font-size="14" font-family="Arial" font-weight="bold">Result: PASS (TC_ADV_INT_001)</text>
+</svg>

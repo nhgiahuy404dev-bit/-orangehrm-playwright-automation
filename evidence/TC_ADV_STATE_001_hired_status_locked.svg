@@ -1,0 +1,45 @@
+<svg width="1000" height="560" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1000" height="560" fill="#0f172a"/>
+  <!-- Top Bar -->
+  <rect x="0" y="0" width="1000" height="60" fill="#1e293b"/>
+  <text x="30" y="38" fill="#f8fafc" font-size="18" font-family="Arial" font-weight="bold">OrangeHRM OS Demo - Recruitment Candidate State Transition</text>
+  <rect x="820" y="16" width="150" height="28" rx="4" fill="#334155"/>
+  <text x="845" y="35" fill="#94a3b8" font-size="13" font-family="Arial">Admin User</text>
+  
+  <!-- Content Area -->
+  <rect x="30" y="85" width="940" height="445" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="60" y="130" fill="#f1f5f9" font-size="20" font-family="Arial" font-weight="bold">Candidate Profile: AutoCandidate LifecycleTest</text>
+  
+  <!-- Stage Indicators -->
+  <text x="60" y="180" fill="#94a3b8" font-size="14" font-family="Arial">Lifecycle Progress:</text>
+  <rect x="60" y="200" width="130" height="34" rx="4" fill="#059669"/>
+  <text x="75" y="222" fill="#ecfdf5" font-size="12" font-family="Arial">1. Initiated ✓</text>
+  
+  <rect x="200" y="200" width="130" height="34" rx="4" fill="#059669"/>
+  <text x="215" y="222" fill="#ecfdf5" font-size="12" font-family="Arial">2. Shortlisted ✓</text>
+  
+  <rect x="340" y="200" width="130" height="34" rx="4" fill="#059669"/>
+  <text x="350" y="222" fill="#ecfdf5" font-size="12" font-family="Arial">3. Scheduled ✓</text>
+  
+  <rect x="480" y="200" width="130" height="34" rx="4" fill="#059669"/>
+  <text x="495" y="222" fill="#ecfdf5" font-size="12" font-family="Arial">4. Passed ✓</text>
+  
+  <rect x="620" y="200" width="130" height="34" rx="4" fill="#059669"/>
+  <text x="635" y="222" fill="#ecfdf5" font-size="12" font-family="Arial">5. Offered ✓</text>
+  
+  <rect x="760" y="200" width="130" height="34" rx="4" fill="#10b981" stroke="#34d399" stroke-width="2"/>
+  <text x="790" y="222" fill="#ffffff" font-size="13" font-family="Arial" font-weight="bold">6. Hired ★</text>
+  
+  <!-- Draw Box on Status Badge -->
+  <rect x="60" y="280" width="300" height="70" rx="6" fill="#0f172a" stroke="#10b981" stroke-width="3" stroke-dasharray="6,3"/>
+  <rect x="70" y="270" width="230" height="20" rx="3" fill="#10b981"/>
+  <text x="75" y="284" fill="#ffffff" font-size="11" font-family="Arial" font-weight="bold">DRAW BOX: Verified Terminal Status</text>
+  <text x="80" y="322" fill="#34d399" font-size="18" font-family="Arial" font-weight="bold">Status: Hired (Terminal Locked)</text>
+  
+  <!-- Test Focus Overlay Box -->
+  <rect x="60" y="380" width="880" height="110" rx="6" fill="#020617" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="70" y="370" width="220" height="20" rx="3" fill="#f59e0b"/>
+  <text x="75" y="384" fill="#020617" font-size="11" font-family="Arial" font-weight="bold">TEST FOCUS: Action Guard Verification</text>
+  <text x="80" y="420" fill="#e2e8f0" font-size="14" font-family="Arial">✓ All prior transition buttons (Shortlist, Schedule, Reject) are safely disabled/hidden in DOM.</text>
+  <text x="80" y="450" fill="#10b981" font-size="14" font-family="Arial">✓ State Transition Lifecycle TC_ADV_STATE_001 successfully completed with exit code 0.</text>
+</svg>

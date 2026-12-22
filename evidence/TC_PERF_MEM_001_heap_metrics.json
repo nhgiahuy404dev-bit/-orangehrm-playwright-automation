@@ -1,0 +1,16 @@
+{
+  "initial": {
+    "js_heap_used_mb": 10.07,
+    "js_heap_total_mb": 11.16,
+    "nodes_count": 747,
+    "event_listeners_count": 47
+  },
+  "final": {
+    "js_heap_used_mb": 10.14,
+    "js_heap_total_mb": 10.66,
+    "nodes_count": 802,
+    "event_listeners_count": 76
+  },
+  "delta_mb": 0.07,
+  "growth_rate_pct": 0.7
+}

@@ -1,0 +1,50 @@
+name: Playwright Performance & Reliability Tests
+
+on:
+  push:
+    branches:
+      - 'feature/**'
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Run Playwright on Real Browser (GitHub Runner)
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install Playwright Chromium with System Dependencies
+        run: |
+          playwright install chromium --with-deps
+
+      - name: Run Tests on Real Browser & Capture Real PNG Evidence
+        run: |
+          mkdir -p evidence
+          pytest tests/test_perf_vitals.py tests/test_perf_network_resilience.py tests/test_perf_memory_endurance.py -v -s --junitxml=evidence/results_perf.xml
+
+      - name: Upload Real PNG Screenshots & Metrics Artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-real-png-evidence
+          path: |
+            evidence/
+          retention-days: 14
