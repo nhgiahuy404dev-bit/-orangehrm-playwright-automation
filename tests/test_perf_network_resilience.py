@@ -14,10 +14,11 @@ def test_tc_perf_net_001_offline_graceful_degradation(page: Page):
     os.makedirs("evidence", exist_ok=True)
     perf = PerformanceMetricsCollector(page)
     
-    login = LoginPage(page)
-    login.open()
-    login.login("Admin", "admin123")
-    page.wait_for_url("**/dashboard/index**")
+    if "dashboard" not in page.url:
+        login = LoginPage(page)
+        login.open()
+        login.login("Admin", "admin123")
+        page.wait_for_url("**/dashboard/index**", timeout=15000)
     
     print("\n[NET_STEP 1] Đi vào form thêm Job Title...")
     page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveJobTitle")
@@ -49,9 +50,11 @@ def test_tc_perf_net_001_offline_graceful_degradation(page: Page):
 def test_tc_perf_net_002_network_recovery_and_retry(page: Page):
     """TC_PERF_NET_002: Kiểm tra khôi phục và gửi lại request sau khi có mạng trở lại."""
     perf = PerformanceMetricsCollector(page)
-    login = LoginPage(page)
-    login.open()
-    login.login("Admin", "admin123")
+    if "dashboard" not in page.url and "admin" not in page.url:
+        login = LoginPage(page)
+        login.open()
+        login.login("Admin", "admin123")
+        page.wait_for_url("**/dashboard/index**", timeout=15000)
     
     page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewSystemUsers")
     search_input = page.locator(".oxd-form-row input.oxd-input").first
