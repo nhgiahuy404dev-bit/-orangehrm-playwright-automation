@@ -10,7 +10,8 @@ BASE_URL = "https://opensource-demo.orangehrmlive.com"
 @pytest.fixture(scope="session")
 def browser_context():
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
+        # BẬT HEADED MODE ĐỂ HIỂN THỊ TRÌNH DUYỆT THẬT TRỰC QUAN TRÊN MÀN HÌNH
+        browser = p.chromium.launch(headless=False, slow_mo=500)
         context = browser.new_context(
             viewport={"width": 1366, "height": 768},
             base_url=BASE_URL
