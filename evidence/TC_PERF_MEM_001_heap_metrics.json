@@ -1,16 +1,16 @@
 {
   "initial": {
-    "js_heap_used_mb": 10.38,
+    "js_heap_used_mb": 10.42,
     "js_heap_total_mb": 11.41,
-    "nodes_count": 798,
-    "event_listeners_count": 52
+    "nodes_count": 782,
+    "event_listeners_count": 50
   },
   "final": {
-    "js_heap_used_mb": 10.07,
-    "js_heap_total_mb": 10.91,
-    "nodes_count": 756,
-    "event_listeners_count": 68
+    "js_heap_used_mb": 10.14,
+    "js_heap_total_mb": 11.66,
+    "nodes_count": 802,
+    "event_listeners_count": 76
   },
-  "delta_mb": -0.31,
-  "growth_rate_pct": -2.99
+  "delta_mb": -0.28,
+  "growth_rate_pct": -2.69
 }

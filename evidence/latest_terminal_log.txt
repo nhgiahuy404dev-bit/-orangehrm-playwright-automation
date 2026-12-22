@@ -1,0 +1,78 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.12.10', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.1.1', 'pluggy': '1.6.0'}, 'Plugins': {'allure-pytest': '2.16.0', 'anyio': '4.16.0', 'langsmith': '0.18.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0'}, 'JAVA_HOME': 'C:\\Program Files\\Java\\jdk-22.0.1'}
+rootdir: D:\Workspace\AI_Agents
+configfile: pytest.ini
+plugins: allure-pytest-2.16.0, anyio-4.16.0, langsmith-0.18.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0
+collecting ... collected 5 items
+
+tests/test_perf_vitals.py::test_tc_perf_vitals_001_dashboard_baseline[chromium] 
+[PERF_STEP 1] Authenticating and loading Dashboard...
+[PERF_STEP 2] Extracting Web Vitals metrics...
+Metrics TTFB: 464 ms
+Metrics FCP:  1788 ms
+Metrics DOM Content Loaded: 1190 ms
+Metrics DOM Nodes: 371 nodes
+Metrics JS Heap Used: 19.11 MB
+REAL PNG EVIDENCE SAVED: evidence/TC_PERF_VITALS_001_dashboard_vitals.png
+PASSED
+tests/test_perf_vitals.py::test_tc_perf_vitals_002_pim_table_rendering[chromium] 
+[PERF_STEP] Navigating to PIM Employee List...
+Metrics PIM Render Duration: -380.2 ms
+REAL PNG EVIDENCE SAVED: evidence/TC_PERF_VITALS_002_pim_table_rendered.png
+PASSED
+tests/test_perf_network_resilience.py::test_tc_perf_net_001_offline_graceful_degradation[chromium] 
+[NET_STEP 1] Navigating to Add Job Title form...
+[NET_STEP 2] Emulating complete network disconnection (Offline Mode)...
+[NET_STEP 3] Clicking submit while offline...
+Form data preserved successfully while offline.
+REAL PNG EVIDENCE SAVED: evidence/TC_PERF_NET_001_offline_input_preserved.png
+PASSED
+tests/test_perf_network_resilience.py::test_tc_perf_net_002_network_recovery_and_retry[chromium] 
+[NET_STEP] Disconnecting network -> click search -> reconnect -> retry search...
+REAL PNG EVIDENCE SAVED: evidence/TC_PERF_NET_002_network_recovered.png
+PASSED
+tests/test_perf_memory_endurance.py::test_tc_perf_mem_001_heap_growth_across_navigations[chromium] 
+[MEM_STEP 1] Forcing Garbage Collection and measuring baseline JS Heap...
+Baseline JS Heap: 10.42 MB (DOM Nodes: 782)
+[MEM_STEP 2] Performing 10 consecutive module navigations...
+   Cycle 3/10 | Heap: 13.44 MB | Nodes: 782
+   Cycle 6/10 | Heap: 41.21 MB | Nodes: 7427
+   Cycle 9/10 | Heap: 14.52 MB | Nodes: 4052
+[MEM_STEP 3] Forcing final Garbage Collection and recording metrics...
+============================================================
+JS HEAP MEMORY ENDURANCE RESULTS:
+   - Initial: 10.42 MB
+   - Final: 10.14 MB
+   - Delta: -0.28 MB (-2.69%)
+============================================================
+REAL PNG EVIDENCE SAVED: evidence/TC_PERF_MEM_001_memory_endurance.png
+PASSED
+
+============================== warnings summary ===============================
+tests\test_perf_vitals.py:23
+tests\test_perf_vitals.py:23
+  D:\Workspace\AI_Agents\tests\test_perf_vitals.py:23: PytestUnknownMarkWarning: Unknown pytest.mark.performance - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.performance
+
+tests\test_perf_vitals.py:57
+tests\test_perf_vitals.py:57
+  D:\Workspace\AI_Agents\tests\test_perf_vitals.py:57: PytestUnknownMarkWarning: Unknown pytest.mark.performance - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.performance
+
+tests\test_perf_network_resilience.py:12
+  D:\Workspace\AI_Agents\tests\test_perf_network_resilience.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.reliability - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.reliability
+
+tests\test_perf_network_resilience.py:44
+  D:\Workspace\AI_Agents\tests\test_perf_network_resilience.py:44: PytestUnknownMarkWarning: Unknown pytest.mark.reliability - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.reliability
+
+tests\test_perf_memory_endurance.py:12
+  D:\Workspace\AI_Agents\tests\test_perf_memory_endurance.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.endurance - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.endurance
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+---- generated xml file: D:\Workspace\AI_Agents\evidence\results_perf.xml -----
+================== 5 passed, 7 warnings in 73.37s (0:01:13) ===================

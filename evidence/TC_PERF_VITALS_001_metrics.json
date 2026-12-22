@@ -1,15 +1,15 @@
 {
   "vitals": {
-    "ttfb_ms": 472,
-    "fcp_ms": 1844,
-    "dom_content_loaded_ms": 1194,
-    "load_event_ms": 1196,
-    "dom_nodes_count": 383
+    "ttfb_ms": 464,
+    "fcp_ms": 1788,
+    "dom_content_loaded_ms": 1190,
+    "load_event_ms": 1191,
+    "dom_nodes_count": 371
   },
   "memory": {
-    "js_heap_used_mb": 23.07,
-    "js_heap_total_mb": 33.04,
-    "nodes_count": 1131,
-    "event_listeners_count": 130
+    "js_heap_used_mb": 19.11,
+    "js_heap_total_mb": 33.54,
+    "nodes_count": 1115,
+    "event_listeners_count": 128
   }
 }
