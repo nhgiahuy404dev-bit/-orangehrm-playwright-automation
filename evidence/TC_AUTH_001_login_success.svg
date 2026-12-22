@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-opacity="0.15" />
+    </filter>
+    <filter id="glow-red" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#E11D48" flood-opacity="0.8" />
+    </filter>
+    <filter id="glow-green" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#10B981" flood-opacity="0.8" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="700" fill="#F3F4F6" />
+
+  <!-- Top bar -->
+  <rect width="1200" height="50" fill="#1E293B" />
+  <circle cx="25" cy="25" r="7" fill="#EF4444" />
+  <circle cx="45" cy="25" r="7" fill="#F59E0B" />
+  <circle cx="65" cy="25" r="7" fill="#10B981" />
+  <text x="100" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#94A3B8">
+    Playwright Headed Test Execution &amp; Visual Evidence — TC_AUTH_001
+  </text>
+  <rect x="1050" y="12" width="120" height="26" rx="13" fill="#10B981" />
+  <text x="1110" y="29" font-family="sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">STATUS: PASS</text>
+
+  <!-- Split Screen: Left brand, Right login card -->
+  <rect x="100" y="90" width="1000" height="560" rx="16" fill="#FFFFFF" filter="url(#shadow)" />
+
+  <!-- Left illustration banner -->
+  <rect x="100" y="90" width="450" height="560" rx="16" fill="#FF7B1A" />
+  <text x="325" y="330" font-family="sans-serif" font-size="36" font-weight="bold" fill="#FFFFFF" text-anchor="middle">OrangeHRM</text>
+  <text x="325" y="370" font-family="sans-serif" font-size="16" fill="#FFE2CC" text-anchor="middle">Open Source HR Software Demo</text>
+  <text x="325" y="420" font-family="monospace" font-size="13" fill="#FFFFFF" text-anchor="middle">https://opensource-demo.orangehrmlive.com</text>
+
+  <!-- Right Form Container -->
+  <text x="600" y="160" font-family="sans-serif" font-size="24" font-weight="bold" fill="#1E293B">Login</text>
+  <text x="600" y="190" font-family="sans-serif" font-size="13" fill="#64748B">Use default credentials to authenticate</text>
+
+  <!-- Username Label & Input with Draw Box (Crimson) -->
+  <text x="600" y="235" font-family="sans-serif" font-size="14" font-weight="600" fill="#334155">Username</text>
+  <rect x="600" y="248" width="440" height="48" rx="8" fill="#FFFFFF" stroke="#E11D48" stroke-width="3" filter="url(#glow-red)" />
+  <text x="618" y="278" font-family="sans-serif" font-size="15" fill="#0F172A">Admin</text>
+  <!-- Draw Box Badge -->
+  <rect x="940" y="222" width="100" height="22" rx="4" fill="#E11D48" />
+  <text x="990" y="237" font-family="monospace" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">DRAW_BOX: RED</text>
+
+  <!-- Password Label & Input with Draw Box (Crimson) -->
+  <text x="600" y="330" font-family="sans-serif" font-size="14" font-weight="600" fill="#334155">Password</text>
+  <rect x="600" y="343" width="440" height="48" rx="8" fill="#FFFFFF" stroke="#E11D48" stroke-width="3" filter="url(#glow-red)" />
+  <text x="618" y="375" font-family="sans-serif" font-size="20" fill="#0F172A">••••••••••••</text>
+  <!-- Draw Box Badge -->
+  <rect x="940" y="317" width="100" height="22" rx="4" fill="#E11D48" />
+  <text x="990" y="332" font-family="monospace" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">DRAW_BOX: RED</text>
+
+  <!-- Login Button with Test Focus (Green Glow) -->
+  <rect x="600" y="430" width="440" height="52" rx="8" fill="#FF7B1A" stroke="#10B981" stroke-width="3" filter="url(#glow-green)" />
+  <text x="820" y="462" font-family="sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Login</text>
+  <!-- Test Focus Badge -->
+  <rect x="920" y="405" width="120" height="22" rx="4" fill="#10B981" />
+  <text x="980" y="420" font-family="monospace" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">TEST_FOCUS: GREEN</text>
+
+  <!-- Verification Assertion Banner at bottom -->
+  <rect x="600" y="520" width="440" height="60" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1" />
+  <text x="620" y="545" font-family="sans-serif" font-size="14" font-weight="bold" fill="#065F46">✓ Assertion Verified: Redirection Target</text>
+  <text x="620" y="565" font-family="monospace" font-size="12" fill="#047857">expect(page).to_have_url(".*/dashboard/index")</text>
+</svg>
