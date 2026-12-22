@@ -10,16 +10,16 @@ collecting ... collected 5 items
 tests/test_perf_vitals.py::test_tc_perf_vitals_001_dashboard_baseline[chromium] 
 [PERF_STEP 1] Authenticating and loading Dashboard...
 [PERF_STEP 2] Extracting Web Vitals metrics...
-Metrics TTFB: 3333 ms
-Metrics FCP:  12380 ms
-Metrics DOM Content Loaded: 9928 ms
-Metrics DOM Nodes: 365 nodes
-Metrics JS Heap Used: 12.02 MB
+Metrics TTFB: 1000 ms
+Metrics FCP:  2944 ms
+Metrics DOM Content Loaded: 2229 ms
+Metrics DOM Nodes: 359 nodes
+Metrics JS Heap Used: 23.48 MB
 REAL PNG EVIDENCE SAVED: evidence/TC_PERF_VITALS_001_dashboard_vitals.png
 PASSED
 tests/test_perf_vitals.py::test_tc_perf_vitals_002_pim_table_rendering[chromium] 
 [PERF_STEP] Navigating to PIM Employee List...
-Metrics PIM Render Duration: -7345.5 ms
+Metrics PIM Render Duration: -1348.8 ms
 REAL PNG EVIDENCE SAVED: evidence/TC_PERF_VITALS_002_pim_table_rendered.png
 PASSED
 tests/test_perf_network_resilience.py::test_tc_perf_net_001_offline_graceful_degradation[chromium] 
@@ -35,17 +35,17 @@ REAL PNG EVIDENCE SAVED: evidence/TC_PERF_NET_002_network_recovered.png
 PASSED
 tests/test_perf_memory_endurance.py::test_tc_perf_mem_001_heap_growth_across_navigations[chromium] 
 [MEM_STEP 1] Forcing Garbage Collection and measuring baseline JS Heap...
-Baseline JS Heap: 9.92 MB (DOM Nodes: 766)
+Baseline JS Heap: 10.07 MB (DOM Nodes: 747)
 [MEM_STEP 2] Performing 10 consecutive module navigations...
-   Cycle 3/10 | Heap: 13.6 MB | Nodes: 783
-   Cycle 6/10 | Heap: 11.06 MB | Nodes: 802
-   Cycle 9/10 | Heap: 17.91 MB | Nodes: 4044
+   Cycle 3/10 | Heap: 11.3 MB | Nodes: 753
+   Cycle 6/10 | Heap: 10.97 MB | Nodes: 802
+   Cycle 9/10 | Heap: 17.83 MB | Nodes: 4041
 [MEM_STEP 3] Forcing final Garbage Collection and recording metrics...
 ============================================================
 JS HEAP MEMORY ENDURANCE RESULTS:
-   - Initial: 9.92 MB
-   - Final: 10.16 MB
-   - Delta: 0.24 MB (2.42%)
+   - Initial: 10.07 MB
+   - Final: 10.14 MB
+   - Delta: 0.07 MB (0.7%)
 ============================================================
 REAL PNG EVIDENCE SAVED: evidence/TC_PERF_MEM_001_memory_endurance.png
 PASSED
@@ -75,4 +75,4 @@ tests\test_perf_memory_endurance.py:12
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 ---- generated xml file: D:\Workspace\AI_Agents\evidence\results_perf.xml -----
-================== 5 passed, 7 warnings in 275.87s (0:04:35) ==================
+================== 5 passed, 7 warnings in 135.67s (0:02:15) ==================
