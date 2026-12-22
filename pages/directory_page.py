@@ -12,3 +12,13 @@ class DirectoryPage(BasePage):
     def navigate_to_directory(self):
         self.dir_menu.click()
         self.page.wait_for_url("**/directory/viewDirectory")
+
+    def search_directory(self, name: str):
+        self.search_name_input.fill(name)
+        self.page.wait_for_timeout(1000)
+        self.page.keyboard.press("ArrowDown")
+        self.page.keyboard.press("Enter")
+        self.search_button.click()
+
+    def get_directory_cards(self):
+        return self.employee_cards

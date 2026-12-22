@@ -81,3 +81,6 @@ class VisualEvidenceHelper:
         self.page.screenshot(path=file_path, full_page=False)
         self.clear_annotations()
         return file_path
+
+    def capture_evidence(self, tc_id: str, step_name: str, action_locator: Locator = None, assertion_locator: Locator = None) -> str:
+        return self.capture_exact_file(f"{tc_id}_{step_name}.png", action_locator, assertion_locator)
