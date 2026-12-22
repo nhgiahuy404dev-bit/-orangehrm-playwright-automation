@@ -54,9 +54,13 @@ def test_tc_perf_vitals_001_dashboard_baseline(page: Page):
 def test_tc_perf_vitals_002_pim_table_rendering(page: Page):
     """TC_PERF_VITALS_002: Đo thời gian render bảng nhân viên PIM."""
     perf = PerformanceMetricsCollector(page)
-    login = LoginPage(page)
-    login.open()
-    login.login("Admin", "admin123")
+    
+    # Nếu chưa ở Dashboard thì login, nếu đã ở Dashboard thì dùng luôn session hiện tại
+    if "dashboard" not in page.url and "pim" not in page.url:
+        login = LoginPage(page)
+        login.open()
+        login.login("Admin", "admin123")
+        page.wait_for_url("**/dashboard/index**", timeout=15000)
     
     print("\n[PERF_STEP] Điều hướng tới PIM Employee List...")
     start_time = page.evaluate("() => performance.now()")
