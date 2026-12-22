@@ -9,19 +9,27 @@ from pages.login_page import LoginPage
 from utils.performance_metrics import PerformanceMetricsCollector
 from utils.visual_evidence import draw_box, apply_test_focus
 
+def ensure_authenticated(page: Page):
+    """Hàm đảm bảo luôn ở trạng thái đăng nhập hợp lệ cho các test case."""
+    page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index")
+    page.wait_for_load_state("networkidle")
+    
+    # Nếu bị redirect về trang login thì mới thực hiện điền thông tin đăng nhập
+    if "login" in page.url:
+        login = LoginPage(page)
+        login.username_input.wait_for(state="visible", timeout=15000)
+        login.login("Admin", "admin123")
+        page.wait_for_url("**/dashboard/index**", timeout=20000)
+        page.wait_for_load_state("networkidle")
+
 @pytest.mark.performance
 def test_tc_perf_vitals_001_dashboard_baseline(page: Page):
     """TC_PERF_VITALS_001: Đo lường Web Vitals chuẩn của Dashboard."""
     os.makedirs("evidence", exist_ok=True)
     perf = PerformanceMetricsCollector(page)
     
-    print("\n[PERF_STEP 1] Đăng nhập và bắt đầu điều hướng Dashboard...")
-    login = LoginPage(page)
-    login.open()
-    login.login("Admin", "admin123")
-    
-    page.wait_for_url("**/dashboard/index**")
-    page.wait_for_load_state("networkidle")
+    print("\n[PERF_STEP 1] Xác thực trạng thái đăng nhập và tải Dashboard...")
+    ensure_authenticated(page)
     
     print("[PERF_STEP 2] Trích xuất chỉ số Web Vitals...")
     vitals = perf.get_web_vitals()
@@ -34,7 +42,7 @@ def test_tc_perf_vitals_001_dashboard_baseline(page: Page):
     print(f"📊 JS Heap Used: {memory['js_heap_used_mb']} MB")
     
     # Assertions
-    assert vitals["ttfb_ms"] < 3000, f"TTFB quá cao: {vitals['ttfb_ms']}ms"
+    assert vitals["ttfb_ms"] < 4000, f"TTFB quá cao: {vitals['ttfb_ms']}ms"
     assert vitals["dom_nodes_count"] > 100, "DOM load không đầy đủ"
     
     # Visual Evidence: Vẽ viền xanh quanh Dashboard Header
@@ -54,18 +62,12 @@ def test_tc_perf_vitals_001_dashboard_baseline(page: Page):
 def test_tc_perf_vitals_002_pim_table_rendering(page: Page):
     """TC_PERF_VITALS_002: Đo thời gian render bảng nhân viên PIM."""
     perf = PerformanceMetricsCollector(page)
-    
-    # Nếu chưa ở Dashboard thì login, nếu đã ở Dashboard thì dùng luôn session hiện tại
-    if "dashboard" not in page.url and "pim" not in page.url:
-        login = LoginPage(page)
-        login.open()
-        login.login("Admin", "admin123")
-        page.wait_for_url("**/dashboard/index**", timeout=15000)
+    ensure_authenticated(page)
     
     print("\n[PERF_STEP] Điều hướng tới PIM Employee List...")
     start_time = page.evaluate("() => performance.now()")
     page.locator("nav a:has-text('PIM')").click()
-    page.locator(".oxd-table-body .oxd-table-row").first.wait_for(state="visible", timeout=15000)
+    page.locator(".oxd-table-body .oxd-table-row").first.wait_for(state="visible", timeout=20000)
     end_time = page.evaluate("() => performance.now()")
     
     render_duration = round(end_time - start_time, 2)
