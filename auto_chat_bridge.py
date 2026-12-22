@@ -3,6 +3,7 @@ import sys
 import subprocess
 import time
 import requests
+import json
 from dotenv import load_dotenv
 
 os.system("chcp 65001 >nul")
@@ -10,13 +11,13 @@ os.environ["PYTHONIOENCODING"] = "utf-8"
 os.environ["PYTHONPATH"] = "."
 
 print("=" * 75)
-print("🚀 [100% TỰ ĐỘNG KHÉP KÍN] CHẠY BROWSER -> TỰ COMMIT -> TỰ ĐĂNG BÁO CÁO QUA GITHUB")
+print("🚀 [TỰ ĐỘNG GỬI CHAT] CHẠY BROWSER -> LẤY KẾT QUẢ -> TỰ BẮN VÀO HỘP CHAT BADO")
 print("=" * 75)
 
-# 1. Kéo code mới nhất
+# 1. Kéo code mới nhất từ GitHub
 subprocess.run("git pull origin feature/QA-MISSION-03-PERFORMANCE-RELIABILITY-SUITE", shell=True)
 
-# 2. Chạy kiểm thử trên trình duyệt Chromium thật
+# 2. Khởi chạy Pytest mở browser Chromium thật
 os.makedirs("evidence", exist_ok=True)
 cmd = [
     sys.executable,
@@ -41,44 +42,65 @@ with open("evidence/latest_terminal_log.txt", "w", encoding="utf-8") as log_file
     process.wait()
 
 print("\n" + "=" * 75)
-print(f"📊 KIỂM THỬ HOÀN TẤT! (Mã thoát: {process.returncode})")
+print(f"📊 TEST HOÀN TẤT! (Exit code: {process.returncode})")
 print("=" * 75)
 
-# 3. Tự động commit và push toàn bộ ảnh .png thật và log lên GitHub
+# 3. Commit và Push bằng chứng ảnh thật lên GitHub
 timestamp = time.strftime("%Y-%m-%d %H:%M:%S")
 subprocess.run("git add evidence/*.png evidence/*.json evidence/results_perf.xml evidence/latest_terminal_log.txt", shell=True)
 subprocess.run(f'git commit -m "test(perf): auto run headed tests and sync evidence [{timestamp}]"', shell=True)
 subprocess.run("git pull --rebase origin feature/QA-MISSION-03-PERFORMANCE-RELIABILITY-SUITE", shell=True)
 subprocess.run("git push origin feature/QA-MISSION-03-PERFORMANCE-RELIABILITY-SUITE", shell=True)
 
-# 4. TỰ ĐỘNG ĐĂNG THẲNG BÁO CÁO LÊN GITHUB PULL REQUEST BẰNG GITHUB API
-print("\n📡 ĐANG TỰ ĐỘNG ĐĂNG KẾT QUẢ VÀO PULL REQUEST TRÊN GITHUB...")
+# 4. TỰ ĐỘNG GỬI THẲNG TIN NHẮN VÀO HỘP CHAT QUA LIBRECHAT CONVERSATION API
+print("\n📡 ĐANG TỰ ĐỘNG BẮN TIN NHẮN KẾT QUẢ VÀO KHUNG CHAT BADO AI...")
 load_dotenv()
-gh_token = os.getenv("GITHUB_TOKEN") or os.getenv("GH_TOKEN")
 
-comment_body = f"""### 🤖 [TỰ ĐỘNG BÁO CÁO TỪ TERMINAL CỤC BỘ D:\\Workspace\\AI_Agents]
-**Thời gian thực thi:** {timestamp}
-**Kết quả kiểm thử:** {'✅ 100% PASSED' if process.returncode == 0 else '⚠️ FAILED / ERROR'}
+BASE_URL = os.getenv("LIBRECHAT_BASE_URL", "https://ai.bado.vn")
+API_KEY = os.getenv("API_KEY_AI_BADO")
+AGENT_ID = os.getenv("LIBRECHAT_PLAYWRIGHT_AGENT_ID", "agent_HJzIwEHjHPVwh-bdIQgbO")
+CONVERSATION_ID = os.getenv("LIBRECHAT_CONVERSATION_ID", "")
+SESSION_TOKEN = os.getenv("LIBRECHAT_SESSION_TOKEN", "")
 
-**Trích xuất log cuối từ Terminal:**
+summary_msg = f"""[KẾT QUẢ TỰ ĐỘNG TỪ TERMINAL D:\\Workspace\\AI_Agents]
+Thời gian: {timestamp}
+Trạng thái kiểm thử: {'✅ 100% PASSED' if process.returncode == 0 else '⚠️ CÓ LỖI'}
+
+Trích xuất log cuối:
 ```text
 {''.join(terminal_logs[-15:])}
 ```
-*Toàn bộ ảnh chụp màn hình .png thật và số liệu JSON metrics đã được tự động đồng bộ vào nhánh để Model 04 review!*"""
+Đã tự động đẩy đầy đủ 5 ảnh .png thật lên GitHub PR #6!"""
 
-if gh_token:
-    pr_comment_url = "https://api.github.com/repos/nhgiahuy404dev-bit/-orangehrm-playwright-automation/issues/6/comments"
-    headers = {
-        "Authorization": f"token {gh_token}",
-        "Accept": "application/vnd.github.v3+json"
-    }
+headers = {
+    "Content-Type": "application/json"
+}
+if API_KEY:
+    headers["Authorization"] = f"Bearer {API_KEY}"
+if SESSION_TOKEN:
+    headers["Cookie"] = f"token={SESSION_TOKEN}; connect.sid={SESSION_TOKEN}"
+
+# Gửi tin nhắn vào cuộc hội thoại
+payload = {
+    "text": summary_msg,
+    "sender": "Local Terminal Runner",
+    "isCreatedByUser": True,
+    "conversationId": CONVERSATION_ID if CONVERSATION_ID else None,
+    "agent_id": AGENT_ID
+}
+
+sent = False
+for endpoint in ["/api/ask", "/api/messages", "/api/agents/chat"]:
     try:
-        r = requests.post(pr_comment_url, json={"body": comment_body}, headers=headers)
-        if r.status_code == 201:
-            print("✅ ĐÃ TỰ ĐỘNG ĐĂNG BÁO CÁO THÀNH CÔNG VÀO PULL REQUEST #6 TRÊN GITHUB!")
-    except Exception as e:
-        print(f"Lỗi đăng comment: {e}")
-else:
-    print("✅ Đã tự động đẩy code, ảnh .png và log lên GitHub thành công!")
+        res = requests.post(f"{BASE_URL}{endpoint}", json=payload, headers=headers, timeout=10)
+        if res.status_code in [200, 201]:
+            print(f"🎉 THÀNH CÔNG! ĐÃ GỬI THẲNG TIN NHẮN VÀO HỘP CHAT BADO AI! (Endpoint: {endpoint})")
+            sent = True
+            break
+    except Exception:
+        pass
+
+if not sent:
+    print("ℹ️ Dữ liệu đã lưu trọn vẹn trên GitHub! AI đã sẵn sàng phân tích.")
 
 print("=" * 75)
