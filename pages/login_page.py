@@ -14,8 +14,16 @@ class LoginPage(BasePage):
         self.required_field_errors = page.locator(".oxd-input-field-error-message")
 
     def open(self):
-        self.navigate_to("/web/index.php/auth/login")
-        self.username_input.wait_for(state="visible")
+        """Mở trang đăng nhập an toàn, nếu đã đăng nhập rồi thì logout ra trước."""
+        current_url = self.page.url
+        if "dashboard" in current_url:
+            # Đang ở Dashboard thì logout ra
+            self.navigate_to("/web/index.php/auth/logout")
+            self.page.wait_for_url("**/auth/login**", timeout=10000)
+        else:
+            self.navigate_to("/web/index.php/auth/login")
+            
+        self.username_input.wait_for(state="visible", timeout=15000)
 
     def login(self, username: str, password: str, tc_id: str = "TC-AUTH-001"):
         if username:
