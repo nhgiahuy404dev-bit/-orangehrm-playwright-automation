@@ -14,10 +14,11 @@ def test_tc_perf_mem_001_heap_growth_across_navigations(page: Page):
     os.makedirs("evidence", exist_ok=True)
     perf = PerformanceMetricsCollector(page)
     
-    login = LoginPage(page)
-    login.open()
-    login.login("Admin", "admin123")
-    page.wait_for_url("**/dashboard/index**")
+    if "dashboard" not in page.url:
+        login = LoginPage(page)
+        login.open()
+        login.login("Admin", "admin123")
+        page.wait_for_url("**/dashboard/index**", timeout=15000)
     
     print("\n[MEM_STEP 1] Ép Garbage Collection và đo bộ nhớ ban đầu (Baseline)...")
     perf.force_garbage_collection()
