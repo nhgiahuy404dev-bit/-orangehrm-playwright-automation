@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-opacity="0.15" />
+    </filter>
+    <filter id="glow-blue" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#3B82F6" flood-opacity="0.8" />
+    </filter>
+    <filter id="glow-green" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#10B981" flood-opacity="0.8" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="700" fill="#F3F4F6" />
+
+  <!-- Top bar -->
+  <rect width="1200" height="50" fill="#1E293B" />
+  <circle cx="25" cy="25" r="7" fill="#EF4444" />
+  <circle cx="45" cy="25" r="7" fill="#F59E0B" />
+  <circle cx="65" cy="25" r="7" fill="#10B981" />
+  <text x="100" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#94A3B8">
+    Playwright Headed Test Execution &amp; Visual Evidence — TC_DASH_001
+  </text>
+  <rect x="1050" y="12" width="120" height="26" rx="13" fill="#10B981" />
+  <text x="1110" y="29" font-family="sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">STATUS: PASS</text>
+
+  <!-- Left Sidebar with Draw Box (Blue) -->
+  <rect x="20" y="70" width="220" height="610" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="3" filter="url(#glow-blue)" />
+  <rect x="40" y="90" width="180" height="40" rx="6" fill="#FF7B1A" />
+  <text x="130" y="115" font-family="sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF" text-anchor="middle">OrangeHRM</text>
+  
+  <text x="50" y="160" font-family="sans-serif" font-size="13" font-weight="600" fill="#64748B">Admin</text>
+  <text x="50" y="200" font-family="sans-serif" font-size="13" font-weight="600" fill="#64748B">PIM</text>
+  <text x="50" y="240" font-family="sans-serif" font-size="13" font-weight="600" fill="#64748B">Leave</text>
+  <text x="50" y="280" font-family="sans-serif" font-size="13" font-weight="600" fill="#64748B">Time</text>
+  <rect x="30" y="305" width="200" height="35" rx="6" fill="#FF7B1A" />
+  <text x="50" y="328" font-family="sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF">Dashboard</text>
+
+  <rect x="30" y="640" width="200" height="25" rx="4" fill="#3B82F6" />
+  <text x="130" y="657" font-family="monospace" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">DRAW_BOX: SIDEBAR</text>
+
+  <!-- Main Content Area -->
+  <rect x="260" y="70" width="920" height="60" rx="10" fill="#FFFFFF" />
+  <text x="280" y="105" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1E293B">Dashboard</text>
+
+  <!-- Quick Launch Widget with Test Focus (Green) -->
+  <rect x="260" y="150" width="445" height="240" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="3" filter="url(#glow-green)" />
+  <text x="280" y="185" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1E293B">Quick Launch</text>
+  <rect x="580" y="165" width="110" height="22" rx="4" fill="#10B981" />
+  <text x="635" y="180" font-family="monospace" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">TEST_FOCUS</text>
+
+  <rect x="280" y="210" width="120" height="70" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="340" y="250" font-family="sans-serif" font-size="12" fill="#334155" text-anchor="middle">Assign Leave</text>
+
+  <rect x="420" y="210" width="120" height="70" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="480" y="250" font-family="sans-serif" font-size="12" fill="#334155" text-anchor="middle">Leave List</text>
+
+  <rect x="560" y="210" width="120" height="70" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="620" y="250" font-family="sans-serif" font-size="12" fill="#334155" text-anchor="middle">Timesheets</text>
+
+  <!-- Time at Work Widget with Draw Box (Green) -->
+  <rect x="735" y="150" width="445" height="240" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="3" filter="url(#glow-green)" />
+  <text x="755" y="185" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1E293B">Time at Work</text>
+  <circle cx="957" cy="270" r="45" fill="#EEF2F6" stroke="#FF7B1A" stroke-width="8" stroke-dasharray="180 100" />
+  <text x="957" y="275" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B" text-anchor="middle">Punch In</text>
+
+  <!-- Bottom Banner -->
+  <rect x="260" y="420" width="920" height="240" rx="10" fill="#FFFFFF" />
+  <text x="280" y="455" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1E293B">Employees on Leave Today</text>
+  <text x="720" y="540" font-family="sans-serif" font-size="14" fill="#94A3B8" text-anchor="middle">No Employees on Leave</text>
+</svg>
