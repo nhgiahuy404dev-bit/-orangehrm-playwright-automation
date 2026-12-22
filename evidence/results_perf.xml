@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="5" time="161.618" timestamp="2026-12-22T15:24:08.854806+07:00" hostname="DESKTOP-M0D4HK8"><testcase classname="tests.test_perf_vitals" name="test_tc_perf_vitals_001_dashboard_baseline[chromium]" time="16.661" /><testcase classname="tests.test_perf_vitals" name="test_tc_perf_vitals_002_pim_table_rendering[chromium]" time="35.964"><failure message="playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 30000ms exceeded.&#10;Call log:&#10;  - waiting for locator(&quot;input[name='username']&quot;) to be visible">page = &lt;Page url='https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index'&gt;
+
+    @pytest.mark.performance
+    def test_tc_perf_vitals_002_pim_table_rendering(page: Page):
+        """TC_PERF_VITALS_002: Đo thời gian render bảng nhân viên PIM."""
+        perf = PerformanceMetricsCollector(page)
+        login = LoginPage(page)
+&gt;       login.open()
+
+tests\test_perf_vitals.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+pages\login_page.py:18: in open
+    self.username_input.wait_for(state="visible")
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\sync_api\_generated.py:13635: in wait_for
+    self._sync(
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_locator.py:767: in wait_for
+    await self._frame.wait_for_selector(
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_frame.py:395: in wait_for_selector
+    await self._channel.send(
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_connection.py:78: in send
+    return await self._connection.wrap_api_call(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;playwright._impl._connection.Connection object at 0x00000205C45A9E20&gt;
+cb = &lt;function Channel.send.&lt;locals&gt;.&lt;lambda&gt; at 0x00000205C4ADE5C0&gt;, is_internal = False, title = None
+
+    async def wrap_api_call(
+        self, cb: Callable[[], Any], is_internal: bool = False, title: str = None
+    ) -&gt; Any:
+        if self._api_zone.get():
+            return await cb()
+        task = asyncio.current_task(self._loop)
+        parsed_st = _attach_api_call_information(
+            getattr(task, "__pw_stack__", None) or _capture_stack_trace(),
+            is_internal,
+            title,
+        )
+        self._api_zone.set(parsed_st)
+        try:
+            return await cb()
+        except Exception as error:
+&gt;           raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E           playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 30000ms exceeded.
+E           Call log:
+E             - waiting for locator("input[name='username']") to be visible
+
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_connection.py:636: TimeoutError</failure></testcase><testcase classname="tests.test_perf_network_resilience" name="test_tc_perf_net_001_offline_graceful_degradation[chromium]" time="34.075"><failure message="playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 30000ms exceeded.&#10;Call log:&#10;  - waiting for locator(&quot;input[name='username']&quot;) to be visible">page = &lt;Page url='https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index'&gt;
+
+    @pytest.mark.reliability
+    def test_tc_perf_net_001_offline_graceful_degradation(page: Page):
+        """TC_PERF_NET_001: Kiểm tra hành vi ứng dụng khi bị rớt mạng hoàn toàn."""
+        os.makedirs("evidence", exist_ok=True)
+        perf = PerformanceMetricsCollector(page)
+    
+        login = LoginPage(page)
+&gt;       login.open()
+
+tests\test_perf_network_resilience.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+pages\login_page.py:18: in open
+    self.username_input.wait_for(state="visible")
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\sync_api\_generated.py:13635: in wait_for
+    self._sync(
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_locator.py:767: in wait_for
+    await self._frame.wait_for_selector(
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_frame.py:395: in wait_for_selector
+    await self._channel.send(
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_connection.py:78: in send
+    return await self._connection.wrap_api_call(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;playwright._impl._connection.Connection object at 0x00000205C45A9E20&gt;
+cb = &lt;function Channel.send.&lt;locals&gt;.&lt;lambda&gt; at 0x00000205C4C0B6A0&gt;, is_internal = False, title = None
+
+    async def wrap_api_call(
+        self, cb: Callable[[], Any], is_internal: bool = False, title: str = None
+    ) -&gt; Any:
+        if self._api_zone.get():
+            return await cb()
+        task = asyncio.current_task(self._loop)
+        parsed_st = _attach_api_call_information(
+            getattr(task, "__pw_stack__", None) or _capture_stack_trace(),
+            is_internal,
+            title,
+        )
+        self._api_zone.set(parsed_st)
+        try:
+            return await cb()
+        except Exception as error:
+&gt;           raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E           playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 30000ms exceeded.
+E           Call log:
+E             - waiting for locator("input[name='username']") to be visible
+
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_connection.py:636: TimeoutError</failure></testcase><testcase classname="tests.test_perf_network_resilience" name="test_tc_perf_net_002_network_recovery_and_retry[chromium]" time="37.741"><failure message="playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 30000ms exceeded.&#10;Call log:&#10;  - waiting for locator(&quot;input[name='username']&quot;) to be visible">page = &lt;Page url='https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index'&gt;
+
+    @pytest.mark.reliability
+    def test_tc_perf_net_002_network_recovery_and_retry(page: Page):
+        """TC_PERF_NET_002: Kiểm tra khôi phục và gửi lại request sau khi có mạng trở lại."""
+        perf = PerformanceMetricsCollector(page)
+        login = LoginPage(page)
+&gt;       login.open()
+
+tests\test_perf_network_resilience.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+pages\login_page.py:18: in open
+    self.username_input.wait_for(state="visible")
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\sync_api\_generated.py:13635: in wait_for
+    self._sync(
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_locator.py:767: in wait_for
+    await self._frame.wait_for_selector(
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_frame.py:395: in wait_for_selector
+    await self._channel.send(
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_connection.py:78: in send
+    return await self._connection.wrap_api_call(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;playwright._impl._connection.Connection object at 0x00000205C45A9E20&gt;
+cb = &lt;function Channel.send.&lt;locals&gt;.&lt;lambda&gt; at 0x00000205C4C0BBA0&gt;, is_internal = False, title = None
+
+    async def wrap_api_call(
+        self, cb: Callable[[], Any], is_internal: bool = False, title: str = None
+    ) -&gt; Any:
+        if self._api_zone.get():
+            return await cb()
+        task = asyncio.current_task(self._loop)
+        parsed_st = _attach_api_call_information(
+            getattr(task, "__pw_stack__", None) or _capture_stack_trace(),
+            is_internal,
+            title,
+        )
+        self._api_zone.set(parsed_st)
+        try:
+            return await cb()
+        except Exception as error:
+&gt;           raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E           playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 30000ms exceeded.
+E           Call log:
+E             - waiting for locator("input[name='username']") to be visible
+
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_connection.py:636: TimeoutError</failure></testcase><testcase classname="tests.test_perf_memory_endurance" name="test_tc_perf_mem_001_heap_growth_across_navigations[chromium]" time="35.953"><failure message="playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 30000ms exceeded.&#10;Call log:&#10;  - waiting for locator(&quot;input[name='username']&quot;) to be visible">page = &lt;Page url='https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index'&gt;
+
+    @pytest.mark.endurance
+    def test_tc_perf_mem_001_heap_growth_across_navigations(page: Page):
+        """TC_PERF_MEM_001: Giám sát tăng trưởng JS Heap qua 10 vòng lặp điều hướng liên tục."""
+        os.makedirs("evidence", exist_ok=True)
+        perf = PerformanceMetricsCollector(page)
+    
+        login = LoginPage(page)
+&gt;       login.open()
+
+tests\test_perf_memory_endurance.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+pages\login_page.py:18: in open
+    self.username_input.wait_for(state="visible")
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\sync_api\_generated.py:13635: in wait_for
+    self._sync(
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_locator.py:767: in wait_for
+    await self._frame.wait_for_selector(
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_frame.py:395: in wait_for_selector
+    await self._channel.send(
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_connection.py:78: in send
+    return await self._connection.wrap_api_call(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;playwright._impl._connection.Connection object at 0x00000205C45A9E20&gt;
+cb = &lt;function Channel.send.&lt;locals&gt;.&lt;lambda&gt; at 0x00000205C4B516C0&gt;, is_internal = False, title = None
+
+    async def wrap_api_call(
+        self, cb: Callable[[], Any], is_internal: bool = False, title: str = None
+    ) -&gt; Any:
+        if self._api_zone.get():
+            return await cb()
+        task = asyncio.current_task(self._loop)
+        parsed_st = _attach_api_call_information(
+            getattr(task, "__pw_stack__", None) or _capture_stack_trace(),
+            is_internal,
+            title,
+        )
+        self._api_zone.set(parsed_st)
+        try:
+            return await cb()
+        except Exception as error:
+&gt;           raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E           playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 30000ms exceeded.
+E           Call log:
+E             - waiting for locator("input[name='username']") to be visible
+
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_connection.py:636: TimeoutError</failure></testcase></testsuite></testsuites>

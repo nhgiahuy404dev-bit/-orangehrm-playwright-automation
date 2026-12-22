@@ -1,0 +1,15 @@
+{
+  "vitals": {
+    "ttfb_ms": 737,
+    "fcp_ms": 2140,
+    "dom_content_loaded_ms": 1453,
+    "load_event_ms": 1454,
+    "dom_nodes_count": 429
+  },
+  "memory": {
+    "js_heap_used_mb": 11.39,
+    "js_heap_total_mb": 33.79,
+    "nodes_count": 904,
+    "event_listeners_count": 58
+  }
+}
