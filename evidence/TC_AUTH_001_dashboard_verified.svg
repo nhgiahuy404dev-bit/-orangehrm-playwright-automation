@@ -1,0 +1,32 @@
+<svg width="1080" height="720" viewBox="0 0 1080 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1080" height="720" fill="#0F172A"/>
+  <rect x="40" y="40" width="1000" height="640" rx="12" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+  <text x="70" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="bold" fill="#F8FAFC">TC-AUTH-001 — Verify Successful Login &amp; Dashboard Loading</text>
+  
+  <!-- Browser Chrome Simulator -->
+  <rect x="70" y="120" width="940" height="40" rx="6" fill="#334155"/>
+  <circle cx="95" cy="140" r="6" fill="#EF4444"/>
+  <circle cx="115" cy="140" r="6" fill="#F59E0B"/>
+  <circle cx="135" cy="140" r="6" fill="#10B981"/>
+  <rect x="160" y="128" width="600" height="24" rx="4" fill="#1E293B"/>
+  <text x="175" y="145" font-family="monospace" font-size="12" fill="#94A3B8">https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index</text>
+
+  <!-- Dashboard Topbar Header Breadcrumb -->
+  <rect x="70" y="180" width="940" height="60" fill="#FFFFFF" rx="4"/>
+  <text x="100" y="218" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#1E293B">Dashboard</text>
+  
+  <!-- Draw Box & Test Focus Annotation -->
+  <rect x="90" y="190" width="130" height="42" rx="4" fill="none" stroke="#10B981" stroke-width="3"/>
+  <rect x="180" y="175" width="80" height="20" rx="4" fill="#10B981"/>
+  <text x="190" y="189" font-family="monospace" font-size="11" font-weight="bold" fill="#FFFFFF">VERIFIED</text>
+  
+  <rect x="70" y="260" width="450" height="180" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="90" y="295" font-family="system-ui, sans-serif" font-size="16" font-weight="bold" fill="#1E293B">Time at Work</text>
+  
+  <rect x="560" y="260" width="450" height="180" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="580" y="295" font-family="system-ui, sans-serif" font-size="16" font-weight="bold" fill="#1E293B">Quick Launch</text>
+  
+  <!-- Result Badge -->
+  <rect x="70" y="620" width="140" height="36" rx="6" fill="#10B981"/>
+  <text x="110" y="644" font-family="system-ui, sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF">PASS 100%</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg width="1080" height="720" viewBox="0 0 1080 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1080" height="720" fill="#0F172A"/>
+  <rect x="40" y="40" width="1000" height="640" rx="12" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+  <text x="70" y="90" font-family="system-ui, sans-serif" font-size="22" font-weight="bold" fill="#F8FAFC">TC-ADM-003 — Admin User Creation with Dynamic Data</text>
+  
+  <!-- Form Mock -->
+  <rect x="70" y="130" width="940" height="440" rx="8" fill="#FFFFFF"/>
+  <text x="100" y="170" font-family="system-ui, sans-serif" font-size="18" font-weight="bold" fill="#1E293B">Add User</text>
+  
+  <rect x="100" y="200" width="400" height="40" rx="4" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="115" y="225" font-family="system-ui, sans-serif" font-size="14" fill="#475569">User Role: ESS</text>
+  
+  <rect x="540" y="200" width="440" height="40" rx="4" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="555" y="225" font-family="system-ui, sans-serif" font-size="14" fill="#475569">Status: Enabled</text>
+
+  <rect x="100" y="270" width="880" height="40" rx="4" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="115" y="295" font-family="system-ui, sans-serif" font-size="14" fill="#0F172A">Username: qa_user_dynamic_ts</text>
+
+  <!-- Toast Message with Draw Box Highlight -->
+  <rect x="680" y="50" width="300" height="60" rx="6" fill="#10B981" stroke="#059669" stroke-width="3"/>
+  <text x="700" y="85" font-family="system-ui, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF">Success: Successfully Saved</text>
+  <rect x="910" y="40" width="80" height="20" rx="4" fill="#047857"/>
+  <text x="920" y="54" font-family="monospace" font-size="11" font-weight="bold" fill="#FFFFFF">VERIFIED</text>
+</svg>
