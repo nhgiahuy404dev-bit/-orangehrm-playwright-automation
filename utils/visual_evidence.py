@@ -14,7 +14,6 @@ class VisualEvidenceHelper:
         os.makedirs(self.evidence_dir, exist_ok=True)
 
     def apply_test_focus(self, target: Locator = None):
-        """Phủ lớp overlay mờ nền xung quanh và làm nổi bật target element."""
         css_script = """
         () => {
             let overlay = document.getElementById('playwright-test-focus-overlay');
@@ -45,11 +44,8 @@ class VisualEvidenceHelper:
             """)
 
     def draw_box(self, locator: Locator, box_type: str = "action"):
-        """
-        box_type: 'action' (Đỏ #E11D48) hoặc 'assertion' (Xanh lục #10B981)
-        """
         color = "#E11D48" if box_type == "action" else "#10B981"
-        if locator.count() > 0:
+        if locator and locator.count() > 0:
             locator.first.evaluate(f"""
                 el => {{
                     el.style.outline = '3px solid {color}';
@@ -60,7 +56,6 @@ class VisualEvidenceHelper:
             """)
 
     def clear_annotations(self):
-        """Dọn sạch overlay và outlines trước bước tiếp theo."""
         self.page.evaluate("""
             () => {
                 const overlay = document.getElementById('playwright-test-focus-overlay');
@@ -75,15 +70,14 @@ class VisualEvidenceHelper:
             }
         """)
 
-    def capture_evidence(self, tc_id: str, step_name: str, action_locator: Locator = None, assertion_locator: Locator = None) -> str:
-        """Kích hoạt Visual Focus, vẽ khung định vị và chụp ảnh .png thật."""
+    def capture_exact_file(self, filename: str, action_locator: Locator = None, assertion_locator: Locator = None) -> str:
         self.apply_test_focus(assertion_locator or action_locator)
         if action_locator:
             self.draw_box(action_locator, box_type="action")
         if assertion_locator:
             self.draw_box(assertion_locator, box_type="assertion")
 
-        file_path = os.path.join(self.evidence_dir, f"{tc_id}_{step_name}.png")
+        file_path = os.path.join(self.evidence_dir, filename)
         self.page.screenshot(path=file_path, full_page=False)
         self.clear_annotations()
         return file_path

@@ -8,6 +8,8 @@ class LoginPage(BasePage):
         self.username_input = page.get_by_placeholder("Username")
         self.password_input = page.get_by_placeholder("Password")
         self.login_button = page.get_by_role("button", name="Login")
+        self.alert_invalid = page.locator(".oxd-alert-content-text")
+        self.required_labels = page.locator(".oxd-input-group__message")
 
     def navigate(self):
         self.page.goto(self.URL)
