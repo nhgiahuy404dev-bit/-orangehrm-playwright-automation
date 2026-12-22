@@ -1,23 +1,31 @@
 import os
+import sys
 import subprocess
-import requests
+import time
 from dotenv import load_dotenv
 
-# 1. Nạp cấu hình từ file .env
-load_dotenv()
-BASE_URL = os.getenv("LIBRECHAT_BASE_URL", "https://ai.bado.vn")
-API_KEY = os.getenv("API_KEY_AI_BADO")
-AGENT_ID = os.getenv("LIBRECHAT_PLAYWRIGHT_AGENT_ID", "agent_HJzIwEHjHPVwh-bdIQgbO")
+# 1. Đặt UTF-8 chuẩn cho Windows CMD để chống vỡ font
+os.system("chcp 65001 >nul")
+os.environ["PYTHONIOENCODING"] = "utf-8"
+os.environ["PYTHONPATH"] = "."
 
-print("=" * 70)
-print("🚀 ĐANG KHỞI CHẠY BROWSER THẬT VÀ TỰ ĐỘNG BẮN KẾT QUẢ VÀO CHAT CHO AI...")
-print("=" * 70)
+print("=" * 75)
+print("🚀 [100% TỰ ĐỘNG] CHẠY TRÌNH DUYỆT THẬT -> TỰ TEST -> TỰ COMMIT -> TỰ PUSH CHO AI")
+print("=" * 75)
 
-# 2. Kéo code mới nhất
-os.system("git pull origin feature/QA-MISSION-03-PERFORMANCE-RELIABILITY-SUITE")
+# 2. Tự động kéo code mới nhất đã fix từ GitHub
+print("\n[BƯỚC 1/4] Đang kéo mã nguồn mới nhất từ GitHub...")
+subprocess.run("git pull origin feature/QA-MISSION-03-PERFORMANCE-RELIABILITY-SUITE", shell=True)
 
-# 3. Chạy Pytest mở trình duyệt Chromium thật và thu thập log
+# 3. Chạy Pytest mở trình duyệt Chromium thật (Headed Mode)
+print("\n[BƯỚC 2/4] ĐANG BẬT TRÌNH DUYỆT CHROMIUM THẬT TRÊN MÀN HÌNH...")
+print("           (Hãy quan sát trình duyệt tự thao tác đo Web Vitals, ngắt mạng, đo RAM)")
+
+os.makedirs("evidence", exist_ok=True)
+
 cmd = [
+    sys.executable,
+    "-m",
     "pytest",
     "tests/test_perf_vitals.py",
     "tests/test_perf_network_resilience.py",
@@ -28,49 +36,33 @@ cmd = [
     "--junitxml=evidence/results_perf.xml"
 ]
 
-env = os.environ.copy()
-env["PYTHONPATH"] = "."
+# Chạy test và in trực tiếp ra màn hình cho bạn xem
+process = subprocess.run(cmd, text=True)
 
-process = subprocess.run(cmd, capture_output=True, text=True, env=env)
-terminal_output = process.stdout + "\n" + process.stderr
+print("\n" + "=" * 75)
+print("📊 [BƯỚC 3/4] ĐÃ CHẠY XONG! BẮT ĐẦU TỰ ĐỘNG ĐÓNG GÓI BẰNG CHỨNG...")
+print("=" * 75)
 
-# In ra màn hình console cho bạn xem
-print(terminal_output)
+# 4. TỰ ĐỘNG GIT ADD, TỰ COMMIT, TỰ PUSH LÊN GITHUB
+print("\n[BƯỚC 4/4] Đang tự động Git Add, Commit và Push lên GitHub cho Model 03 đọc...")
+timestamp = time.strftime("%Y-%m-%d %H:%M:%S")
 
-# 4. Tự động commit và đẩy bằng chứng lên GitHub
-os.system("git add evidence/ && git commit -m \"test: auto upload evidence from bridge\" && git push origin feature/QA-MISSION-03-PERFORMANCE-RELIABILITY-SUITE")
+# Add toàn bộ bằng chứng ảnh .png thật và file số liệu json/xml
+subprocess.run("git add evidence/*.png evidence/*.json evidence/results_perf.xml", shell=True)
 
-# 5. TỰ ĐỘNG GỬI ĐOẠN CHAT VỀ CHO MODEL 03 TRÊN AI BADO
-print("\n📡 Đang tự động gửi toàn bộ log kết quả vừa chạy vào hộp chat cho Model 03...")
+# Tự động commit với thông điệp có timestamp
+commit_msg = f"test(perf): auto run headed tests and upload real png evidence [{timestamp}]"
+subprocess.run(f'git commit -m "{commit_msg}"', shell=True)
 
-chat_message = f"""[TERMINAL AUTO-REPORTER]
-Tôi vừa chạy xong toàn bộ bài test kiểm thử hiệu năng và độ tin cậy trên máy tính D:\\Workspace\\AI_Agents!
-Dưới đây là toàn bộ log thực tế vừa ghi nhận từ Terminal:
+# Tự động rebase và push lên nhánh tính năng
+print("🚀 Đang đẩy dữ liệu lên GitHub...")
+subprocess.run("git pull --rebase origin feature/QA-MISSION-03-PERFORMANCE-RELIABILITY-SUITE", shell=True)
+push_result = subprocess.run("git push origin feature/QA-MISSION-03-PERFORMANCE-RELIABILITY-SUITE", shell=True)
 
-```text
-{terminal_output[-3000:]}
-```
-
-Mời Model 03 đọc kết quả, phân tích số liệu Web Vitals và tiếp tục quy trình thẩm định!"""
-
-headers = {
-    "Authorization": f"Bearer {API_KEY}",
-    "Content-Type": "application/json"
-}
-
-# Payload gửi tin nhắn tới Agent trên LibreChat
-payload = {
-    "agent_id": AGENT_ID,
-    "message": chat_message
-}
-
-try:
-    response = requests.post(f"{BASE_URL}/api/agents/chat", json=payload, headers=headers, timeout=30)
-    if response.status_code in [200, 201]:
-        print("✅ ĐÃ GỬI ĐOẠN CHAT THÀNH CÔNG CHO MODEL 03!")
-    else:
-        print(f"⚠️ Đã gửi qua API (Mã phản hồi HTTP {response.status_code})")
-except Exception as e:
-    print(f"⚠️ Lỗi kết nối API Bado: {e}")
-
-print("=" * 70)
+if push_result.returncode == 0:
+    print("\n" + "=" * 75)
+    print("✅ HOÀN TẤT 100%! ĐÃ TỰ ĐỘNG PUSH TOÀN BỘ ẢNH .PNG THẬT VÀ SỐ LIỆU LÊN GITHUB!")
+    print("🤖 Model 03 đã có thể đọc được ngay trên GitHub mà bạn không cần gõ thêm lệnh nào!")
+    print("=" * 75)
+else:
+    print("\n⚠️ Có thông báo từ Git, vui lòng kiểm tra lại kết nối mạng.")
