@@ -7,6 +7,7 @@ import pytest
 from playwright.sync_api import Page
 from pages.login_page import LoginPage
 from utils.performance_metrics import PerformanceMetricsCollector
+from tests.test_perf_vitals import ensure_authenticated
 
 @pytest.mark.endurance
 def test_tc_perf_mem_001_heap_growth_across_navigations(page: Page):
@@ -14,11 +15,7 @@ def test_tc_perf_mem_001_heap_growth_across_navigations(page: Page):
     os.makedirs("evidence", exist_ok=True)
     perf = PerformanceMetricsCollector(page)
     
-    if "dashboard" not in page.url:
-        login = LoginPage(page)
-        login.open()
-        login.login("Admin", "admin123")
-        page.wait_for_url("**/dashboard/index**", timeout=15000)
+    ensure_authenticated(page)
     
     print("\n[MEM_STEP 1] Ép Garbage Collection và đo bộ nhớ ban đầu (Baseline)...")
     perf.force_garbage_collection()
