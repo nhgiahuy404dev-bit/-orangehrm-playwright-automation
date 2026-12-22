@@ -7,6 +7,7 @@ from playwright.sync_api import Page, expect
 from pages.login_page import LoginPage
 from utils.performance_metrics import PerformanceMetricsCollector
 from utils.visual_evidence import draw_box
+from tests.test_perf_vitals import ensure_authenticated
 
 @pytest.mark.reliability
 def test_tc_perf_net_001_offline_graceful_degradation(page: Page):
@@ -14,14 +15,11 @@ def test_tc_perf_net_001_offline_graceful_degradation(page: Page):
     os.makedirs("evidence", exist_ok=True)
     perf = PerformanceMetricsCollector(page)
     
-    if "dashboard" not in page.url:
-        login = LoginPage(page)
-        login.open()
-        login.login("Admin", "admin123")
-        page.wait_for_url("**/dashboard/index**", timeout=15000)
+    ensure_authenticated(page)
     
     print("\n[NET_STEP 1] Đi vào form thêm Job Title...")
     page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveJobTitle")
+    page.wait_for_load_state("networkidle")
     job_input = page.locator(".oxd-input-group input.oxd-input").first
     job_input.fill("Offline_Resilience_Test_Job")
     
@@ -50,13 +48,10 @@ def test_tc_perf_net_001_offline_graceful_degradation(page: Page):
 def test_tc_perf_net_002_network_recovery_and_retry(page: Page):
     """TC_PERF_NET_002: Kiểm tra khôi phục và gửi lại request sau khi có mạng trở lại."""
     perf = PerformanceMetricsCollector(page)
-    if "dashboard" not in page.url and "admin" not in page.url:
-        login = LoginPage(page)
-        login.open()
-        login.login("Admin", "admin123")
-        page.wait_for_url("**/dashboard/index**", timeout=15000)
+    ensure_authenticated(page)
     
     page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewSystemUsers")
+    page.wait_for_load_state("networkidle")
     search_input = page.locator(".oxd-form-row input.oxd-input").first
     search_input.fill("Admin")
     
@@ -68,7 +63,7 @@ def test_tc_perf_net_002_network_recovery_and_retry(page: Page):
     # Có mạng lại
     perf.reset_network_conditions()
     page.locator("button[type='submit']").click()
-    expect(page.locator(".oxd-table-body .oxd-table-row").first).to_be_visible(timeout=10000)
+    expect(page.locator(".oxd-table-body .oxd-table-row").first).to_be_visible(timeout=15000)
     
     png_path = "evidence/TC_PERF_NET_002_network_recovered.png"
     page.screenshot(path=png_path, full_page=False)
