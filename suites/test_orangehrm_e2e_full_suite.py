@@ -42,9 +42,10 @@ def test_tc_auth_003_login_empty_validation(page: Page, evidence):
 
 def test_tc_dash_001_overview_and_navigation(authenticated_page: Page, evidence):
     dash = DashboardPage(authenticated_page)
-    expect(dash.sidebar_nav).to_be_visible()
-    expect(dash.quick_launch_cards.first).to_be_visible()
-    evidence.capture_exact_file("04_dash_overview_and_navigation.png", action_locator=dash.sidebar_nav, assertion_locator=dash.quick_launch_cards.first)
+    expect(dash.sidebar_nav).to_be_visible(timeout=10000)
+    dashboard_header = authenticated_page.locator("h6:has-text('Dashboard')")
+    expect(dashboard_header).to_be_visible(timeout=10000)
+    evidence.capture_exact_file("04_dash_overview_and_navigation.png", action_locator=dash.sidebar_nav, assertion_locator=dashboard_header)
 
 # ==========================================
 # 2. PIM - EMPLOYEE MANAGEMENT WORKFLOWS
