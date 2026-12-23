@@ -8,8 +8,9 @@ class RecruitmentPage(BasePage):
         self.first_name = page.get_by_placeholder("First Name")
         self.last_name = page.get_by_placeholder("Last Name")
         self.email_input = page.locator(".oxd-form-row input[placeholder='Type here']").first
+        self.vacancy_dropdown = page.locator(".oxd-select-text").first
         self.save_button = page.get_by_role("button", name="Save")
-        self.status_pill = page.locator(".orangehrm-recruitment-status")
+        self.stage_header = page.locator("h6:has-text('Application Stage')")
         self.shortlist_button = page.get_by_role("button", name="Shortlist")
         self.notes_input = page.locator("textarea[placeholder='Type here']")
 
@@ -17,9 +18,17 @@ class RecruitmentPage(BasePage):
         self.recruitment_menu.click()
         self.page.wait_for_url("**/recruitment/viewCandidates")
 
-    def add_candidate(self, fname: str, lname: str, email: str):
+    def add_candidate(self, fname: str, lname: str, email: str, select_vacancy: bool = True):
         self.add_button.click()
         self.first_name.fill(fname)
         self.last_name.fill(lname)
         self.email_input.fill(email)
+        
+        if select_vacancy and self.vacancy_dropdown.is_visible():
+            self.vacancy_dropdown.click()
+            self.page.wait_for_timeout(400)
+            vac_opts = self.page.locator("div[role='listbox'] .oxd-select-option:not(:has-text('-- Select --'))")
+            if vac_opts.count() > 0:
+                vac_opts.first.click()
+                
         self.save_button.click()
