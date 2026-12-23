@@ -86,7 +86,7 @@ def focus_browser_window():
 
 def auto_send_to_chat():
     """Tự động chuyển sang Bado AI, click vào khung nhập liệu và dán gửi tin nhắn."""
-    notification_msg = "Đã chạy xong toàn bộ 35 Test Cases Mission 05 và đã đẩy bằng chứng lên GitHub! Mời Model 02 kiểm tra evidence và mở Pull Request."
+    notification_msg = "Đã chạy xong toàn bộ 10 Test Cases cốt lõi Mission 05 và đã đẩy bằng chứng lên GitHub! Mời Model 04 kiểm tra và phê duyệt PR."
     print("\n" + "=" * 75)
     print("  [AUTO CHAT BRIDGE] ĐANG TỰ ĐỘNG GỬI THÔNG BÁO VÀO BADO AI...")
     print("=" * 75)
@@ -135,7 +135,7 @@ def run_e2e_tests_and_sync():
     start_time = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     print("\n" + "=" * 75)
     print("  ORANGEHRM REAL BROWSER PLAYWRIGHT TEST EXECUTION & AUTO SYNC BRIDGE")
-    print("  MISSION 05: BUSINESS LOGIC, DATA INTEGRITY & E2E WORKFLOW SUITE (35 TCs)")
+    print("  MISSION 05: TOP 10 CORE TEST CASES (BUSINESS LOGIC, DATA INTEGRITY & E2E)")
     print(f"  Start Time: {start_time}")
     print(f"  Target Branch: {TARGET_BRANCH}")
     print("=" * 75)
