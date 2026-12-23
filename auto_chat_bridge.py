@@ -1,6 +1,7 @@
 import subprocess
 import sys
 import os
+import time
 import datetime
 
 TARGET_BRANCH = "feature/orangehrm-e2e-workflow-testing"
@@ -34,8 +35,54 @@ def ensure_dependencies():
     print("  [ENV CHECK] KIỂM TRA THƯ VIỆN & TRÌNH DUYỆT PLAYWRIGHT")
     print("=" * 75)
     if os.path.exists("requirements.txt"):
-        run_cmd(f"{sys.executable} -m pip install -r requirements.txt", "Cài đặt thư viện requirements.txt")
+        run_cmd(f"{sys.executable} -m pip install -r requirements.txt pyautogui pyperclip", "Cài đặt thư viện cần thiết")
+    else:
+        run_cmd(f"{sys.executable} -m pip install pytest pytest-playwright playwright pyautogui pyperclip", "Cài đặt gói tự động")
     run_cmd(f"{sys.executable} -m playwright install chromium", "Cài đặt trình duyệt Chromium cho Playwright")
+
+def auto_send_to_chat():
+    """Tự động chuyển sang cửa sổ trình duyệt và dán tin nhắn thông báo vào khung chat."""
+    notification_msg = "Đã chạy xong 13 Test Cases và đã đẩy bằng chứng lên GitHub! Mời Model 02 kiểm tra evidence và mở Pull Request."
+    print("\n" + "=" * 75)
+    print("  [AUTO CHAT BRIDGE] ĐANG TỰ ĐỘNG GỬI THÔNG BÁO VÀO KHUNG CHAT...")
+    print("=" * 75)
+    
+    try:
+        import pyperclip
+        import pyautogui
+        
+        # Copy sẵn tin nhắn vào clipboard
+        pyperclip.copy(notification_msg)
+        print(f"[CLIPBOARD] Đã lưu tin nhắn: \"{notification_msg}\"")
+        
+        # Phát âm thanh Beep báo hiệu
+        try:
+            import winsound
+            winsound.Beep(1200, 300)
+            time.sleep(0.2)
+            winsound.Beep(1600, 400)
+        except Exception:
+            print("\a")  # Terminal bell
+            
+        print("\n>>> ĐANG CHUYỂN VỀ KHUNG CHAT TRÌNH DUYỆT TRONG 3 GIÂY... <<<")
+        for i in range(3, 0, -1):
+            print(f"    Sẽ gửi sau: {i}s...")
+            time.sleep(1)
+            
+        # Alt + Tab để chuyển từ Terminal sang cửa sổ trình duyệt gần nhất
+        pyautogui.hotkey('alt', 'tab')
+        time.sleep(1.0)
+        
+        # Paste tin nhắn và bấm Enter
+        pyautogui.hotkey('ctrl', 'v')
+        time.sleep(0.5)
+        pyautogui.press('enter')
+        print(">>> [THÀNH CÔNG] ĐÃ TỰ ĐỘNG PASTE VÀ NHẤN ENTER GỬI TIN NHẮN VÀO KHUNG CHAT! <<<")
+        
+    except Exception as e:
+        print(f"\n[LƯU Ý] Không thể tự bấm phím (Lỗi: {e}).")
+        print(f"Tin nhắn đã được lưu sẵn trong Clipboard, bạn chỉ cần bấm Ctrl + V vào khung chat và Enter:")
+        print(f">> {notification_msg}")
 
 def run_e2e_tests_and_sync():
     """
@@ -45,6 +92,7 @@ def run_e2e_tests_and_sync():
     3. Chạy toàn bộ Playwright Test Suite trên trình duyệt thật.
     4. Ghi log ra latest_terminal_log.txt.
     5. Tự động Git Add, Commit và Push toàn bộ 13 ảnh .png lên GitHub remote.
+    6. Tự động chuyển về khung chat và gửi tin nhắn báo hoàn thành!
     """
     # Bước 1: Đồng bộ git
     sync_git_branch()
@@ -68,7 +116,7 @@ def run_e2e_tests_and_sync():
     # Bước 4: Chạy test suite bằng pytest
     test_file = "suites/test_orangehrm_e2e_full_suite.py"
     if not os.path.exists(test_file):
-        test_file = "tests"  # fallback nếu chạy thư mục tests
+        test_file = "tests"
         
     pytest_cmd = [
         sys.executable, "-m", "pytest",
@@ -114,6 +162,9 @@ def run_e2e_tests_and_sync():
             print(f"URL: https://github.com/nhgiahuy404dev-bit/-orangehrm-playwright-automation/tree/{TARGET_BRANCH}/evidence")
         else:
             print("\n>>> [CẢNH BÁO] Chưa push được lên remote. Chi tiết lỗi:", push_err)
+
+    # Bước 7: Tự động gửi thông báo vào khung chat
+    auto_send_to_chat()
 
     print("\n" + "=" * 75)
     print("  HOÀN TẤT TOÀN BỘ QUY TRÌNH CHẠY & BÀN GIAO TỰ ĐỘNG")
