@@ -16,7 +16,7 @@ suites/test_orangehrm_e2e_full_suite.py::test_tc_pim_002_update_personal_details
 suites/test_orangehrm_e2e_full_suite.py::test_tc_pim_003_search_employee_by_id[chromium] PASSED
 suites/test_orangehrm_e2e_full_suite.py::test_tc_pim_004_search_reset_filter[chromium] PASSED
 suites/test_orangehrm_e2e_full_suite.py::test_tc_leave_001_apply_success[chromium] FAILED
-suites/test_orangehrm_e2e_full_suite.py::test_tc_leave_002_my_leave_status_check[chromium] FAILED
+suites/test_orangehrm_e2e_full_suite.py::test_tc_leave_002_my_leave_status_check[chromium] PASSED
 suites/test_orangehrm_e2e_full_suite.py::test_tc_leave_003_apply_validation_error[chromium] FAILED
 suites/test_orangehrm_e2e_full_suite.py::test_tc_recruit_001_add_candidate_success[chromium] PASSED
 suites/test_orangehrm_e2e_full_suite.py::test_tc_recruit_002_shortlist_state_transition[chromium] PASSED
@@ -27,7 +27,7 @@ suites/test_orangehrm_e2e_full_suite.py::test_tc_dir_001_search_employee_card[ch
 __________________ test_tc_leave_001_apply_success[chromium] __________________
 
 authenticated_page = <Page url='https://opensource-demo.orangehrmlive.com/web/index.php/leave/applyLeave'>
-evidence = <utils.visual_evidence.VisualEvidenceHelper object at 0x000001E0FE8302F0>
+evidence = <utils.visual_evidence.VisualEvidenceHelper object at 0x000001A3619FA3F0>
 
     def test_tc_leave_001_apply_success(authenticated_page: Page, evidence):
         leave = LeavePage(authenticated_page)
@@ -36,8 +36,8 @@ evidence = <utils.visual_evidence.VisualEvidenceHelper object at 0x000001E0FE830
 
 suites\test_orangehrm_e2e_full_suite.py:101: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-pages\leave_page.py:25: in apply_leave
-    self.leave_type_dropdown.click()
+pages\leave_page.py:30: in apply_leave
+    self.leave_type_dropdown.click(force=True)
 C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\sync_api\_generated.py:11021: in click
     self._sync(
 C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_locator.py:174: in click
@@ -49,8 +49,8 @@ C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_i
     return await self._connection.wrap_api_call(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = <playwright._impl._connection.Connection object at 0x000001E0FE80E240>
-cb = <function Channel.send.<locals>.<lambda> at 0x000001E0FE8A7C40>
+self = <playwright._impl._connection.Connection object at 0x000001A3619F9D00>
+cb = <function Channel.send.<locals>.<lambda> at 0x000001A36178EE80>
 is_internal = False, title = None
 
     async def wrap_api_call(
@@ -72,65 +72,18 @@ is_internal = False, title = None
 E           playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
 E           Call log:
 E             - waiting for locator(".oxd-select-text").first
-E               - locator resolved to <div data-v-67d2aedf="" data-v-13cf171c="" class="oxd-select-text oxd-select-text--active">…</div>
-E             - attempting click action
-E               2 × waiting for element to be visible, enabled and stable
-E                 - element is visible, enabled and stable
-E                 - scrolling into view if needed
-E                 - done scrolling
-E                 - <div data-v-d5bfe35b="" class="oxd-form-loader">…</div> intercepts pointer events
-E               - retrying click action
-E               - waiting 20ms
-E               2 × waiting for element to be visible, enabled and stable
-E                 - element is visible, enabled and stable
-E                 - scrolling into view if needed
-E                 - done scrolling
-E                 - <div data-v-d5bfe35b="" class="oxd-form-loader">…</div> intercepts pointer events
-E               - retrying click action
-E                 - waiting 100ms
-E               5 × waiting for element to be visible, enabled and stable
-E                 - element is visible, enabled and stable
-E                 - scrolling into view if needed
-E                 - done scrolling
-E                 - <div data-v-d5bfe35b="" class="oxd-form-loader">…</div> intercepts pointer events
-E               - retrying click action
-E                 - waiting 500ms
-E               - waiting for element to be visible, enabled and stable
-E             - element was detached from the DOM, retrying
 
 C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_connection.py:636: TimeoutError
-______________ test_tc_leave_002_my_leave_status_check[chromium] ______________
-
-authenticated_page = <Page url='https://opensource-demo.orangehrmlive.com/web/index.php/leave/viewMyLeaveList'>
-evidence = <utils.visual_evidence.VisualEvidenceHelper object at 0x000001E0FE80DC10>
-
-    def test_tc_leave_002_my_leave_status_check(authenticated_page: Page, evidence):
-        leave = LeavePage(authenticated_page)
-        leave.leave_menu.click()
-        leave.my_leave_tab.click()
-    
-        # B\u1ea3ng My Leave c\xf3 th\u1ec3 c\xf3 b\u1ea3n ghi ho\u1eb7c 'No Records Found', c\u1ea3 2 \u0111\u1ec1u l\xe0 tr\u1ea1ng th\xe1i h\u1ee3p l\u1ec7
-        table_container = authenticated_page.locator(".oxd-table, text='No Records Found'").first
->       expect(table_container).to_be_visible(timeout=10000)
-E       AssertionError: Locator expected to be visible
-E       Actual value: None
-E       Error: Unexpected token "=" while parsing css selector ".oxd-table, text='No Records Found'". Did you mean to CSS.escape it? 
-E       Call log:
-E         - Expect "to_be_visible" .oxd-table, text='No Records Found' >> nth=0 with timeout 10000ms
-E         - waiting for .oxd-table, text='No Records Found' >> nth=0
-
-suites\test_orangehrm_e2e_full_suite.py:123: AssertionError
 _____________ test_tc_leave_003_apply_validation_error[chromium] ______________
 
 authenticated_page = <Page url='https://opensource-demo.orangehrmlive.com/web/index.php/leave/applyLeave'>
-evidence = <utils.visual_evidence.VisualEvidenceHelper object at 0x000001E0FE80CEC0>
+evidence = <utils.visual_evidence.VisualEvidenceHelper object at 0x000001A3618A75F0>
 
     def test_tc_leave_003_apply_validation_error(authenticated_page: Page, evidence):
         leave = LeavePage(authenticated_page)
         leave.navigate_to_apply()
-        authenticated_page.wait_for_selector(".oxd-form-loader", state="hidden", timeout=12000)
-        leave.apply_button.wait_for(state="visible", timeout=10000)
->       leave.apply_button.click()
+        leave.wait_loader()
+>       leave.apply_button.click(force=True)
 
 suites\test_orangehrm_e2e_full_suite.py:131: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
@@ -145,8 +98,8 @@ C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_i
     return await self._connection.wrap_api_call(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = <playwright._impl._connection.Connection object at 0x000001E0FE80DA30>
-cb = <function Channel.send.<locals>.<lambda> at 0x000001E0FE8A4540>
+self = <playwright._impl._connection.Connection object at 0x000001A361238890>
+cb = <function Channel.send.<locals>.<lambda> at 0x000001A361A613A0>
 is_internal = False, title = None
 
     async def wrap_api_call(
@@ -168,31 +121,6 @@ is_internal = False, title = None
 E           playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
 E           Call log:
 E             - waiting for get_by_role("button", name="Apply")
-E               - locator resolved to <button type="submit" data-v-10d463b7="" class="oxd-button oxd-button--medium oxd-button--secondary orangehrm-left-space">…</button>
-E             - attempting click action
-E               2 × waiting for element to be visible, enabled and stable
-E                 - element is visible, enabled and stable
-E                 - scrolling into view if needed
-E                 - done scrolling
-E                 - <div data-v-d5bfe35b="" class="oxd-form-loader">…</div> intercepts pointer events
-E               - retrying click action
-E               - waiting 20ms
-E               2 × waiting for element to be visible, enabled and stable
-E                 - element is visible, enabled and stable
-E                 - scrolling into view if needed
-E                 - done scrolling
-E                 - <div data-v-d5bfe35b="" class="oxd-form-loader">…</div> intercepts pointer events
-E               - retrying click action
-E                 - waiting 100ms
-E               - waiting for element to be visible, enabled and stable
-E               - element is visible, enabled and stable
-E               - scrolling into view if needed
-E               - done scrolling
-E               - <div data-v-d5bfe35b="" class="oxd-form-loader">…</div> intercepts pointer events
-E             - retrying click action
-E               - waiting 500ms
-E               - waiting for element to be visible, enabled and stable
-E             - element was detached from the DOM, retrying
 
 C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_connection.py:636: TimeoutError
 ---- generated xml file: D:\Workspace\AI_Agents\evidence\results_perf.xml -----
@@ -200,63 +128,7 @@ C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_i
 FAILED suites/test_orangehrm_e2e_full_suite.py::test_tc_leave_001_apply_success[chromium] - playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
 Call log:
   - waiting for locator(".oxd-select-text").first
-    - locator resolved to <div data-v-67d2aedf="" data-v-13cf171c="" class="oxd-select-text oxd-select-text--active">…</div>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is visible, enabled and stable
-      - scrolling into view if needed
-      - done scrolling
-      - <div data-v-d5bfe35b="" class="oxd-form-loader">…</div> intercepts pointer events
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is visible, enabled and stable
-      - scrolling into view if needed
-      - done scrolling
-      - <div data-v-d5bfe35b="" class="oxd-form-loader">…</div> intercepts pointer events
-    - retrying click action
-      - waiting 100ms
-    5 × waiting for element to be visible, enabled and stable
-      - element is visible, enabled and stable
-      - scrolling into view if needed
-      - done scrolling
-      - <div data-v-d5bfe35b="" class="oxd-form-loader">…</div> intercepts pointer events
-    - retrying click action
-      - waiting 500ms
-    - waiting for element to be visible, enabled and stable
-  - element was detached from the DOM, retrying
-FAILED suites/test_orangehrm_e2e_full_suite.py::test_tc_leave_002_my_leave_status_check[chromium] - AssertionError: Locator expected to be visible
-Actual value: None
-Error: Unexpected token "=" while parsing css selector ".oxd-table, text='No Records Found'". Did you mean to CSS.escape it? 
-Call log:
-  - Expect "to_be_visible" .oxd-table, text='No Records Found' >> nth=0 with timeout 10000ms
-  - waiting for .oxd-table, text='No Records Found' >> nth=0
 FAILED suites/test_orangehrm_e2e_full_suite.py::test_tc_leave_003_apply_validation_error[chromium] - playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
 Call log:
   - waiting for get_by_role("button", name="Apply")
-    - locator resolved to <button type="submit" data-v-10d463b7="" class="oxd-button oxd-button--medium oxd-button--secondary orangehrm-left-space">…</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is visible, enabled and stable
-      - scrolling into view if needed
-      - done scrolling
-      - <div data-v-d5bfe35b="" class="oxd-form-loader">…</div> intercepts pointer events
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is visible, enabled and stable
-      - scrolling into view if needed
-      - done scrolling
-      - <div data-v-d5bfe35b="" class="oxd-form-loader">…</div> intercepts pointer events
-    - retrying click action
-      - waiting 100ms
-    - waiting for element to be visible, enabled and stable
-    - element is visible, enabled and stable
-    - scrolling into view if needed
-    - done scrolling
-    - <div data-v-d5bfe35b="" class="oxd-form-loader">…</div> intercepts pointer events
-  - retrying click action
-    - waiting 500ms
-    - waiting for element to be visible, enabled and stable
-  - element was detached from the DOM, retrying
-================== 3 failed, 12 passed in 330.12s (0:05:30) ===================
+================== 2 failed, 13 passed in 482.29s (0:08:02) ===================

@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="15" time="330.118" timestamp="2026-12-23T11:16:50.379671+07:00" hostname="DESKTOP-M0D4HK8"><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_auth_001_login_success[chromium]" time="16.198" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_auth_002_login_invalid_credential[chromium]" time="7.562" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_auth_003_login_empty_validation[chromium]" time="5.519" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_dash_001_overview_and_navigation[chromium]" time="9.882" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_pim_001_add_employee_success[chromium]" time="28.308" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_pim_002_update_personal_details[chromium]" time="31.887" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_pim_003_search_employee_by_id[chromium]" time="14.603" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_pim_004_search_reset_filter[chromium]" time="28.959" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_leave_001_apply_success[chromium]" time="56.310"><failure message="playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.&#10;Call log:&#10;  - waiting for locator(&quot;.oxd-select-text&quot;).first&#10;    - locator resolved to &lt;div data-v-67d2aedf=&quot;&quot; data-v-13cf171c=&quot;&quot; class=&quot;oxd-select-text oxd-select-text--active&quot;&gt;…&lt;/div&gt;&#10;  - attempting click action&#10;    2 × waiting for element to be visible, enabled and stable&#10;      - element is visible, enabled and stable&#10;      - scrolling into view if needed&#10;      - done scrolling&#10;      - &lt;div data-v-d5bfe35b=&quot;&quot; class=&quot;oxd-form-loader&quot;&gt;…&lt;/div&gt; intercepts pointer events&#10;    - retrying click action&#10;    - waiting 20ms&#10;    2 × waiting for element to be visible, enabled and stable&#10;      - element is visible, enabled and stable&#10;      - scrolling into view if needed&#10;      - done scrolling&#10;      - &lt;div data-v-d5bfe35b=&quot;&quot; class=&quot;oxd-form-loader&quot;&gt;…&lt;/div&gt; intercepts pointer events&#10;    - retrying click action&#10;      - waiting 100ms&#10;    5 × waiting for element to be visible, enabled and stable&#10;      - element is visible, enabled and stable&#10;      - scrolling into view if needed&#10;      - done scrolling&#10;      - &lt;div data-v-d5bfe35b=&quot;&quot; class=&quot;oxd-form-loader&quot;&gt;…&lt;/div&gt; intercepts pointer events&#10;    - retrying click action&#10;      - waiting 500ms&#10;    - waiting for element to be visible, enabled and stable&#10;  - element was detached from the DOM, retrying">authenticated_page = &lt;Page url='https://opensource-demo.orangehrmlive.com/web/index.php/leave/applyLeave'&gt;
-evidence = &lt;utils.visual_evidence.VisualEvidenceHelper object at 0x000001E0FE8302F0&gt;
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="15" time="482.292" timestamp="2026-12-23T11:48:06.636938+07:00" hostname="DESKTOP-M0D4HK8"><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_auth_001_login_success[chromium]" time="32.609" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_auth_002_login_invalid_credential[chromium]" time="36.344" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_auth_003_login_empty_validation[chromium]" time="9.144" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_dash_001_overview_and_navigation[chromium]" time="23.842" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_pim_001_add_employee_success[chromium]" time="59.813" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_pim_002_update_personal_details[chromium]" time="26.062" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_pim_003_search_employee_by_id[chromium]" time="17.895" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_pim_004_search_reset_filter[chromium]" time="17.672" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_leave_001_apply_success[chromium]" time="68.889"><failure message="playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.&#10;Call log:&#10;  - waiting for locator(&quot;.oxd-select-text&quot;).first">authenticated_page = &lt;Page url='https://opensource-demo.orangehrmlive.com/web/index.php/leave/applyLeave'&gt;
+evidence = &lt;utils.visual_evidence.VisualEvidenceHelper object at 0x000001A3619FA3F0&gt;
 
     def test_tc_leave_001_apply_success(authenticated_page: Page, evidence):
         leave = LeavePage(authenticated_page)
@@ -8,8 +8,8 @@ evidence = &lt;utils.visual_evidence.VisualEvidenceHelper object at 0x000001E0FE
 
 suites\test_orangehrm_e2e_full_suite.py:101: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-pages\leave_page.py:25: in apply_leave
-    self.leave_type_dropdown.click()
+pages\leave_page.py:30: in apply_leave
+    self.leave_type_dropdown.click(force=True)
 C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\sync_api\_generated.py:11021: in click
     self._sync(
 C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_locator.py:174: in click
@@ -21,8 +21,8 @@ C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_i
     return await self._connection.wrap_api_call(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = &lt;playwright._impl._connection.Connection object at 0x000001E0FE80E240&gt;
-cb = &lt;function Channel.send.&lt;locals&gt;.&lt;lambda&gt; at 0x000001E0FE8A7C40&gt;
+self = &lt;playwright._impl._connection.Connection object at 0x000001A3619F9D00&gt;
+cb = &lt;function Channel.send.&lt;locals&gt;.&lt;lambda&gt; at 0x000001A36178EE80&gt;
 is_internal = False, title = None
 
     async def wrap_api_call(
@@ -44,59 +44,15 @@ is_internal = False, title = None
 E           playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
 E           Call log:
 E             - waiting for locator(".oxd-select-text").first
-E               - locator resolved to &lt;div data-v-67d2aedf="" data-v-13cf171c="" class="oxd-select-text oxd-select-text--active"&gt;…&lt;/div&gt;
-E             - attempting click action
-E               2 × waiting for element to be visible, enabled and stable
-E                 - element is visible, enabled and stable
-E                 - scrolling into view if needed
-E                 - done scrolling
-E                 - &lt;div data-v-d5bfe35b="" class="oxd-form-loader"&gt;…&lt;/div&gt; intercepts pointer events
-E               - retrying click action
-E               - waiting 20ms
-E               2 × waiting for element to be visible, enabled and stable
-E                 - element is visible, enabled and stable
-E                 - scrolling into view if needed
-E                 - done scrolling
-E                 - &lt;div data-v-d5bfe35b="" class="oxd-form-loader"&gt;…&lt;/div&gt; intercepts pointer events
-E               - retrying click action
-E                 - waiting 100ms
-E               5 × waiting for element to be visible, enabled and stable
-E                 - element is visible, enabled and stable
-E                 - scrolling into view if needed
-E                 - done scrolling
-E                 - &lt;div data-v-d5bfe35b="" class="oxd-form-loader"&gt;…&lt;/div&gt; intercepts pointer events
-E               - retrying click action
-E                 - waiting 500ms
-E               - waiting for element to be visible, enabled and stable
-E             - element was detached from the DOM, retrying
 
-C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_connection.py:636: TimeoutError</failure></testcase><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_leave_002_my_leave_status_check[chromium]" time="12.684"><failure message="AssertionError: Locator expected to be visible&#10;Actual value: None&#10;Error: Unexpected token &quot;=&quot; while parsing css selector &quot;.oxd-table, text='No Records Found'&quot;. Did you mean to CSS.escape it? &#10;Call log:&#10;  - Expect &quot;to_be_visible&quot; .oxd-table, text='No Records Found' &gt;&gt; nth=0 with timeout 10000ms&#10;  - waiting for .oxd-table, text='No Records Found' &gt;&gt; nth=0">authenticated_page = &lt;Page url='https://opensource-demo.orangehrmlive.com/web/index.php/leave/viewMyLeaveList'&gt;
-evidence = &lt;utils.visual_evidence.VisualEvidenceHelper object at 0x000001E0FE80DC10&gt;
-
-    def test_tc_leave_002_my_leave_status_check(authenticated_page: Page, evidence):
-        leave = LeavePage(authenticated_page)
-        leave.leave_menu.click()
-        leave.my_leave_tab.click()
-    
-        # Bảng My Leave có thể có bản ghi hoặc 'No Records Found', cả 2 đều là trạng thái hợp lệ
-        table_container = authenticated_page.locator(".oxd-table, text='No Records Found'").first
-&gt;       expect(table_container).to_be_visible(timeout=10000)
-E       AssertionError: Locator expected to be visible
-E       Actual value: None
-E       Error: Unexpected token "=" while parsing css selector ".oxd-table, text='No Records Found'". Did you mean to CSS.escape it? 
-E       Call log:
-E         - Expect "to_be_visible" .oxd-table, text='No Records Found' &gt;&gt; nth=0 with timeout 10000ms
-E         - waiting for .oxd-table, text='No Records Found' &gt;&gt; nth=0
-
-suites\test_orangehrm_e2e_full_suite.py:123: AssertionError</failure></testcase><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_leave_003_apply_validation_error[chromium]" time="46.649"><failure message="playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.&#10;Call log:&#10;  - waiting for get_by_role(&quot;button&quot;, name=&quot;Apply&quot;)&#10;    - locator resolved to &lt;button type=&quot;submit&quot; data-v-10d463b7=&quot;&quot; class=&quot;oxd-button oxd-button--medium oxd-button--secondary orangehrm-left-space&quot;&gt;…&lt;/button&gt;&#10;  - attempting click action&#10;    2 × waiting for element to be visible, enabled and stable&#10;      - element is visible, enabled and stable&#10;      - scrolling into view if needed&#10;      - done scrolling&#10;      - &lt;div data-v-d5bfe35b=&quot;&quot; class=&quot;oxd-form-loader&quot;&gt;…&lt;/div&gt; intercepts pointer events&#10;    - retrying click action&#10;    - waiting 20ms&#10;    2 × waiting for element to be visible, enabled and stable&#10;      - element is visible, enabled and stable&#10;      - scrolling into view if needed&#10;      - done scrolling&#10;      - &lt;div data-v-d5bfe35b=&quot;&quot; class=&quot;oxd-form-loader&quot;&gt;…&lt;/div&gt; intercepts pointer events&#10;    - retrying click action&#10;      - waiting 100ms&#10;    - waiting for element to be visible, enabled and stable&#10;    - element is visible, enabled and stable&#10;    - scrolling into view if needed&#10;    - done scrolling&#10;    - &lt;div data-v-d5bfe35b=&quot;&quot; class=&quot;oxd-form-loader&quot;&gt;…&lt;/div&gt; intercepts pointer events&#10;  - retrying click action&#10;    - waiting 500ms&#10;    - waiting for element to be visible, enabled and stable&#10;  - element was detached from the DOM, retrying">authenticated_page = &lt;Page url='https://opensource-demo.orangehrmlive.com/web/index.php/leave/applyLeave'&gt;
-evidence = &lt;utils.visual_evidence.VisualEvidenceHelper object at 0x000001E0FE80CEC0&gt;
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_connection.py:636: TimeoutError</failure></testcase><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_leave_002_my_leave_status_check[chromium]" time="15.197" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_leave_003_apply_validation_error[chromium]" time="50.760"><failure message="playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.&#10;Call log:&#10;  - waiting for get_by_role(&quot;button&quot;, name=&quot;Apply&quot;)">authenticated_page = &lt;Page url='https://opensource-demo.orangehrmlive.com/web/index.php/leave/applyLeave'&gt;
+evidence = &lt;utils.visual_evidence.VisualEvidenceHelper object at 0x000001A3618A75F0&gt;
 
     def test_tc_leave_003_apply_validation_error(authenticated_page: Page, evidence):
         leave = LeavePage(authenticated_page)
         leave.navigate_to_apply()
-        authenticated_page.wait_for_selector(".oxd-form-loader", state="hidden", timeout=12000)
-        leave.apply_button.wait_for(state="visible", timeout=10000)
-&gt;       leave.apply_button.click()
+        leave.wait_loader()
+&gt;       leave.apply_button.click(force=True)
 
 suites\test_orangehrm_e2e_full_suite.py:131: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
@@ -111,8 +67,8 @@ C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_i
     return await self._connection.wrap_api_call(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = &lt;playwright._impl._connection.Connection object at 0x000001E0FE80DA30&gt;
-cb = &lt;function Channel.send.&lt;locals&gt;.&lt;lambda&gt; at 0x000001E0FE8A4540&gt;
+self = &lt;playwright._impl._connection.Connection object at 0x000001A361238890&gt;
+cb = &lt;function Channel.send.&lt;locals&gt;.&lt;lambda&gt; at 0x000001A361A613A0&gt;
 is_internal = False, title = None
 
     async def wrap_api_call(
@@ -134,30 +90,5 @@ is_internal = False, title = None
 E           playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
 E           Call log:
 E             - waiting for get_by_role("button", name="Apply")
-E               - locator resolved to &lt;button type="submit" data-v-10d463b7="" class="oxd-button oxd-button--medium oxd-button--secondary orangehrm-left-space"&gt;…&lt;/button&gt;
-E             - attempting click action
-E               2 × waiting for element to be visible, enabled and stable
-E                 - element is visible, enabled and stable
-E                 - scrolling into view if needed
-E                 - done scrolling
-E                 - &lt;div data-v-d5bfe35b="" class="oxd-form-loader"&gt;…&lt;/div&gt; intercepts pointer events
-E               - retrying click action
-E               - waiting 20ms
-E               2 × waiting for element to be visible, enabled and stable
-E                 - element is visible, enabled and stable
-E                 - scrolling into view if needed
-E                 - done scrolling
-E                 - &lt;div data-v-d5bfe35b="" class="oxd-form-loader"&gt;…&lt;/div&gt; intercepts pointer events
-E               - retrying click action
-E                 - waiting 100ms
-E               - waiting for element to be visible, enabled and stable
-E               - element is visible, enabled and stable
-E               - scrolling into view if needed
-E               - done scrolling
-E               - &lt;div data-v-d5bfe35b="" class="oxd-form-loader"&gt;…&lt;/div&gt; intercepts pointer events
-E             - retrying click action
-E               - waiting 500ms
-E               - waiting for element to be visible, enabled and stable
-E             - element was detached from the DOM, retrying
 
-C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_connection.py:636: TimeoutError</failure></testcase><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_recruit_001_add_candidate_success[chromium]" time="20.920" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_recruit_002_shortlist_state_transition[chromium]" time="17.292" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_admin_001_search_system_users[chromium]" time="18.532" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_dir_001_search_employee_card[chromium]" time="14.204" /></testsuite></testsuites>
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_connection.py:636: TimeoutError</failure></testcase><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_recruit_001_add_candidate_success[chromium]" time="40.679" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_recruit_002_shortlist_state_transition[chromium]" time="40.124" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_admin_001_search_system_users[chromium]" time="19.851" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_dir_001_search_employee_card[chromium]" time="22.732" /></testsuite></testsuites>
