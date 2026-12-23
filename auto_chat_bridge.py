@@ -5,6 +5,7 @@ import time
 import datetime
 
 TARGET_BRANCH = "feature/QA-MISSION-05-bizlogic-data-integrity-e2e"
+WORKSPACE_DIR = r"D:\Workspace\AI_Agents"
 
 def run_cmd(cmd, description="", check=False):
     """Thực thi lệnh shell và in log trực tiếp."""
@@ -21,13 +22,28 @@ def run_cmd(cmd, description="", check=False):
     return proc.returncode, proc.stdout, proc.stderr
 
 def sync_git_branch():
-    """Tự động fetch, chuyển đúng branch mục tiêu và pull code mới nhất."""
+    """Tự động chuyển thư mục làm việc, fetch, checkout và trỏ đúng tới branch cần làm."""
     print("=" * 75)
-    print(f"  [GIT SYNC] ĐỒNG BỘ MÃ NGUỒN VỀ NHÁNH: {TARGET_BRANCH}")
+    print(f"  [GIT SYNC] ĐỒNG BỘ MÃ NGUỒN VỀ NHÁNH MỤC TIÊU: {TARGET_BRANCH}")
     print("=" * 75)
-    run_cmd("git fetch origin", "Tải danh sách nhánh mới từ GitHub")
-    run_cmd(f"git checkout -B {TARGET_BRANCH} origin/{TARGET_BRANCH}", f"Chuyển sang nhánh {TARGET_BRANCH}")
-    run_cmd(f"git pull origin {TARGET_BRANCH}", f"Kéo code mới nhất từ origin/{TARGET_BRANCH}")
+    
+    # 1. Đảm bảo chuyển đúng vào thư mục D:\Workspace\AI_Agents
+    if os.path.exists(WORKSPACE_DIR):
+        try:
+            os.chdir(WORKSPACE_DIR)
+            print(f"[CWD] Đã chuyển thư mục làm việc về: {os.getcwd()}")
+        except Exception as e:
+            print(f"[CWD ERROR] Không thể chuyển thư mục: {e}")
+
+    # 2. git fetch origin
+    run_cmd("git fetch origin", "1. Tải danh sách nhánh mới từ remote (git fetch origin)")
+    
+    # 3. git checkout và trỏ đúng tới branch cần làm
+    run_cmd(f"git checkout {TARGET_BRANCH}", f"2. Chuyển sang nhánh {TARGET_BRANCH}")
+    run_cmd(f"git checkout -B {TARGET_BRANCH} origin/{TARGET_BRANCH}", f"2b. Đảm bảo liên kết chuẩn origin/{TARGET_BRANCH}")
+    
+    # 4. git pull origin TARGET_BRANCH
+    run_cmd(f"git pull origin {TARGET_BRANCH}", f"3. Kéo code mới nhất (git pull origin {TARGET_BRANCH})")
 
 def ensure_dependencies():
     """Tự động kiểm tra và cài đặt dependencies nếu chưa có."""
@@ -96,14 +112,12 @@ def auto_send_to_chat():
             pyautogui.hotkey('alt', 'tab')
             time.sleep(1.2)
             
-        # Click nhẹ vào khoảng giữa bên dưới màn hình để chắc chắn con trỏ chuột rơi vào ô nhập liệu chatbox
         screen_w, screen_h = pyautogui.size()
         chatbox_x = int(screen_w / 2)
-        chatbox_y = int(screen_h * 0.92)  # Vị trí thông thường của ô chat input
+        chatbox_y = int(screen_h * 0.92)
         pyautogui.click(chatbox_x, chatbox_y)
         time.sleep(0.5)
         
-        # Dán tin nhắn qua clipboard và gõ phím Enter
         pyautogui.hotkey('ctrl', 'v')
         time.sleep(0.5)
         pyautogui.press('enter')
