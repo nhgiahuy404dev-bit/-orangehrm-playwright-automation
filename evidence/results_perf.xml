@@ -1,94 +1,126 @@
-<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="15" time="482.292" timestamp="2026-12-23T11:48:06.636938+07:00" hostname="DESKTOP-M0D4HK8"><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_auth_001_login_success[chromium]" time="32.609" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_auth_002_login_invalid_credential[chromium]" time="36.344" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_auth_003_login_empty_validation[chromium]" time="9.144" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_dash_001_overview_and_navigation[chromium]" time="23.842" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_pim_001_add_employee_success[chromium]" time="59.813" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_pim_002_update_personal_details[chromium]" time="26.062" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_pim_003_search_employee_by_id[chromium]" time="17.895" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_pim_004_search_reset_filter[chromium]" time="17.672" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_leave_001_apply_success[chromium]" time="68.889"><failure message="playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.&#10;Call log:&#10;  - waiting for locator(&quot;.oxd-select-text&quot;).first">authenticated_page = &lt;Page url='https://opensource-demo.orangehrmlive.com/web/index.php/leave/applyLeave'&gt;
-evidence = &lt;utils.visual_evidence.VisualEvidenceHelper object at 0x000001A3619FA3F0&gt;
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="15" time="478.473" timestamp="2026-12-23T11:58:36.924082+07:00" hostname="DESKTOP-M0D4HK8"><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_auth_001_login_success[chromium]" time="21.008" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_auth_002_login_invalid_credential[chromium]" time="20.947" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_auth_003_login_empty_validation[chromium]" time="9.766" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_dash_001_overview_and_navigation[chromium]" time="40.379"><failure message="AssertionError: Locator expected to be visible&#10;Actual value: None&#10;Error: element(s) not found &#10;Call log:&#10;  - Expect &quot;to_be_visible&quot; locator(&quot;.orangehrm-quick-launch-card&quot;).first with timeout 5000ms&#10;  - waiting for locator(&quot;.orangehrm-quick-launch-card&quot;).first&#10;&#10;Aria snapshot:&#10;- complementary:&#10;  - navigation &quot;Sidepanel&quot;:&#10;    - link &quot;client brand banner&quot;:&#10;      - /url: https://www.orangehrm.com/&#10;      - img &quot;client brand banner&quot;&#10;    - textbox &quot;Search&quot;&#10;    - button &quot;&quot;&#10;    - separator&#10;    - list:&#10;      - listitem:&#10;        - link &quot;Admin&quot;:&#10;          - /url: /web/index.php/admin/viewAdminModule&#10;      - listitem:&#10;        - link &quot;PIM&quot;:&#10;          - /url: /web/index.php/pim/viewPimModule&#10;      - listitem:&#10;        - link &quot;Leave&quot;:&#10;          - /url: /web/index.php/leave/viewLeaveModule&#10;      - listitem:&#10;        - link &quot;Time&quot;:&#10;          - /url: /web/index.php/time/viewTimeModule&#10;      - listitem:&#10;        - link &quot;Recruitment&quot;:&#10;          - /url: /web/index.php/recruitment/viewRecruitmentModule&#10;      - listitem:&#10;        - link &quot;My Info&quot;:&#10;          - /url: /web/index.php/pim/viewMyDetails&#10;      - listitem:&#10;        - link &quot;Performance&quot;:&#10;          - /url: /web/index.php/performance/viewPerformanceModule&#10;      - listitem:&#10;        - link &quot;Dashboard&quot;:&#10;          - /url: /web/index.php/dashboard/index&#10;      - listitem:&#10;        - link &quot;Directory&quot;:&#10;          - /url: /web/index.php/directory/viewDirectory&#10;      - listitem:&#10;        - link &quot;Maintenance&quot;:&#10;          - /url: /web/index.php/maintenance/viewMaintenanceModule&#10;      - listitem:&#10;        - link &quot;Claim&quot;:&#10;          - /url: /web/index.php/claim/viewClaimModule&#10;          - img&#10;          - text: Claim&#10;      - listitem:&#10;        - link &quot;Buzz&quot;:&#10;          - /url: /web/index.php/buzz/viewBuzz&#10;- banner:&#10;  - heading &quot;Dashboard&quot; [level=6]&#10;  - link &quot;Upgrade&quot;:&#10;    - /url: https://orangehrm.com/open-source/upgrade-to-advanced&#10;    - button &quot;Upgrade&quot;&#10;  - list:&#10;    - listitem:&#10;      - img &quot;profile picture&quot;&#10;      - paragraph: Surya Kiran&#10;      - text: &#10;  - navigation &quot;Topbar Menu&quot;:&#10;    - list:&#10;      - button &quot;&quot;&#10;- text: &#10;- paragraph: Time at Work&#10;- separator&#10;- img &quot;profile picture&quot;&#10;- paragraph: Punched Out&#10;- paragraph: &quot;Punched Out: Mar 29th at 01:19 PM (GMT 7)&quot;&#10;- text: 0h 0m Today&#10;- button &quot;&quot;&#10;- separator&#10;- paragraph: This Week&#10;- paragraph: Dec 21 - Dec 27&#10;- text: &#10;- paragraph: 0h 0m&#10;- text: &#10;- paragraph: My Actions&#10;- separator&#10;- button&#10;- paragraph: (1) Pending Self Review&#10;- button&#10;- paragraph: (1) Candidate to Interview&#10;- text: &#10;- paragraph: Quick Launch&#10;- separator&#10;- text: &#10;- paragraph: Buzz Latest Posts&#10;- separator&#10;- paragraph: Employees on Leave Today&#10;- text: &#10;- separator&#10;- text: &#10;- paragraph: Employee Distribution by Sub Unit&#10;- separator&#10;- list:&#10;  - listitem: Administration&#10;  - listitem: Engineering&#10;  - listitem: Finance&#10;  - listitem: Human Resources&#10;  - listitem: Sales &amp; Marketing&#10;  - listitem: Client Services&#10;  - listitem: Unassigned&#10;- text: &#10;- paragraph: Employee Distribution by Location&#10;- separator&#10;- paragraph: OrangeHRM OS 5.9.1&#10;- paragraph:&#10;  - text: © 2005 - 2026&#10;  - link &quot;OrangeHRM, Inc&quot;:&#10;    - /url: http://www.orangehrm.com&#10;  - text: . All rights reserved.">authenticated_page = &lt;Page url='https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index'&gt;
+evidence = &lt;utils.visual_evidence.VisualEvidenceHelper object at 0x0000012D3187C950&gt;
 
-    def test_tc_leave_001_apply_success(authenticated_page: Page, evidence):
-        leave = LeavePage(authenticated_page)
-        leave.navigate_to_apply()
-&gt;       leave.apply_leave("Leave", "2026-11-10", "2026-11-12")
+    def test_tc_dash_001_overview_and_navigation(authenticated_page: Page, evidence):
+        dash = DashboardPage(authenticated_page)
+        expect(dash.sidebar_nav).to_be_visible()
+&gt;       expect(dash.quick_launch_cards.first).to_be_visible()
+E       AssertionError: Locator expected to be visible
+E       Actual value: None
+E       Error: element(s) not found 
+E       Call log:
+E         - Expect "to_be_visible" locator(".orangehrm-quick-launch-card").first with timeout 5000ms
+E         - waiting for locator(".orangehrm-quick-launch-card").first
+E       
+E       Aria snapshot:
+E       - complementary:
+E         - navigation "Sidepanel":
+E           - link "client brand banner":
+E             - /url: https://www.orangehrm.com/
+E             - img "client brand banner"
+E           - textbox "Search"
+E           - button ""
+E           - separator
+E           - list:
+E             - listitem:
+E               - link "Admin":
+E                 - /url: /web/index.php/admin/viewAdminModule
+E             - listitem:
+E               - link "PIM":
+E                 - /url: /web/index.php/pim/viewPimModule
+E             - listitem:
+E               - link "Leave":
+E                 - /url: /web/index.php/leave/viewLeaveModule
+E             - listitem:
+E               - link "Time":
+E                 - /url: /web/index.php/time/viewTimeModule
+E             - listitem:
+E               - link "Recruitment":
+E                 - /url: /web/index.php/recruitment/viewRecruitmentModule
+E             - listitem:
+E               - link "My Info":
+E                 - /url: /web/index.php/pim/viewMyDetails
+E             - listitem:
+E               - link "Performance":
+E                 - /url: /web/index.php/performance/viewPerformanceModule
+E             - listitem:
+E               - link "Dashboard":
+E                 - /url: /web/index.php/dashboard/index
+E             - listitem:
+E               - link "Directory":
+E                 - /url: /web/index.php/directory/viewDirectory
+E             - listitem:
+E               - link "Maintenance":
+E                 - /url: /web/index.php/maintenance/viewMaintenanceModule
+E             - listitem:
+E               - link "Claim":
+E                 - /url: /web/index.php/claim/viewClaimModule
+E                 - img
+E                 - text: Claim
+E             - listitem:
+E               - link "Buzz":
+E                 - /url: /web/index.php/buzz/viewBuzz
+E       - banner:
+E         - heading "Dashboard" [level=6]
+E         - link "Upgrade":
+E           - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+E           - button "Upgrade"
+E         - list:
+E           - listitem:
+E             - img "profile picture"
+E             - paragraph: Surya Kiran
+E             - text: 
+E         - navigation "Topbar Menu":
+E           - list:
+E             - button ""
+E       - text: 
+E       - paragraph: Time at Work
+E       - separator
+E       - img "profile picture"
+E       - paragraph: Punched Out
+E       - paragraph: "Punched Out: Mar 29th at 01:19 PM (GMT 7)"
+E       - text: 0h 0m Today
+E       - button ""
+E       - separator
+E       - paragraph: This Week
+E       - paragraph: Dec 21 - Dec 27
+E       - text: 
+E       - paragraph: 0h 0m
+E       - text: 
+E       - paragraph: My Actions
+E       - separator
+E       - button
+E       - paragraph: (1) Pending Self Review
+E       - button
+E       - paragraph: (1) Candidate to Interview
+E       - text: 
+E       - paragraph: Quick Launch
+E       - separator
+E       - text: 
+E       - paragraph: Buzz Latest Posts
+E       - separator
+E       - paragraph: Employees on Leave Today
+E       - text: 
+E       - separator
+E       - text: 
+E       - paragraph: Employee Distribution by Sub Unit
+E       - separator
+E       - list:
+E         - listitem: Administration
+E         - listitem: Engineering
+E         - listitem: Finance
+E         - listitem: Human Resources
+E         - listitem: Sales &amp; Marketing
+E         - listitem: Client Services
+E         - listitem: Unassigned
+E       - text: 
+E       - paragraph: Employee Distribution by Location
+E       - separator
+E       - paragraph: OrangeHRM OS 5.9.1
+E       - paragraph:
+E         - text: © 2005 - 2026
+E         - link "OrangeHRM, Inc":
+E           - /url: http://www.orangehrm.com
+E         - text: . All rights reserved.
 
-suites\test_orangehrm_e2e_full_suite.py:101: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-pages\leave_page.py:30: in apply_leave
-    self.leave_type_dropdown.click(force=True)
-C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\sync_api\_generated.py:11021: in click
-    self._sync(
-C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_locator.py:174: in click
-    return await self._frame._click(self._selector, strict=True, **params)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_frame.py:598: in _click
-    await self._channel.send("click", self._timeout, locals_to_params(locals()))
-C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_connection.py:78: in send
-    return await self._connection.wrap_api_call(
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-self = &lt;playwright._impl._connection.Connection object at 0x000001A3619F9D00&gt;
-cb = &lt;function Channel.send.&lt;locals&gt;.&lt;lambda&gt; at 0x000001A36178EE80&gt;
-is_internal = False, title = None
-
-    async def wrap_api_call(
-        self, cb: Callable[[], Any], is_internal: bool = False, title: str = None
-    ) -&gt; Any:
-        if self._api_zone.get():
-            return await cb()
-        task = asyncio.current_task(self._loop)
-        parsed_st = _attach_api_call_information(
-            getattr(task, "__pw_stack__", None) or _capture_stack_trace(),
-            is_internal,
-            title,
-        )
-        self._api_zone.set(parsed_st)
-        try:
-            return await cb()
-        except Exception as error:
-&gt;           raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
-E           playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
-E           Call log:
-E             - waiting for locator(".oxd-select-text").first
-
-C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_connection.py:636: TimeoutError</failure></testcase><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_leave_002_my_leave_status_check[chromium]" time="15.197" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_leave_003_apply_validation_error[chromium]" time="50.760"><failure message="playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.&#10;Call log:&#10;  - waiting for get_by_role(&quot;button&quot;, name=&quot;Apply&quot;)">authenticated_page = &lt;Page url='https://opensource-demo.orangehrmlive.com/web/index.php/leave/applyLeave'&gt;
-evidence = &lt;utils.visual_evidence.VisualEvidenceHelper object at 0x000001A3618A75F0&gt;
-
-    def test_tc_leave_003_apply_validation_error(authenticated_page: Page, evidence):
-        leave = LeavePage(authenticated_page)
-        leave.navigate_to_apply()
-        leave.wait_loader()
-&gt;       leave.apply_button.click(force=True)
-
-suites\test_orangehrm_e2e_full_suite.py:131: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\sync_api\_generated.py:11021: in click
-    self._sync(
-C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_locator.py:174: in click
-    return await self._frame._click(self._selector, strict=True, **params)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_frame.py:598: in _click
-    await self._channel.send("click", self._timeout, locals_to_params(locals()))
-C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_connection.py:78: in send
-    return await self._connection.wrap_api_call(
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-self = &lt;playwright._impl._connection.Connection object at 0x000001A361238890&gt;
-cb = &lt;function Channel.send.&lt;locals&gt;.&lt;lambda&gt; at 0x000001A361A613A0&gt;
-is_internal = False, title = None
-
-    async def wrap_api_call(
-        self, cb: Callable[[], Any], is_internal: bool = False, title: str = None
-    ) -&gt; Any:
-        if self._api_zone.get():
-            return await cb()
-        task = asyncio.current_task(self._loop)
-        parsed_st = _attach_api_call_information(
-            getattr(task, "__pw_stack__", None) or _capture_stack_trace(),
-            is_internal,
-            title,
-        )
-        self._api_zone.set(parsed_st)
-        try:
-            return await cb()
-        except Exception as error:
-&gt;           raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
-E           playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
-E           Call log:
-E             - waiting for get_by_role("button", name="Apply")
-
-C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_connection.py:636: TimeoutError</failure></testcase><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_recruit_001_add_candidate_success[chromium]" time="40.679" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_recruit_002_shortlist_state_transition[chromium]" time="40.124" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_admin_001_search_system_users[chromium]" time="19.851" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_dir_001_search_employee_card[chromium]" time="22.732" /></testsuite></testsuites>
+suites\test_orangehrm_e2e_full_suite.py:46: AssertionError</failure></testcase><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_pim_001_add_employee_success[chromium]" time="45.092" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_pim_002_update_personal_details[chromium]" time="47.622" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_pim_003_search_employee_by_id[chromium]" time="36.921" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_pim_004_search_reset_filter[chromium]" time="21.293" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_leave_001_apply_success[chromium]" time="34.563" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_leave_002_my_leave_status_check[chromium]" time="27.654" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_leave_003_apply_validation_error[chromium]" time="43.789" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_recruit_001_add_candidate_success[chromium]" time="51.819" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_recruit_002_shortlist_state_transition[chromium]" time="22.658" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_admin_001_search_system_users[chromium]" time="22.205" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_dir_001_search_employee_card[chromium]" time="32.458" /></testsuite></testsuites>
