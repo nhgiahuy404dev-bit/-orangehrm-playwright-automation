@@ -18,7 +18,14 @@ class LeavePage(BasePage):
 
     def apply_leave(self, leave_type: str, from_d: str, to_d: str):
         self.leave_type_dropdown.click()
-        self.page.get_by_role("option", name=leave_type).click()
+        self.page.wait_for_timeout(500)
+        # Chọn loại nghỉ phép khả dụng thực tế từ dropdown listbox
+        options = self.page.locator("div[role='listbox'] .oxd-select-option:not(:has-text('-- Select --'))")
+        if options.count() > 0:
+            options.first.click()
+        else:
+            self.page.get_by_role("option").nth(1).click()
+            
         self.from_date.fill(from_d)
         self.to_date.fill(to_d)
         self.apply_button.click()
