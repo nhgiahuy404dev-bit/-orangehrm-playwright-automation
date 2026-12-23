@@ -41,27 +41,38 @@ def ensure_dependencies():
     run_cmd(f"{sys.executable} -m playwright install chromium", "Cài đặt trình duyệt Chromium cho Playwright")
 
 def focus_browser_window():
-    """Tìm chính xác cửa sổ trình duyệt đang mở web AI và đưa lên phía trước (tránh dán nhầm vào Zalo/Discord)."""
+    """Tìm chính xác cửa sổ trình duyệt đang mở trang web AI Bado (https://ai.bado.vn)."""
     try:
         import pygetwindow as gw
         windows = gw.getAllWindows()
+        
+        # 1. Ưu tiên số 1: Cửa sổ có chữ 'bado' hoặc 'ai' trong tiêu đề
         for w in windows:
             title_lower = w.title.lower()
-            # Ưu tiên các trình duyệt web phổ biến hoặc tiêu đề trang Bado AI
-            if any(k in title_lower for k in ["bado", "chrome", "edge", "brave", "firefox", "opera"]):
-                if "cmd" not in title_lower and "terminal" not in title_lower and "zalo" not in title_lower:
+            if "bado" in title_lower:
+                w.activate()
+                time.sleep(0.8)
+                print(f"[FOCUS] Đã chuyển về đúng cửa sổ Bado AI: {w.title}")
+                return True
+                
+        # 2. Ưu tiên số 2: Các trình duyệt web (Chrome, Edge, Brave, Firefox, Cốc Cốc) - LOẠI TRỪ Zalo, CMD
+        for w in windows:
+            title_lower = w.title.lower()
+            if any(k in title_lower for k in ["chrome", "edge", "brave", "firefox", "cốc cốc", "opera"]):
+                if not any(ex in title_lower for ex in ["cmd", "terminal", "zalo", "discord", "powershell"]):
                     w.activate()
                     time.sleep(0.8)
+                    print(f"[FOCUS] Đã chuyển về trình duyệt web: {w.title}")
                     return True
-    except Exception:
-        pass
+    except Exception as e:
+        print(f"[FOCUS ERROR] {e}")
     return False
 
 def auto_send_to_chat():
-    """Tự động chuyển sang cửa sổ trình duyệt web và dán tin nhắn thông báo vào khung chat."""
+    """Tự động chuyển sang cửa sổ Bado AI và dán tin nhắn thông báo vào khung chat."""
     notification_msg = "Đã chạy xong 13 Test Cases và đã đẩy bằng chứng lên GitHub! Mời Model 02 kiểm tra evidence và mở Pull Request."
     print("\n" + "=" * 75)
-    print("  [AUTO CHAT BRIDGE] ĐANG TỰ ĐỘNG GỬI THÔNG BÁO VÀO KHUNG CHAT...")
+    print("  [AUTO CHAT BRIDGE] ĐANG TỰ ĐỘNG GỬI THÔNG BÁO VÀO BADO AI...")
     print("=" * 75)
     
     try:
@@ -79,10 +90,9 @@ def auto_send_to_chat():
         except Exception:
             print("\a")
             
-        print("\n>>> ĐANG TÌM CỬA SỔ TRÌNH DUYỆT ĐỂ GỬI TIN NHẮN (TRÁNH ZALO)... <<<")
+        print("\n>>> ĐANG CHUYỂN TIÊU ĐIỂM VỀ CỬA SỔ BADO AI (https://ai.bado.vn)... <<<")
         activated = focus_browser_window()
         if not activated:
-            # Fallback nếu không định vị được title: Alt + Tab
             pyautogui.hotkey('alt', 'tab')
             time.sleep(1.0)
             
@@ -90,7 +100,7 @@ def auto_send_to_chat():
         pyautogui.hotkey('ctrl', 'v')
         time.sleep(0.5)
         pyautogui.press('enter')
-        print(">>> [THÀNH CÔNG] ĐÃ TỰ ĐỘNG GỬI TIN NHẮN VÀO KHUNG CHAT TRÌNH DUYỆT! <<<")
+        print(">>> [THÀNH CÔNG] ĐÃ TỰ ĐỘNG GỬI TIN NHẮN VÀO KHUNG CHAT BADO AI! <<<")
         
     except Exception as e:
         print(f"\n[LƯU Ý] Không thể tự bấm phím (Lỗi: {e}).")
