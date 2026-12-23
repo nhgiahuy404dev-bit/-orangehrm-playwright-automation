@@ -4,7 +4,7 @@ import os
 import time
 import datetime
 
-TARGET_BRANCH = "feature/orangehrm-e2e-workflow-testing"
+TARGET_BRANCH = "feature/QA-MISSION-05-bizlogic-data-integrity-e2e"
 
 def run_cmd(cmd, description="", check=False):
     """Thực thi lệnh shell và in log trực tiếp."""
@@ -70,7 +70,7 @@ def focus_browser_window():
 
 def auto_send_to_chat():
     """Tự động chuyển sang Bado AI, click vào khung nhập liệu và dán gửi tin nhắn."""
-    notification_msg = "Đã chạy xong toàn bộ Test Cases và đã đẩy bằng chứng lên GitHub! Mời Model 02 kiểm tra evidence và mở Pull Request."
+    notification_msg = "Đã chạy xong toàn bộ 35 Test Cases Mission 05 và đã đẩy bằng chứng lên GitHub! Mời Model 02 kiểm tra evidence và mở Pull Request."
     print("\n" + "=" * 75)
     print("  [AUTO CHAT BRIDGE] ĐANG TỰ ĐỘNG GỬI THÔNG BÁO VÀO BADO AI...")
     print("=" * 75)
@@ -121,6 +121,7 @@ def run_e2e_tests_and_sync():
     start_time = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     print("\n" + "=" * 75)
     print("  ORANGEHRM REAL BROWSER PLAYWRIGHT TEST EXECUTION & AUTO SYNC BRIDGE")
+    print("  MISSION 05: BUSINESS LOGIC, DATA INTEGRITY & E2E WORKFLOW SUITE (35 TCs)")
     print(f"  Start Time: {start_time}")
     print(f"  Target Branch: {TARGET_BRANCH}")
     print("=" * 75)
@@ -130,9 +131,9 @@ def run_e2e_tests_and_sync():
     log_path = os.path.join(evidence_dir, "latest_terminal_log.txt")
     run_log_path = os.path.join(evidence_dir, "run_result.log")
     
-    test_file = "suites/test_orangehrm_e2e_full_suite.py"
+    test_file = "suites/test_orangehrm_mission05_suite.py"
     if not os.path.exists(test_file):
-        test_file = "tests"
+        test_file = "suites/test_orangehrm_e2e_full_suite.py"
         
     pytest_cmd = [
         sys.executable, "-m", "pytest",

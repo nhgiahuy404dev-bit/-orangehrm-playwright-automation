@@ -10,8 +10,14 @@ class RecruitmentPage(BasePage):
         self.email_input = page.locator(".oxd-form-row input[placeholder='Type here']").first
         self.vacancy_dropdown = page.locator(".oxd-select-text").first
         self.save_button = page.get_by_role("button", name="Save")
+        self.cancel_button = page.get_by_role("button", name="Cancel")
         self.stage_header = page.locator("h6:has-text('Application Stage')")
         self.shortlist_button = page.get_by_role("button", name="Shortlist")
+        self.reject_button = page.get_by_role("button", name="Reject")
+        self.schedule_interview_button = page.get_by_role("button", name="Schedule Interview")
+        self.mark_passed_button = page.get_by_role("button", name="Mark Interview Passed")
+        self.offer_job_button = page.get_by_role("button", name="Offer Job")
+        self.hire_button = page.get_by_role("button", name="Hire")
         self.notes_input = page.locator("textarea[placeholder='Type here']")
 
     def navigate_to_recruitment(self):
