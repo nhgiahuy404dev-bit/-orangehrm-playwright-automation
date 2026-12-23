@@ -15,136 +15,57 @@ suites/test_orangehrm_e2e_full_suite.py::test_tc_pim_001_add_employee_success[ch
 suites/test_orangehrm_e2e_full_suite.py::test_tc_pim_002_update_personal_details[chromium] PASSED
 suites/test_orangehrm_e2e_full_suite.py::test_tc_pim_003_search_employee_by_id[chromium] PASSED
 suites/test_orangehrm_e2e_full_suite.py::test_tc_pim_004_search_reset_filter[chromium] PASSED
-suites/test_orangehrm_e2e_full_suite.py::test_tc_leave_001_apply_success[chromium] FAILED
+suites/test_orangehrm_e2e_full_suite.py::test_tc_leave_001_apply_success[chromium] PASSED
 suites/test_orangehrm_e2e_full_suite.py::test_tc_leave_002_my_leave_status_check[chromium] PASSED
 suites/test_orangehrm_e2e_full_suite.py::test_tc_leave_003_apply_validation_error[chromium] PASSED
-suites/test_orangehrm_e2e_full_suite.py::test_tc_recruit_001_add_candidate_success[chromium] PASSED
+suites/test_orangehrm_e2e_full_suite.py::test_tc_recruit_001_add_candidate_success[chromium] FAILED
 suites/test_orangehrm_e2e_full_suite.py::test_tc_recruit_002_shortlist_state_transition[chromium] PASSED
 suites/test_orangehrm_e2e_full_suite.py::test_tc_admin_001_search_system_users[chromium] PASSED
 suites/test_orangehrm_e2e_full_suite.py::test_tc_dir_001_search_employee_card[chromium] PASSED
 
 ================================== FAILURES ===================================
-__________________ test_tc_leave_001_apply_success[chromium] __________________
+_____________ test_tc_recruit_001_add_candidate_success[chromium] _____________
 
-authenticated_page = <Page url='https://opensource-demo.orangehrmlive.com/web/index.php/leave/applyLeave'>
-evidence = <utils.visual_evidence.VisualEvidenceHelper object at 0x000002332638F5C0>
+authenticated_page = <Page url='chrome-error://chromewebdata/'>
+evidence = <utils.visual_evidence.VisualEvidenceHelper object at 0x0000015BB21A63C0>
 
-    def test_tc_leave_001_apply_success(authenticated_page: Page, evidence):
-        leave = LeavePage(authenticated_page)
-        leave.navigate_to_apply()
-        leave.apply_leave("Leave", "2026-11-10", "2026-11-12")
+    def test_tc_recruit_001_add_candidate_success(authenticated_page: Page, evidence):
+        recruit = RecruitmentPage(authenticated_page)
+        recruit.navigate_to_recruitment()
+        unique_email = f"candidate_{int(time.time())}@example.com"
+        recruit.add_candidate("Alice", "Applicant", unique_email)
     
-        # Sau khi apply, c\xf3 th\u1ec3 xu\u1ea5t hi\u1ec7n toast ho\u1eb7c modal confirm
-        toast = leave.get_toast_message()
-        confirm_btn = authenticated_page.locator("button:has-text('Ok'), button:has-text('Confirm')")
-        if confirm_btn.is_visible():
-            confirm_btn.click()
->       expect(toast).to_be_visible(timeout=10000)
+>       expect(recruit.stage_header).to_be_visible(timeout=12000)
 E       AssertionError: Locator expected to be visible
 E       Actual value: None
 E       Error: element(s) not found 
 E       Call log:
-E         - Expect "to_be_visible" locator(".oxd-toast-content--success") with timeout 10000ms
-E         - waiting for locator(".oxd-toast-content--success")
+E         - Expect "to_be_visible" locator("h6:has-text('Application Stage')") with timeout 12000ms
+E         - waiting for locator("h6:has-text('Application Stage')")
 E       
 E       Aria snapshot:
-E       - complementary:
-E         - navigation "Sidepanel":
-E           - link "client brand banner":
-E             - /url: https://www.orangehrm.com/
-E             - img "client brand banner"
-E           - textbox "Search"
-E           - button "\uf284"
-E           - separator
-E           - list:
-E             - listitem:
-E               - link "Admin":
-E                 - /url: /web/index.php/admin/viewAdminModule
-E             - listitem:
-E               - link "PIM":
-E                 - /url: /web/index.php/pim/viewPimModule
-E             - listitem:
-E               - link "Leave":
-E                 - /url: /web/index.php/leave/viewLeaveModule
-E             - listitem:
-E               - link "Time":
-E                 - /url: /web/index.php/time/viewTimeModule
-E             - listitem:
-E               - link "Recruitment":
-E                 - /url: /web/index.php/recruitment/viewRecruitmentModule
-E             - listitem:
-E               - link "My Info":
-E                 - /url: /web/index.php/pim/viewMyDetails
-E             - listitem:
-E               - link "Performance":
-E                 - /url: /web/index.php/performance/viewPerformanceModule
-E             - listitem:
-E               - link "Dashboard":
-E                 - /url: /web/index.php/dashboard/index
-E             - listitem:
-E               - link "Directory":
-E                 - /url: /web/index.php/directory/viewDirectory
-E             - listitem:
-E               - link "Maintenance":
-E                 - /url: /web/index.php/maintenance/viewMaintenanceModule
-E             - listitem:
-E               - link "Claim":
-E                 - /url: /web/index.php/claim/viewClaimModule
-E                 - img
-E                 - text: Claim
-E             - listitem:
-E               - link "Buzz":
-E                 - /url: /web/index.php/buzz/viewBuzz
-E       - banner:
-E         - heading "Leave" [level=6]
-E         - link "Upgrade":
-E           - /url: https://orangehrm.com/open-source/upgrade-to-advanced
-E           - button "Upgrade"
-E         - list:
-E           - listitem:
-E             - img "profile picture"
-E             - paragraph: Marlen Frami
-E             - text: \uf229
-E         - navigation "Topbar Menu":
-E           - list:
-E             - listitem:
-E               - link "Apply":
-E                 - /url: "#"
-E             - listitem:
-E               - link "My Leave":
-E                 - /url: "#"
-E             - listitem: Entitlements \uf282
-E             - listitem: Reports \uf282
-E             - listitem: Configure \uf282
-E             - listitem:
-E               - link "Leave List":
-E                 - /url: "#"
-E             - listitem:
-E               - link "Assign Leave":
-E                 - /url: "#"
-E             - button "\uf64e"
-E       - heading "Apply Leave" [level=6]
-E       - separator
-E       - text: Leave Type* US - Bereavement \uf229 Leave Balance \uf505
-E       - paragraph: 0.00 Day(s)
-E       - text: From Date*
-E       - textbox "yyyy-dd-mm": 2026-11-10
-E       - text: \uf1f6 To Date*
-E       - textbox "yyyy-dd-mm": 2026-11-102026-11-12
-E       - text: \uf1f6 Should be a valid date in yyyy-dd-mm format Comments
-E       - textbox
-E       - separator
-E       - paragraph: "* Required"
-E       - button "Apply"
-E       - paragraph: OrangeHRM OS 5.9.1
+E       - heading "This page isn’t working" [level=1]
 E       - paragraph:
-E         - text: © 2005 - 2026
-E         - link "OrangeHRM, Inc":
-E           - /url: http://www.orangehrm.com
-E         - text: . All rights reserved.
+E         - strong: opensource-demo.orangehrmlive.com
+E         - text: is currently unable to handle this request.
+E       - text: HTTP ERROR 500
+E       - button "Reload"
 
-suites\test_orangehrm_e2e_full_suite.py:109: AssertionError
+suites\test_orangehrm_e2e_full_suite.py:146: AssertionError
 ---- generated xml file: D:\Workspace\AI_Agents\evidence\results_perf.xml -----
 =========================== short test summary info ===========================
-FAILED suites/test_orangehrm_e2e_full_suite.py::test_tc_leave_001_apply_success[chromium] - AssertionError: Locator expected to be visible\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect "to_be_visible" locator(".oxd-toast-content--success") with timeout 10000ms\n  - waiting for locator(".oxd-toast-content--success")\n\nAria snapshot:\n- complementary:\n  - navigation "Sidepanel":\n    - link "client brand banner":\n      - /url: https://www.orangehrm.com/\n      - img "client brand banner"\n    - textbox "Search"\n    - button "\uf284"\n    - separator\n    - list:\n      - listitem:\n        - link "Admin":\n          - /url: /web/index.php/admin/viewAdminModule\n      - listitem:\n        - link "PIM":\n          - /url: /web/index.php/pim/viewPimModule\n      - listitem:\n        - link "Leave":\n          - /url: /web/index.php/leave/viewLeaveModule\n      - listitem:\n        - link "Time":\n          - /url: /web/index.php/time/viewTimeModule\n      - listitem:\n        - link "Recruitment":\n          - /url: /web/index.php/recruitment/viewRecruitmentModule\n      - listitem:\n        - link "My Info":\n          - /url: /web/index.php/pim/viewMyDetails\n      - listitem:\n        - link "Performance":\n          - /url: /web/index.php/performance/viewPerformanceModule\n      - listitem:\n        - link "Dashboard":\n          - /url: /web/index.php/dashboard/index\n      - listitem:\n        - link "Directory":\n          - /url: /web/index.php/directory/viewDirectory\n      - listitem:\n        - link "Maintenance":\n          - /url: /web/index.php/maintenance/viewMaintenanceModule\n      - listitem:\n        - link "Claim":\n          - /url: /web/index.php/claim/viewClaimModule\n          - img\n          - text: Claim\n      - listitem:\n        - link "Buzz":\n          - /url: /web/index.php/buzz/viewBuzz\n- banner:\n  - heading "Leave" [level=6]\n  - link "Upgrade":\n    - /url: https://orangehrm.com/open-source/upgrade-to-advanced\n    - button "Upgrade"\n  - list:\n    - listitem:\n      - img "profile picture"\n      - paragraph: Marlen Frami\n      - text: \uf229\n  - navigation "Topbar Menu":\n    - list:\n      - listitem:\n        - link "Apply":\n          - /url: "#"\n      - listitem:\n        - link "My Leave":\n          - /url: "#"\n      - listitem: Entitlements \uf282\n      - listitem: Reports \uf282\n      - listitem: Configure \uf282\n      - listitem:\n        - link "Leave List":\n          - /url: "#"\n      - listitem:\n        - link "Assign Leave":\n          - /url: "#"\n      - button "\uf64e"\n- heading "Apply Leave" [level=6]\n- separator\n- text: Leave Type* US - Bereavement \uf229 Leave Balance \uf505\n- paragraph: 0.00 Day(s)\n- text: From Date*\n- textbox "yyyy-dd-mm": 2026-11-10\n- text: \uf1f6 To Date*\n- textbox "yyyy-dd-mm": 2026-11-102026-11-12\n- text: \uf1f6 Should be a valid date in yyyy-dd-mm format Comments\n- textbox\n- separator\n- paragraph: "* Required"\n- button "Apply"\n- paragraph: OrangeHRM OS 5.9.1\n- paragraph:\n  - text: \xa9 2005 - 2026\n  - link "OrangeHRM, Inc":\n    - /url: http://www.orangehrm.com\n  - text: . All rights reserved.
-================== 1 failed, 14 passed in 277.72s (0:04:37) ===================
+FAILED suites/test_orangehrm_e2e_full_suite.py::test_tc_recruit_001_add_candidate_success[chromium] - AssertionError: Locator expected to be visible
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect "to_be_visible" locator("h6:has-text('Application Stage')") with timeout 12000ms
+  - waiting for locator("h6:has-text('Application Stage')")
+
+Aria snapshot:
+- heading "This page isn’t working" [level=1]
+- paragraph:
+  - strong: opensource-demo.orangehrmlive.com
+  - text: is currently unable to handle this request.
+- text: HTTP ERROR 500
+- button "Reload"
+================== 1 failed, 14 passed in 279.74s (0:04:39) ===================
