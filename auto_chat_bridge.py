@@ -35,13 +35,30 @@ def ensure_dependencies():
     print("  [ENV CHECK] KIỂM TRA THƯ VIỆN & TRÌNH DUYỆT PLAYWRIGHT")
     print("=" * 75)
     if os.path.exists("requirements.txt"):
-        run_cmd(f"{sys.executable} -m pip install -r requirements.txt pyautogui pyperclip", "Cài đặt thư viện cần thiết")
+        run_cmd(f"{sys.executable} -m pip install -r requirements.txt pyautogui pyperclip pygetwindow", "Cài đặt thư viện cần thiết")
     else:
-        run_cmd(f"{sys.executable} -m pip install pytest pytest-playwright playwright pyautogui pyperclip", "Cài đặt gói tự động")
+        run_cmd(f"{sys.executable} -m pip install pytest pytest-playwright playwright pyautogui pyperclip pygetwindow", "Cài đặt gói tự động")
     run_cmd(f"{sys.executable} -m playwright install chromium", "Cài đặt trình duyệt Chromium cho Playwright")
 
+def focus_browser_window():
+    """Tìm chính xác cửa sổ trình duyệt đang mở web AI và đưa lên phía trước (tránh dán nhầm vào Zalo/Discord)."""
+    try:
+        import pygetwindow as gw
+        windows = gw.getAllWindows()
+        for w in windows:
+            title_lower = w.title.lower()
+            # Ưu tiên các trình duyệt web phổ biến hoặc tiêu đề trang Bado AI
+            if any(k in title_lower for k in ["bado", "chrome", "edge", "brave", "firefox", "opera"]):
+                if "cmd" not in title_lower and "terminal" not in title_lower and "zalo" not in title_lower:
+                    w.activate()
+                    time.sleep(0.8)
+                    return True
+    except Exception:
+        pass
+    return False
+
 def auto_send_to_chat():
-    """Tự động chuyển sang cửa sổ trình duyệt và dán tin nhắn thông báo vào khung chat."""
+    """Tự động chuyển sang cửa sổ trình duyệt web và dán tin nhắn thông báo vào khung chat."""
     notification_msg = "Đã chạy xong 13 Test Cases và đã đẩy bằng chứng lên GitHub! Mời Model 02 kiểm tra evidence và mở Pull Request."
     print("\n" + "=" * 75)
     print("  [AUTO CHAT BRIDGE] ĐANG TỰ ĐỘNG GỬI THÔNG BÁO VÀO KHUNG CHAT...")
@@ -51,33 +68,29 @@ def auto_send_to_chat():
         import pyperclip
         import pyautogui
         
-        # Copy sẵn tin nhắn vào clipboard
         pyperclip.copy(notification_msg)
         print(f"[CLIPBOARD] Đã lưu tin nhắn: \"{notification_msg}\"")
         
-        # Phát âm thanh Beep báo hiệu
         try:
             import winsound
             winsound.Beep(1200, 300)
             time.sleep(0.2)
             winsound.Beep(1600, 400)
         except Exception:
-            print("\a")  # Terminal bell
+            print("\a")
             
-        print("\n>>> ĐANG CHUYỂN VỀ KHUNG CHAT TRÌNH DUYỆT TRONG 3 GIÂY... <<<")
-        for i in range(3, 0, -1):
-            print(f"    Sẽ gửi sau: {i}s...")
-            time.sleep(1)
+        print("\n>>> ĐANG TÌM CỬA SỔ TRÌNH DUYỆT ĐỂ GỬI TIN NHẮN (TRÁNH ZALO)... <<<")
+        activated = focus_browser_window()
+        if not activated:
+            # Fallback nếu không định vị được title: Alt + Tab
+            pyautogui.hotkey('alt', 'tab')
+            time.sleep(1.0)
             
-        # Alt + Tab để chuyển từ Terminal sang cửa sổ trình duyệt gần nhất
-        pyautogui.hotkey('alt', 'tab')
-        time.sleep(1.0)
-        
-        # Paste tin nhắn và bấm Enter
+        time.sleep(0.5)
         pyautogui.hotkey('ctrl', 'v')
         time.sleep(0.5)
         pyautogui.press('enter')
-        print(">>> [THÀNH CÔNG] ĐÃ TỰ ĐỘNG PASTE VÀ NHẤN ENTER GỬI TIN NHẮN VÀO KHUNG CHAT! <<<")
+        print(">>> [THÀNH CÔNG] ĐÃ TỰ ĐỘNG GỬI TIN NHẮN VÀO KHUNG CHAT TRÌNH DUYỆT! <<<")
         
     except Exception as e:
         print(f"\n[LƯU Ý] Không thể tự bấm phím (Lỗi: {e}).")
@@ -85,19 +98,7 @@ def auto_send_to_chat():
         print(f">> {notification_msg}")
 
 def run_e2e_tests_and_sync():
-    """
-    ALL-IN-ONE AUTO CHAT BRIDGE:
-    1. Tự đồng bộ Git branch & pull code mới nhất.
-    2. Tự kiểm tra & cài đặt dependencies / Playwright browser.
-    3. Chạy toàn bộ Playwright Test Suite trên trình duyệt thật.
-    4. Ghi log ra latest_terminal_log.txt.
-    5. Tự động Git Add, Commit và Push toàn bộ 13 ảnh .png lên GitHub remote.
-    6. Tự động chuyển về khung chat và gửi tin nhắn báo hoàn thành!
-    """
-    # Bước 1: Đồng bộ git
     sync_git_branch()
-    
-    # Bước 2: Kiểm tra dependencies
     ensure_dependencies()
 
     start_time = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -107,13 +108,11 @@ def run_e2e_tests_and_sync():
     print(f"  Target Branch: {TARGET_BRANCH}")
     print("=" * 75)
     
-    # Bước 3: Tạo thư mục evidence
     evidence_dir = "evidence"
     os.makedirs(evidence_dir, exist_ok=True)
     log_path = os.path.join(evidence_dir, "latest_terminal_log.txt")
     run_log_path = os.path.join(evidence_dir, "run_result.log")
     
-    # Bước 4: Chạy test suite bằng pytest
     test_file = "suites/test_orangehrm_e2e_full_suite.py"
     if not os.path.exists(test_file):
         test_file = "tests"
@@ -137,13 +136,11 @@ def run_e2e_tests_and_sync():
 
     print(f"\n[INFO] Kết thúc kiểm thử. Exit code: {exit_code}")
     
-    # Bước 5: Kiểm kê ảnh bằng chứng .png
     evidence_files = [f for f in os.listdir(evidence_dir) if f.endswith(".png")]
     print(f"\n[EVIDENCE AUDIT] Tìm thấy {len(evidence_files)} file ảnh chụp màn hình thực tế trong {evidence_dir}/:")
     for idx, ef in enumerate(sorted(evidence_files), 1):
         print(f"  {idx:02d}. {ef}")
 
-    # Bước 6: Tự động Commit & Push
     print("\n" + "=" * 75)
     print("  TỰ ĐỘNG ĐỒNG BỘ BẰNG CHỨNG LÊN GITHUB (AUTO COMMIT & PUSH EVIDENCE)")
     print("=" * 75)
@@ -163,7 +160,6 @@ def run_e2e_tests_and_sync():
         else:
             print("\n>>> [CẢNH BÁO] Chưa push được lên remote. Chi tiết lỗi:", push_err)
 
-    # Bước 7: Tự động gửi thông báo vào khung chat
     auto_send_to_chat()
 
     print("\n" + "=" * 75)
