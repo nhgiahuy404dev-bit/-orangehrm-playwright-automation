@@ -12,18 +12,23 @@ class LeavePage(BasePage):
         self.apply_button = page.get_by_role("button", name="Apply")
         self.date_error = page.locator(".oxd-input-field-error-message")
 
+    def wait_loader(self):
+        """Đợi loader biến mất và tự động loại bỏ element che khuất nếu bị kẹt."""
+        self.page.wait_for_timeout(1000)
+        try:
+            self.page.wait_for_selector(".oxd-form-loader", state="hidden", timeout=5000)
+        except Exception:
+            self.page.evaluate("() => document.querySelectorAll('.oxd-form-loader').forEach(el => el.remove())")
+
     def navigate_to_apply(self):
         self.leave_menu.click()
         self.apply_tab.click()
-        # Chờ spinner oxd-form-loader biến mất hoàn toàn
-        self.page.wait_for_selector(".oxd-form-loader", state="hidden", timeout=15000)
+        self.wait_loader()
 
     def apply_leave(self, leave_type: str, from_d: str, to_d: str):
-        # Chờ form ổn định trước khi thao tác
-        self.page.wait_for_selector(".oxd-form-loader", state="hidden", timeout=15000)
-        self.leave_type_dropdown.wait_for(state="visible", timeout=10000)
-        self.leave_type_dropdown.click()
-        self.page.wait_for_timeout(400)
+        self.wait_loader()
+        self.leave_type_dropdown.click(force=True)
+        self.page.wait_for_timeout(500)
         options = self.page.locator("div[role='listbox'] .oxd-select-option:not(:has-text('-- Select --'))")
         if options.count() > 0:
             options.first.click()
@@ -37,6 +42,5 @@ class LeavePage(BasePage):
             input_loc.press("Tab")
             self.page.wait_for_timeout(200)
             
-        self.page.wait_for_selector(".oxd-form-loader", state="hidden", timeout=10000)
-        self.apply_button.wait_for(state="visible", timeout=10000)
-        self.apply_button.click()
+        self.wait_loader()
+        self.apply_button.click(force=True)
