@@ -1,0 +1,621 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="15" time="298.765" timestamp="2026-12-23T09:17:32.280319+07:00" hostname="DESKTOP-M0D4HK8"><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_auth_001_login_success[chromium]" time="8.981" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_auth_002_login_invalid_credential[chromium]" time="8.025" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_auth_003_login_empty_validation[chromium]" time="19.389" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_dash_001_overview_and_navigation[chromium]" time="9.209" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_pim_001_add_employee_success[chromium]" time="28.644"><failure message="AssertionError: Page URL expected to be '.*/pim/viewPersonalDetails/empNumber/\d+'&#10;Actual value: https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewPersonalDetails/empNumber/195 &#10;Call log:&#10;  - Expect &quot;to_have_url&quot; with timeout 15000ms&#10;    11 × locator resolved to &lt;html&gt;…&lt;/html&gt;&#10;       - unexpected value &quot;https://opensource-demo.orangehrmlive.com/web/index.php/pim/addEmployee&quot;&#10;    - waiting for &quot;https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewPersonalDetails/empNumber/195&quot; navigation to finish...&#10;    - navigated to &quot;https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewPersonalDetails/empNumber/195&quot;&#10;    22 × locator resolved to &lt;html&gt;…&lt;/html&gt;&#10;       - unexpected value &quot;https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewPersonalDetails/empNumber/195&quot;&#10;&#10;Aria snapshot:&#10;- complementary:&#10;  - navigation &quot;Sidepanel&quot;:&#10;    - link &quot;client brand banner&quot;:&#10;      - /url: https://www.orangehrm.com/&#10;      - img &quot;client brand banner&quot;&#10;    - textbox &quot;Search&quot;&#10;    - button &quot;&quot;&#10;    - separator&#10;    - list:&#10;      - listitem:&#10;        - link &quot;Admin&quot;:&#10;          - /url: /web/index.php/admin/viewAdminModule&#10;      - listitem:&#10;        - link &quot;PIM&quot;:&#10;          - /url: /web/index.php/pim/viewPimModule&#10;      - listitem:&#10;        - link &quot;Leave&quot;:&#10;          - /url: /web/index.php/leave/viewLeaveModule&#10;      - listitem:&#10;        - link &quot;Time&quot;:&#10;          - /url: /web/index.php/time/viewTimeModule&#10;      - listitem:&#10;        - link &quot;Recruitment&quot;:&#10;          - /url: /web/index.php/recruitment/viewRecruitmentModule&#10;      - listitem:&#10;        - link &quot;My Info&quot;:&#10;          - /url: /web/index.php/pim/viewMyDetails&#10;      - listitem:&#10;        - link &quot;Performance&quot;:&#10;          - /url: /web/index.php/performance/viewPerformanceModule&#10;      - listitem:&#10;        - link &quot;Dashboard&quot;:&#10;          - /url: /web/index.php/dashboard/index&#10;      - listitem:&#10;        - link &quot;Directory&quot;:&#10;          - /url: /web/index.php/directory/viewDirectory&#10;      - listitem:&#10;        - link &quot;Maintenance&quot;:&#10;          - /url: /web/index.php/maintenance/viewMaintenanceModule&#10;      - listitem:&#10;        - link &quot;Claim&quot;:&#10;          - /url: /web/index.php/claim/viewClaimModule&#10;          - img&#10;          - text: Claim&#10;      - listitem:&#10;        - link &quot;Buzz&quot;:&#10;          - /url: /web/index.php/buzz/viewBuzz&#10;- banner:&#10;  - heading &quot;PIM&quot; [level=6]&#10;  - link &quot;Upgrade&quot;:&#10;    - /url: https://orangehrm.com/open-source/upgrade-to-advanced&#10;    - button &quot;Upgrade&quot;&#10;  - list:&#10;    - listitem:&#10;      - img &quot;profile picture&quot;&#10;      - paragraph: manda user&#10;      - text: &#10;  - navigation &quot;Topbar Menu&quot;:&#10;    - list:&#10;      - listitem: Configuration &#10;      - listitem:&#10;        - link &quot;Employee List&quot;:&#10;          - /url: &quot;#&quot;&#10;      - listitem:&#10;        - link &quot;Add Employee&quot;:&#10;          - /url: &quot;#&quot;&#10;      - listitem:&#10;        - link &quot;Reports&quot;:&#10;          - /url: &quot;#&quot;&#10;      - button &quot;&quot;&#10;- heading &quot;Auto Tester&quot; [level=6]&#10;- img &quot;profile picture&quot;&#10;- tablist:&#10;  - tab &quot;Personal Details&quot;:&#10;    - link &quot;Personal Details&quot;:&#10;      - /url: /web/index.php/pim/viewPersonalDetails/empNumber/195&#10;  - tab &quot;Contact Details&quot;:&#10;    - link &quot;Contact Details&quot;:&#10;      - /url: /web/index.php/pim/contactDetails/empNumber/195&#10;  - tab &quot;Emergency Contacts&quot;:&#10;    - link &quot;Emergency Contacts&quot;:&#10;      - /url: /web/index.php/pim/viewEmergencyContacts/empNumber/195&#10;  - tab &quot;Dependents&quot;:&#10;    - link &quot;Dependents&quot;:&#10;      - /url: /web/index.php/pim/viewDependents/empNumber/195&#10;  - tab &quot;Immigration&quot;:&#10;    - link &quot;Immigration&quot;:&#10;      - /url: /web/index.php/pim/viewImmigration/empNumber/195&#10;  - tab &quot;Job&quot;:&#10;    - link &quot;Job&quot;:&#10;      - /url: /web/index.php/pim/viewJobDetails/empNumber/195&#10;  - tab &quot;Salary&quot;:&#10;    - link &quot;Salary&quot;:&#10;      - /url: /web/index.php/pim/viewSalaryList/empNumber/195&#10;  - tab &quot;Report-to&quot;:&#10;    - link &quot;Report-to&quot;:&#10;      - /url: /web/index.php/pim/viewReportToDetails/empNumber/195&#10;  - tab &quot;Qualifications&quot;:&#10;    - link &quot;Qualifications&quot;:&#10;      - /url: /web/index.php/pim/viewQualifications/empNumber/195&#10;  - tab &quot;Memberships&quot;:&#10;    - link &quot;Memberships&quot;:&#10;      - /url: /web/index.php/pim/viewMemberships/empNumber/195&#10;- heading &quot;Personal Details&quot; [level=6]&#10;- separator&#10;- text: Employee Full Name*&#10;- textbox &quot;First Name&quot;: Auto&#10;- textbox &quot;Middle Name&quot;&#10;- textbox &quot;Last Name&quot;: Tester&#10;- separator&#10;- text: Employee Id&#10;- textbox: E92307&#10;- text: Other Id&#10;- textbox&#10;- text: Driver's License Number&#10;- textbox&#10;- text: License Expiry Date&#10;- textbox &quot;yyyy-dd-mm&quot;&#10;- text: &#10;- separator&#10;- text: Nationality -- Select --  Marital Status -- Select --  Date of Birth&#10;- textbox &quot;yyyy-dd-mm&quot;&#10;- text:  Gender&#10;- radio &quot;Male&quot;&#10;- text: Male&#10;- radio &quot;Female&quot;&#10;- text: Female&#10;- separator&#10;- paragraph: &quot;* Required&quot;&#10;- button &quot;Save&quot;&#10;- separator&#10;- heading &quot;Custom Fields&quot; [level=6]&#10;- separator&#10;- text: Blood Type -- Select --  Test_Field&#10;- textbox&#10;- separator&#10;- button &quot;Save&quot;&#10;- separator&#10;- heading &quot;Attachments&quot; [level=6]&#10;- button &quot; Add&quot;&#10;- separator&#10;- text: No Records Found&#10;- table:&#10;  - rowgroup:&#10;    - row &quot; File Name Description Size Type Date Added Added By Actions&quot;:&#10;      - columnheader &quot;&quot;:&#10;        - checkbox &quot;&quot;&#10;        - text: &#10;      - columnheader &quot;File Name&quot;&#10;      - columnheader &quot;Description&quot;&#10;      - columnheader &quot;Size&quot;&#10;      - columnheader &quot;Type&quot;&#10;      - columnheader &quot;Date Added&quot;&#10;      - columnheader &quot;Added By&quot;&#10;      - columnheader &quot;Actions&quot;&#10;  - rowgroup&#10;- paragraph: OrangeHRM OS 5.9.1&#10;- paragraph:&#10;  - text: © 2005 - 2026&#10;  - link &quot;OrangeHRM, Inc&quot;:&#10;    - /url: http://www.orangehrm.com&#10;  - text: . All rights reserved.">authenticated_page = &lt;Page url='https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewPersonalDetails/empNumber/195'&gt;
+evidence = &lt;utils.visual_evidence.VisualEvidenceHelper object at 0x0000012454EBC1D0&gt;
+
+    def test_tc_pim_001_add_employee_success(authenticated_page: Page, evidence):
+        pim = PimPage(authenticated_page)
+        pim.navigate_to_pim()
+        unique_id = f"E{int(time.time()) % 100000}"
+        pim.add_employee("Auto", "Tester", emp_id=unique_id)
+    
+&gt;       expect(authenticated_page).to_have_url(r".*/pim/viewPersonalDetails/empNumber/\d+", timeout=15000)
+E       AssertionError: Page URL expected to be '.*/pim/viewPersonalDetails/empNumber/\d+'
+E       Actual value: https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewPersonalDetails/empNumber/195 
+E       Call log:
+E         - Expect "to_have_url" with timeout 15000ms
+E           11 × locator resolved to &lt;html&gt;…&lt;/html&gt;
+E              - unexpected value "https://opensource-demo.orangehrmlive.com/web/index.php/pim/addEmployee"
+E           - waiting for "https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewPersonalDetails/empNumber/195" navigation to finish...
+E           - navigated to "https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewPersonalDetails/empNumber/195"
+E           22 × locator resolved to &lt;html&gt;…&lt;/html&gt;
+E              - unexpected value "https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewPersonalDetails/empNumber/195"
+E       
+E       Aria snapshot:
+E       - complementary:
+E         - navigation "Sidepanel":
+E           - link "client brand banner":
+E             - /url: https://www.orangehrm.com/
+E             - img "client brand banner"
+E           - textbox "Search"
+E           - button ""
+E           - separator
+E           - list:
+E             - listitem:
+E               - link "Admin":
+E                 - /url: /web/index.php/admin/viewAdminModule
+E             - listitem:
+E               - link "PIM":
+E                 - /url: /web/index.php/pim/viewPimModule
+E             - listitem:
+E               - link "Leave":
+E                 - /url: /web/index.php/leave/viewLeaveModule
+E             - listitem:
+E               - link "Time":
+E                 - /url: /web/index.php/time/viewTimeModule
+E             - listitem:
+E               - link "Recruitment":
+E                 - /url: /web/index.php/recruitment/viewRecruitmentModule
+E             - listitem:
+E               - link "My Info":
+E                 - /url: /web/index.php/pim/viewMyDetails
+E             - listitem:
+E               - link "Performance":
+E                 - /url: /web/index.php/performance/viewPerformanceModule
+E             - listitem:
+E               - link "Dashboard":
+E                 - /url: /web/index.php/dashboard/index
+E             - listitem:
+E               - link "Directory":
+E                 - /url: /web/index.php/directory/viewDirectory
+E             - listitem:
+E               - link "Maintenance":
+E                 - /url: /web/index.php/maintenance/viewMaintenanceModule
+E             - listitem:
+E               - link "Claim":
+E                 - /url: /web/index.php/claim/viewClaimModule
+E                 - img
+E                 - text: Claim
+E             - listitem:
+E               - link "Buzz":
+E                 - /url: /web/index.php/buzz/viewBuzz
+E       - banner:
+E         - heading "PIM" [level=6]
+E         - link "Upgrade":
+E           - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+E           - button "Upgrade"
+E         - list:
+E           - listitem:
+E             - img "profile picture"
+E             - paragraph: manda user
+E             - text: 
+E         - navigation "Topbar Menu":
+E           - list:
+E             - listitem: Configuration 
+E             - listitem:
+E               - link "Employee List":
+E                 - /url: "#"
+E             - listitem:
+E               - link "Add Employee":
+E                 - /url: "#"
+E             - listitem:
+E               - link "Reports":
+E                 - /url: "#"
+E             - button ""
+E       - heading "Auto Tester" [level=6]
+E       - img "profile picture"
+E       - tablist:
+E         - tab "Personal Details":
+E           - link "Personal Details":
+E             - /url: /web/index.php/pim/viewPersonalDetails/empNumber/195
+E         - tab "Contact Details":
+E           - link "Contact Details":
+E             - /url: /web/index.php/pim/contactDetails/empNumber/195
+E         - tab "Emergency Contacts":
+E           - link "Emergency Contacts":
+E             - /url: /web/index.php/pim/viewEmergencyContacts/empNumber/195
+E         - tab "Dependents":
+E           - link "Dependents":
+E             - /url: /web/index.php/pim/viewDependents/empNumber/195
+E         - tab "Immigration":
+E           - link "Immigration":
+E             - /url: /web/index.php/pim/viewImmigration/empNumber/195
+E         - tab "Job":
+E           - link "Job":
+E             - /url: /web/index.php/pim/viewJobDetails/empNumber/195
+E         - tab "Salary":
+E           - link "Salary":
+E             - /url: /web/index.php/pim/viewSalaryList/empNumber/195
+E         - tab "Report-to":
+E           - link "Report-to":
+E             - /url: /web/index.php/pim/viewReportToDetails/empNumber/195
+E         - tab "Qualifications":
+E           - link "Qualifications":
+E             - /url: /web/index.php/pim/viewQualifications/empNumber/195
+E         - tab "Memberships":
+E           - link "Memberships":
+E             - /url: /web/index.php/pim/viewMemberships/empNumber/195
+E       - heading "Personal Details" [level=6]
+E       - separator
+E       - text: Employee Full Name*
+E       - textbox "First Name": Auto
+E       - textbox "Middle Name"
+E       - textbox "Last Name": Tester
+E       - separator
+E       - text: Employee Id
+E       - textbox: E92307
+E       - text: Other Id
+E       - textbox
+E       - text: Driver's License Number
+E       - textbox
+E       - text: License Expiry Date
+E       - textbox "yyyy-dd-mm"
+E       - text: 
+E       - separator
+E       - text: Nationality -- Select --  Marital Status -- Select --  Date of Birth
+E       - textbox "yyyy-dd-mm"
+E       - text:  Gender
+E       - radio "Male"
+E       - text: Male
+E       - radio "Female"
+E       - text: Female
+E       - separator
+E       - paragraph: "* Required"
+E       - button "Save"
+E       - separator
+E       - heading "Custom Fields" [level=6]
+E       - separator
+E       - text: Blood Type -- Select --  Test_Field
+E       - textbox
+E       - separator
+E       - button "Save"
+E       - separator
+E       - heading "Attachments" [level=6]
+E       - button " Add"
+E       - separator
+E       - text: No Records Found
+E       - table:
+E         - rowgroup:
+E           - row " File Name Description Size Type Date Added Added By Actions":
+E             - columnheader "":
+E               - checkbox ""
+E               - text: 
+E             - columnheader "File Name"
+E             - columnheader "Description"
+E             - columnheader "Size"
+E             - columnheader "Type"
+E             - columnheader "Date Added"
+E             - columnheader "Added By"
+E             - columnheader "Actions"
+E         - rowgroup
+E       - paragraph: OrangeHRM OS 5.9.1
+E       - paragraph:
+E         - text: © 2005 - 2026
+E         - link "OrangeHRM, Inc":
+E           - /url: http://www.orangehrm.com
+E         - text: . All rights reserved.
+
+suites\test_orangehrm_e2e_full_suite.py:58: AssertionError</failure></testcase><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_pim_002_update_personal_details[chromium]" time="20.587"><failure message="AssertionError: Locator expected to be visible&#10;Actual value: None&#10;Error: strict mode violation: locator(&quot;div:has(label:has-text('Other Id')) input&quot;) resolved to 11 elements:&#10;    1) &lt;input data-v-1f99f73c=&quot;&quot; data-v-636d6b87=&quot;&quot; placeholder=&quot;Search&quot; class=&quot;oxd-input oxd-input--active&quot;/&gt; aka get_by_role(&quot;textbox&quot;, name=&quot;Search&quot;)&#10;    2) &lt;input name=&quot;firstName&quot; data-v-1f99f73c=&quot;&quot; placeholder=&quot;First Name&quot; class=&quot;oxd-input oxd-input--active orangehrm-firstname&quot;/&gt; aka get_by_role(&quot;textbox&quot;, name=&quot;First Name&quot;)&#10;    3) &lt;input name=&quot;middleName&quot; data-v-1f99f73c=&quot;&quot; placeholder=&quot;Middle Name&quot; class=&quot;oxd-input oxd-input--active orangehrm-middlename&quot;/&gt; aka get_by_role(&quot;textbox&quot;, name=&quot;Middle Name&quot;)&#10;    4) &lt;input name=&quot;lastName&quot; data-v-1f99f73c=&quot;&quot; placeholder=&quot;Last Name&quot; class=&quot;oxd-input oxd-input--active orangehrm-lastname&quot;/&gt; aka get_by_role(&quot;textbox&quot;, name=&quot;Last Name&quot;)&#10;    5) &lt;input data-v-1f99f73c=&quot;&quot; class=&quot;oxd-input oxd-input--active&quot;/&gt; aka get_by_role(&quot;textbox&quot;).nth(4)&#10;    6) &lt;input data-v-1f99f73c=&quot;&quot; class=&quot;oxd-input oxd-input--active&quot;/&gt; aka get_by_role(&quot;textbox&quot;).nth(5)&#10;    7) &lt;input data-v-1f99f73c=&quot;&quot; class=&quot;oxd-input oxd-input--active&quot;/&gt; aka locator(&quot;div:nth-child(2) &gt; div &gt; .oxd-input-group &gt; div:nth-child(2) &gt; .oxd-input&quot;)&#10;    8) &lt;input data-v-1f99f73c=&quot;&quot; data-v-4a95a2e0=&quot;&quot; placeholder=&quot;yyyy-dd-mm&quot; class=&quot;oxd-input oxd-input--active&quot;/&gt; aka get_by_role(&quot;textbox&quot;, name=&quot;yyyy-dd-mm&quot;).first&#10;    9) &lt;input data-v-1f99f73c=&quot;&quot; data-v-4a95a2e0=&quot;&quot; placeholder=&quot;yyyy-dd-mm&quot; class=&quot;oxd-input oxd-input--active&quot;/&gt; aka get_by_role(&quot;textbox&quot;, name=&quot;yyyy-dd-mm&quot;).nth(1)&#10;    10) &lt;input value=&quot;1&quot; type=&quot;radio&quot; data-v-7ef819fd=&quot;&quot;/&gt; aka get_by_role(&quot;radio&quot;, name=&quot;Male&quot;, exact=True)&#10;    ...&#10; &#10;Call log:&#10;  - Expect &quot;to_be_visible&quot; locator(&quot;div:has(label:has-text('Other Id')) input&quot;) with timeout 10000ms&#10;  - waiting for locator(&quot;div:has(label:has-text('Other Id')) input&quot;)">authenticated_page = &lt;Page url='https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewPersonalDetails/empNumber/104'&gt;
+evidence = &lt;utils.visual_evidence.VisualEvidenceHelper object at 0x0000012454DBBB30&gt;
+
+    def test_tc_pim_002_update_personal_details(authenticated_page: Page, evidence):
+        pim = PimPage(authenticated_page)
+        pim.navigate_to_pim()
+        pim.table_rows.first.click()
+    
+&gt;       expect(pim.other_id_input).to_be_visible(timeout=10000)
+E       AssertionError: Locator expected to be visible
+E       Actual value: None
+E       Error: strict mode violation: locator("div:has(label:has-text('Other Id')) input") resolved to 11 elements:
+E           1) &lt;input data-v-1f99f73c="" data-v-636d6b87="" placeholder="Search" class="oxd-input oxd-input--active"/&gt; aka get_by_role("textbox", name="Search")
+E           2) &lt;input name="firstName" data-v-1f99f73c="" placeholder="First Name" class="oxd-input oxd-input--active orangehrm-firstname"/&gt; aka get_by_role("textbox", name="First Name")
+E           3) &lt;input name="middleName" data-v-1f99f73c="" placeholder="Middle Name" class="oxd-input oxd-input--active orangehrm-middlename"/&gt; aka get_by_role("textbox", name="Middle Name")
+E           4) &lt;input name="lastName" data-v-1f99f73c="" placeholder="Last Name" class="oxd-input oxd-input--active orangehrm-lastname"/&gt; aka get_by_role("textbox", name="Last Name")
+E           5) &lt;input data-v-1f99f73c="" class="oxd-input oxd-input--active"/&gt; aka get_by_role("textbox").nth(4)
+E           6) &lt;input data-v-1f99f73c="" class="oxd-input oxd-input--active"/&gt; aka get_by_role("textbox").nth(5)
+E           7) &lt;input data-v-1f99f73c="" class="oxd-input oxd-input--active"/&gt; aka locator("div:nth-child(2) &gt; div &gt; .oxd-input-group &gt; div:nth-child(2) &gt; .oxd-input")
+E           8) &lt;input data-v-1f99f73c="" data-v-4a95a2e0="" placeholder="yyyy-dd-mm" class="oxd-input oxd-input--active"/&gt; aka get_by_role("textbox", name="yyyy-dd-mm").first
+E           9) &lt;input data-v-1f99f73c="" data-v-4a95a2e0="" placeholder="yyyy-dd-mm" class="oxd-input oxd-input--active"/&gt; aka get_by_role("textbox", name="yyyy-dd-mm").nth(1)
+E           10) &lt;input value="1" type="radio" data-v-7ef819fd=""/&gt; aka get_by_role("radio", name="Male", exact=True)
+E           ...
+E        
+E       Call log:
+E         - Expect "to_be_visible" locator("div:has(label:has-text('Other Id')) input") with timeout 10000ms
+E         - waiting for locator("div:has(label:has-text('Other Id')) input")
+
+suites\test_orangehrm_e2e_full_suite.py:68: AssertionError</failure></testcase><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_pim_003_search_employee_by_id[chromium]" time="21.114" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_pim_004_search_reset_filter[chromium]" time="16.144" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_leave_001_apply_success[chromium]" time="48.302"><failure message="playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.&#10;Call log:&#10;  - waiting for get_by_role(&quot;option&quot;, name=&quot;US - Personal&quot;)">authenticated_page = &lt;Page url='https://opensource-demo.orangehrmlive.com/web/index.php/leave/applyLeave'&gt;
+evidence = &lt;utils.visual_evidence.VisualEvidenceHelper object at 0x0000012454EBDE50&gt;
+
+    def test_tc_leave_001_apply_success(authenticated_page: Page, evidence):
+        leave = LeavePage(authenticated_page)
+        leave.navigate_to_apply()
+&gt;       leave.apply_leave("US - Personal", "2026-11-10", "2026-11-12")
+
+suites\test_orangehrm_e2e_full_suite.py:100: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+pages\leave_page.py:21: in apply_leave
+    self.page.get_by_role("option", name=leave_type).click()
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\sync_api\_generated.py:11021: in click
+    self._sync(
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_locator.py:174: in click
+    return await self._frame._click(self._selector, strict=True, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_frame.py:598: in _click
+    await self._channel.send("click", self._timeout, locals_to_params(locals()))
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_connection.py:78: in send
+    return await self._connection.wrap_api_call(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;playwright._impl._connection.Connection object at 0x0000012454FAFF80&gt;
+cb = &lt;function Channel.send.&lt;locals&gt;.&lt;lambda&gt; at 0x0000012454F24A40&gt;
+is_internal = False, title = None
+
+    async def wrap_api_call(
+        self, cb: Callable[[], Any], is_internal: bool = False, title: str = None
+    ) -&gt; Any:
+        if self._api_zone.get():
+            return await cb()
+        task = asyncio.current_task(self._loop)
+        parsed_st = _attach_api_call_information(
+            getattr(task, "__pw_stack__", None) or _capture_stack_trace(),
+            is_internal,
+            title,
+        )
+        self._api_zone.set(parsed_st)
+        try:
+            return await cb()
+        except Exception as error:
+&gt;           raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E           playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+E           Call log:
+E             - waiting for get_by_role("option", name="US - Personal")
+
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_connection.py:636: TimeoutError</failure></testcase><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_leave_002_my_leave_status_check[chromium]" time="14.988" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_leave_003_apply_validation_error[chromium]" time="12.506" /><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_recruit_001_add_candidate_success[chromium]" time="26.848"><failure message="AssertionError: Locator expected to be visible&#10;Actual value: None&#10;Error: element(s) not found &#10;Call log:&#10;  - Expect &quot;to_be_visible&quot; locator(&quot;.orangehrm-recruitment-status&quot;) with timeout 12000ms&#10;  - waiting for locator(&quot;.orangehrm-recruitment-status&quot;)&#10;    - waiting for &quot;https://opensource-demo.orangehrmlive.com/web/index.php/recruitment/addCandidate/84&quot; navigation to finish...&#10;    - navigated to &quot;https://opensource-demo.orangehrmlive.com/web/index.php/recruitment/addCandidate/84&quot;&#10;&#10;Aria snapshot:&#10;- complementary:&#10;  - navigation &quot;Sidepanel&quot;:&#10;    - link &quot;client brand banner&quot;:&#10;      - /url: https://www.orangehrm.com/&#10;      - img &quot;client brand banner&quot;&#10;    - textbox &quot;Search&quot;&#10;    - button &quot;&quot;&#10;    - separator&#10;    - list:&#10;      - listitem:&#10;        - link &quot;Admin&quot;:&#10;          - /url: /web/index.php/admin/viewAdminModule&#10;      - listitem:&#10;        - link &quot;PIM&quot;:&#10;          - /url: /web/index.php/pim/viewPimModule&#10;      - listitem:&#10;        - link &quot;Leave&quot;:&#10;          - /url: /web/index.php/leave/viewLeaveModule&#10;      - listitem:&#10;        - link &quot;Time&quot;:&#10;          - /url: /web/index.php/time/viewTimeModule&#10;      - listitem:&#10;        - link &quot;Recruitment&quot;:&#10;          - /url: /web/index.php/recruitment/viewRecruitmentModule&#10;      - listitem:&#10;        - link &quot;My Info&quot;:&#10;          - /url: /web/index.php/pim/viewMyDetails&#10;      - listitem:&#10;        - link &quot;Performance&quot;:&#10;          - /url: /web/index.php/performance/viewPerformanceModule&#10;      - listitem:&#10;        - link &quot;Dashboard&quot;:&#10;          - /url: /web/index.php/dashboard/index&#10;      - listitem:&#10;        - link &quot;Directory&quot;:&#10;          - /url: /web/index.php/directory/viewDirectory&#10;      - listitem:&#10;        - link &quot;Maintenance&quot;:&#10;          - /url: /web/index.php/maintenance/viewMaintenanceModule&#10;      - listitem:&#10;        - link &quot;Claim&quot;:&#10;          - /url: /web/index.php/claim/viewClaimModule&#10;          - img&#10;          - text: Claim&#10;      - listitem:&#10;        - link &quot;Buzz&quot;:&#10;          - /url: /web/index.php/buzz/viewBuzz&#10;- banner:&#10;  - heading &quot;Recruitment&quot; [level=6]&#10;  - link &quot;Upgrade&quot;:&#10;    - /url: https://orangehrm.com/open-source/upgrade-to-advanced&#10;    - button &quot;Upgrade&quot;&#10;  - list:&#10;    - listitem:&#10;      - img &quot;profile picture&quot;&#10;      - paragraph: manda user&#10;      - text: &#10;  - navigation &quot;Topbar Menu&quot;:&#10;    - list:&#10;      - listitem:&#10;        - link &quot;Candidates&quot;:&#10;          - /url: &quot;#&quot;&#10;      - listitem:&#10;        - link &quot;Vacancies&quot;:&#10;          - /url: &quot;#&quot;&#10;      - button &quot;&quot;&#10;- heading &quot;Application Stage&quot; [level=6]&#10;- separator&#10;- text: Name&#10;- paragraph: Alice Applicant&#10;- text: Vacancy&#10;- paragraph: N/A&#10;- text: Hiring Manager&#10;- paragraph: N/A&#10;- separator&#10;- heading &quot;Candidate Profile&quot; [level=6]&#10;- text: Edit&#10;- checkbox &quot;Edit&quot;&#10;- separator&#10;- text: Full Name*&#10;- textbox &quot;First Name&quot; [disabled]: Alice&#10;- textbox &quot;Middle Name&quot; [disabled]&#10;- textbox &quot;Last Name&quot; [disabled]: Applicant&#10;- text: Job Vacancy -- Select --  Email*&#10;- textbox &quot;Type here&quot; [disabled]: candidate_1797992470@example.com&#10;- text: Contact Number&#10;- textbox &quot;Type here&quot; [disabled]&#10;- separator&#10;- text: Resume&#10;- button &quot;Choose File&quot;&#10;- text: Browse No file selected &#10;- paragraph: Accepts .docx, .doc, .odt, .pdf, .rtf, .txt up to 1MB&#10;- separator&#10;- text: Keywords&#10;- textbox &quot;Enter comma seperated words...&quot; [disabled]&#10;- text: Date of Application&#10;- textbox &quot;yyyy-dd-mm&quot; [disabled]: 2026-23-12&#10;- text:  Notes&#10;- textbox &quot;Type here&quot; [disabled]&#10;- text: Consent to keep data&#10;- checkbox &quot;&quot; [disabled]&#10;- text: &#10;- heading &quot;Candidate History&quot; [level=6]&#10;- separator&#10;- text: (1) Record Found&#10;- table:&#10;  - rowgroup:&#10;    - row &quot;Performed Date Description Actions&quot;:&#10;      - columnheader &quot;Performed Date&quot;&#10;      - columnheader &quot;Description&quot;&#10;      - columnheader &quot;Actions&quot;&#10;  - rowgroup:&#10;    - row &quot;2026-23-12 manda akhil user added Alice Applicant&quot;:&#10;      - cell &quot;2026-23-12&quot;&#10;      - cell &quot;manda akhil user added Alice Applicant&quot;&#10;      - cell&#10;- paragraph: OrangeHRM OS 5.9.1&#10;- paragraph:&#10;  - text: © 2005 - 2026&#10;  - link &quot;OrangeHRM, Inc&quot;:&#10;    - /url: http://www.orangehrm.com&#10;  - text: . All rights reserved.">authenticated_page = &lt;Page url='https://opensource-demo.orangehrmlive.com/web/index.php/recruitment/addCandidate/84'&gt;
+evidence = &lt;utils.visual_evidence.VisualEvidenceHelper object at 0x000001245500AFF0&gt;
+
+    def test_tc_recruit_001_add_candidate_success(authenticated_page: Page, evidence):
+        recruit = RecruitmentPage(authenticated_page)
+        recruit.navigate_to_recruitment()
+        unique_email = f"candidate_{int(time.time())}@example.com"
+        recruit.add_candidate("Alice", "Applicant", unique_email)
+    
+&gt;       expect(recruit.status_pill).to_be_visible(timeout=12000)
+E       AssertionError: Locator expected to be visible
+E       Actual value: None
+E       Error: element(s) not found 
+E       Call log:
+E         - Expect "to_be_visible" locator(".orangehrm-recruitment-status") with timeout 12000ms
+E         - waiting for locator(".orangehrm-recruitment-status")
+E           - waiting for "https://opensource-demo.orangehrmlive.com/web/index.php/recruitment/addCandidate/84" navigation to finish...
+E           - navigated to "https://opensource-demo.orangehrmlive.com/web/index.php/recruitment/addCandidate/84"
+E       
+E       Aria snapshot:
+E       - complementary:
+E         - navigation "Sidepanel":
+E           - link "client brand banner":
+E             - /url: https://www.orangehrm.com/
+E             - img "client brand banner"
+E           - textbox "Search"
+E           - button ""
+E           - separator
+E           - list:
+E             - listitem:
+E               - link "Admin":
+E                 - /url: /web/index.php/admin/viewAdminModule
+E             - listitem:
+E               - link "PIM":
+E                 - /url: /web/index.php/pim/viewPimModule
+E             - listitem:
+E               - link "Leave":
+E                 - /url: /web/index.php/leave/viewLeaveModule
+E             - listitem:
+E               - link "Time":
+E                 - /url: /web/index.php/time/viewTimeModule
+E             - listitem:
+E               - link "Recruitment":
+E                 - /url: /web/index.php/recruitment/viewRecruitmentModule
+E             - listitem:
+E               - link "My Info":
+E                 - /url: /web/index.php/pim/viewMyDetails
+E             - listitem:
+E               - link "Performance":
+E                 - /url: /web/index.php/performance/viewPerformanceModule
+E             - listitem:
+E               - link "Dashboard":
+E                 - /url: /web/index.php/dashboard/index
+E             - listitem:
+E               - link "Directory":
+E                 - /url: /web/index.php/directory/viewDirectory
+E             - listitem:
+E               - link "Maintenance":
+E                 - /url: /web/index.php/maintenance/viewMaintenanceModule
+E             - listitem:
+E               - link "Claim":
+E                 - /url: /web/index.php/claim/viewClaimModule
+E                 - img
+E                 - text: Claim
+E             - listitem:
+E               - link "Buzz":
+E                 - /url: /web/index.php/buzz/viewBuzz
+E       - banner:
+E         - heading "Recruitment" [level=6]
+E         - link "Upgrade":
+E           - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+E           - button "Upgrade"
+E         - list:
+E           - listitem:
+E             - img "profile picture"
+E             - paragraph: manda user
+E             - text: 
+E         - navigation "Topbar Menu":
+E           - list:
+E             - listitem:
+E               - link "Candidates":
+E                 - /url: "#"
+E             - listitem:
+E               - link "Vacancies":
+E                 - /url: "#"
+E             - button ""
+E       - heading "Application Stage" [level=6]
+E       - separator
+E       - text: Name
+E       - paragraph: Alice Applicant
+E       - text: Vacancy
+E       - paragraph: N/A
+E       - text: Hiring Manager
+E       - paragraph: N/A
+E       - separator
+E       - heading "Candidate Profile" [level=6]
+E       - text: Edit
+E       - checkbox "Edit"
+E       - separator
+E       - text: Full Name*
+E       - textbox "First Name" [disabled]: Alice
+E       - textbox "Middle Name" [disabled]
+E       - textbox "Last Name" [disabled]: Applicant
+E       - text: Job Vacancy -- Select --  Email*
+E       - textbox "Type here" [disabled]: candidate_1797992470@example.com
+E       - text: Contact Number
+E       - textbox "Type here" [disabled]
+E       - separator
+E       - text: Resume
+E       - button "Choose File"
+E       - text: Browse No file selected 
+E       - paragraph: Accepts .docx, .doc, .odt, .pdf, .rtf, .txt up to 1MB
+E       - separator
+E       - text: Keywords
+E       - textbox "Enter comma seperated words..." [disabled]
+E       - text: Date of Application
+E       - textbox "yyyy-dd-mm" [disabled]: 2026-23-12
+E       - text:  Notes
+E       - textbox "Type here" [disabled]
+E       - text: Consent to keep data
+E       - checkbox "" [disabled]
+E       - text: 
+E       - heading "Candidate History" [level=6]
+E       - separator
+E       - text: (1) Record Found
+E       - table:
+E         - rowgroup:
+E           - row "Performed Date Description Actions":
+E             - columnheader "Performed Date"
+E             - columnheader "Description"
+E             - columnheader "Actions"
+E         - rowgroup:
+E           - row "2026-23-12 manda akhil user added Alice Applicant":
+E             - cell "2026-23-12"
+E             - cell "manda akhil user added Alice Applicant"
+E             - cell
+E       - paragraph: OrangeHRM OS 5.9.1
+E       - paragraph:
+E         - text: © 2005 - 2026
+E         - link "OrangeHRM, Inc":
+E           - /url: http://www.orangehrm.com
+E         - text: . All rights reserved.
+
+suites\test_orangehrm_e2e_full_suite.py:134: AssertionError</failure></testcase><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_recruit_002_shortlist_state_transition[chromium]" time="19.074"><failure message="AssertionError: Locator expected to be visible&#10;Actual value: None&#10;Error: element(s) not found &#10;Call log:&#10;  - Expect &quot;to_be_visible&quot; get_by_role(&quot;button&quot;, name=&quot;Shortlist&quot;) with timeout 10000ms&#10;  - waiting for get_by_role(&quot;button&quot;, name=&quot;Shortlist&quot;)&#10;&#10;Aria snapshot:&#10;- complementary:&#10;  - navigation &quot;Sidepanel&quot;:&#10;    - link &quot;client brand banner&quot;:&#10;      - /url: https://www.orangehrm.com/&#10;      - img &quot;client brand banner&quot;&#10;    - textbox &quot;Search&quot;&#10;    - button &quot;&quot;&#10;    - separator&#10;    - list:&#10;      - listitem:&#10;        - link &quot;Admin&quot;:&#10;          - /url: /web/index.php/admin/viewAdminModule&#10;      - listitem:&#10;        - link &quot;PIM&quot;:&#10;          - /url: /web/index.php/pim/viewPimModule&#10;      - listitem:&#10;        - link &quot;Leave&quot;:&#10;          - /url: /web/index.php/leave/viewLeaveModule&#10;      - listitem:&#10;        - link &quot;Time&quot;:&#10;          - /url: /web/index.php/time/viewTimeModule&#10;      - listitem:&#10;        - link &quot;Recruitment&quot;:&#10;          - /url: /web/index.php/recruitment/viewRecruitmentModule&#10;      - listitem:&#10;        - link &quot;My Info&quot;:&#10;          - /url: /web/index.php/pim/viewMyDetails&#10;      - listitem:&#10;        - link &quot;Performance&quot;:&#10;          - /url: /web/index.php/performance/viewPerformanceModule&#10;      - listitem:&#10;        - link &quot;Dashboard&quot;:&#10;          - /url: /web/index.php/dashboard/index&#10;      - listitem:&#10;        - link &quot;Directory&quot;:&#10;          - /url: /web/index.php/directory/viewDirectory&#10;      - listitem:&#10;        - link &quot;Maintenance&quot;:&#10;          - /url: /web/index.php/maintenance/viewMaintenanceModule&#10;      - listitem:&#10;        - link &quot;Claim&quot;:&#10;          - /url: /web/index.php/claim/viewClaimModule&#10;          - img&#10;          - text: Claim&#10;      - listitem:&#10;        - link &quot;Buzz&quot;:&#10;          - /url: /web/index.php/buzz/viewBuzz&#10;- banner:&#10;  - heading &quot;Dashboard&quot; [level=6]&#10;  - link &quot;Upgrade&quot;:&#10;    - /url: https://orangehrm.com/open-source/upgrade-to-advanced&#10;    - button &quot;Upgrade&quot;&#10;  - list:&#10;    - listitem:&#10;      - img &quot;profile picture&quot;&#10;      - paragraph: manda user&#10;      - text: &#10;  - navigation &quot;Topbar Menu&quot;:&#10;    - list:&#10;      - button &quot;&quot;&#10;- text: &#10;- paragraph: Time at Work&#10;- separator&#10;- img &quot;profile picture&quot;&#10;- paragraph: Punched Out&#10;- paragraph: &quot;Punched Out: Mar 29th at 01:19 PM (GMT 7)&quot;&#10;- text: 0h 0m Today&#10;- button &quot;&quot;&#10;- separator&#10;- paragraph: This Week&#10;- paragraph: Dec 21 - Dec 27&#10;- text: &#10;- paragraph: 0h 0m&#10;- text: &#10;- paragraph: My Actions&#10;- separator&#10;- button&#10;- paragraph: (1) Pending Self Review&#10;- button&#10;- paragraph: (1) Candidate to Interview&#10;- text: &#10;- paragraph: Quick Launch&#10;- separator&#10;- button &quot;Assign Leave&quot;&#10;- paragraph: Assign Leave&#10;- button &quot;Leave List&quot;&#10;- paragraph: Leave List&#10;- button &quot;Timesheets&quot;&#10;- paragraph: Timesheets&#10;- button &quot;Apply Leave&quot;&#10;- paragraph: Apply Leave&#10;- button &quot;My Leave&quot;&#10;- paragraph: My Leave&#10;- button &quot;My Timesheet&quot;&#10;- paragraph: My Timesheet&#10;- text: &#10;- paragraph: Buzz Latest Posts&#10;- separator&#10;- img &quot;profile picture&quot;&#10;- paragraph: manda akhil user&#10;- paragraph: 2026-23-12 09:15 AM&#10;- separator&#10;- paragraph: Test&#10;- img &quot;profile picture&quot;&#10;- paragraph: manda akhil user&#10;- paragraph: 2026-23-12 09:14 AM&#10;- separator&#10;- paragraph: Test&#10;- img &quot;profile picture&quot;&#10;- paragraph: manda akhil user&#10;- paragraph: 2026-23-12 09:14 AM&#10;- separator&#10;- paragraph: Test&#10;- img &quot;profile picture&quot;&#10;- paragraph: manda akhil user&#10;- paragraph: 2020-08-10 10:38 AM&#10;- separator&#10;- paragraph: &quot;Hi All; Linda has been blessed with a baby boy! Linda: With love, we welcome your dear new baby to this world. Congratulations!&quot;&#10;- img &quot;profile picture&quot;&#10;- paragraph: Sania Shaheen&#10;- paragraph: 2020-08-10 10:38 AM&#10;- separator&#10;- paragraph: &quot;World Championship: What makes the perfect snooker player? Mark Selby: Robertson has one of the best techniques in the game. It is very, very straight and he fully commits to every single shot he plays. John Higgins: Every shot is repetitive. He always keeps the same technique and cues through the ball bang straight. Barry Hawkins: Robertson is textbook with his grip and has a ramrod solid cue action, delivering it in a straight line. Honourable mentions: Shaun Murphy, Ding Junhui, Jack Lisowski.&quot;&#10;- paragraph: Employees on Leave Today&#10;- text: &#10;- separator&#10;- img &quot;No Content&quot;&#10;- paragraph: No Employees are on Leave Today&#10;- text: &#10;- paragraph: Employee Distribution by Sub Unit&#10;- separator&#10;- list:&#10;  - listitem: Engineering&#10;  - listitem: Human Resources&#10;  - listitem: Administration&#10;  - listitem: Client Services&#10;  - listitem: Unassigned&#10;- text: &#10;- paragraph: Employee Distribution by Location&#10;- separator&#10;- list:&#10;  - listitem: Texas R&amp;D&#10;  - listitem: Unassigned&#10;- paragraph: OrangeHRM OS 5.9.1&#10;- paragraph:&#10;  - text: © 2005 - 2026&#10;  - link &quot;OrangeHRM, Inc&quot;:&#10;    - /url: http://www.orangehrm.com&#10;  - text: . All rights reserved.">authenticated_page = &lt;Page url='https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index'&gt;
+evidence = &lt;utils.visual_evidence.VisualEvidenceHelper object at 0x0000012455108C20&gt;
+
+    def test_tc_recruit_002_shortlist_state_transition(authenticated_page: Page, evidence):
+        recruit = RecruitmentPage(authenticated_page)
+&gt;       expect(recruit.shortlist_button).to_be_visible(timeout=10000)
+E       AssertionError: Locator expected to be visible
+E       Actual value: None
+E       Error: element(s) not found 
+E       Call log:
+E         - Expect "to_be_visible" get_by_role("button", name="Shortlist") with timeout 10000ms
+E         - waiting for get_by_role("button", name="Shortlist")
+E       
+E       Aria snapshot:
+E       - complementary:
+E         - navigation "Sidepanel":
+E           - link "client brand banner":
+E             - /url: https://www.orangehrm.com/
+E             - img "client brand banner"
+E           - textbox "Search"
+E           - button ""
+E           - separator
+E           - list:
+E             - listitem:
+E               - link "Admin":
+E                 - /url: /web/index.php/admin/viewAdminModule
+E             - listitem:
+E               - link "PIM":
+E                 - /url: /web/index.php/pim/viewPimModule
+E             - listitem:
+E               - link "Leave":
+E                 - /url: /web/index.php/leave/viewLeaveModule
+E             - listitem:
+E               - link "Time":
+E                 - /url: /web/index.php/time/viewTimeModule
+E             - listitem:
+E               - link "Recruitment":
+E                 - /url: /web/index.php/recruitment/viewRecruitmentModule
+E             - listitem:
+E               - link "My Info":
+E                 - /url: /web/index.php/pim/viewMyDetails
+E             - listitem:
+E               - link "Performance":
+E                 - /url: /web/index.php/performance/viewPerformanceModule
+E             - listitem:
+E               - link "Dashboard":
+E                 - /url: /web/index.php/dashboard/index
+E             - listitem:
+E               - link "Directory":
+E                 - /url: /web/index.php/directory/viewDirectory
+E             - listitem:
+E               - link "Maintenance":
+E                 - /url: /web/index.php/maintenance/viewMaintenanceModule
+E             - listitem:
+E               - link "Claim":
+E                 - /url: /web/index.php/claim/viewClaimModule
+E                 - img
+E                 - text: Claim
+E             - listitem:
+E               - link "Buzz":
+E                 - /url: /web/index.php/buzz/viewBuzz
+E       - banner:
+E         - heading "Dashboard" [level=6]
+E         - link "Upgrade":
+E           - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+E           - button "Upgrade"
+E         - list:
+E           - listitem:
+E             - img "profile picture"
+E             - paragraph: manda user
+E             - text: 
+E         - navigation "Topbar Menu":
+E           - list:
+E             - button ""
+E       - text: 
+E       - paragraph: Time at Work
+E       - separator
+E       - img "profile picture"
+E       - paragraph: Punched Out
+E       - paragraph: "Punched Out: Mar 29th at 01:19 PM (GMT 7)"
+E       - text: 0h 0m Today
+E       - button ""
+E       - separator
+E       - paragraph: This Week
+E       - paragraph: Dec 21 - Dec 27
+E       - text: 
+E       - paragraph: 0h 0m
+E       - text: 
+E       - paragraph: My Actions
+E       - separator
+E       - button
+E       - paragraph: (1) Pending Self Review
+E       - button
+E       - paragraph: (1) Candidate to Interview
+E       - text: 
+E       - paragraph: Quick Launch
+E       - separator
+E       - button "Assign Leave"
+E       - paragraph: Assign Leave
+E       - button "Leave List"
+E       - paragraph: Leave List
+E       - button "Timesheets"
+E       - paragraph: Timesheets
+E       - button "Apply Leave"
+E       - paragraph: Apply Leave
+E       - button "My Leave"
+E       - paragraph: My Leave
+E       - button "My Timesheet"
+E       - paragraph: My Timesheet
+E       - text: 
+E       - paragraph: Buzz Latest Posts
+E       - separator
+E       - img "profile picture"
+E       - paragraph: manda akhil user
+E       - paragraph: 2026-23-12 09:15 AM
+E       - separator
+E       - paragraph: Test
+E       - img "profile picture"
+E       - paragraph: manda akhil user
+E       - paragraph: 2026-23-12 09:14 AM
+E       - separator
+E       - paragraph: Test
+E       - img "profile picture"
+E       - paragraph: manda akhil user
+E       - paragraph: 2026-23-12 09:14 AM
+E       - separator
+E       - paragraph: Test
+E       - img "profile picture"
+E       - paragraph: manda akhil user
+E       - paragraph: 2020-08-10 10:38 AM
+E       - separator
+E       - paragraph: "Hi All; Linda has been blessed with a baby boy! Linda: With love, we welcome your dear new baby to this world. Congratulations!"
+E       - img "profile picture"
+E       - paragraph: Sania Shaheen
+E       - paragraph: 2020-08-10 10:38 AM
+E       - separator
+E       - paragraph: "World Championship: What makes the perfect snooker player? Mark Selby: Robertson has one of the best techniques in the game. It is very, very straight and he fully commits to every single shot he plays. John Higgins: Every shot is repetitive. He always keeps the same technique and cues through the ball bang straight. Barry Hawkins: Robertson is textbook with his grip and has a ramrod solid cue action, delivering it in a straight line. Honourable mentions: Shaun Murphy, Ding Junhui, Jack Lisowski."
+E       - paragraph: Employees on Leave Today
+E       - text: 
+E       - separator
+E       - img "No Content"
+E       - paragraph: No Employees are on Leave Today
+E       - text: 
+E       - paragraph: Employee Distribution by Sub Unit
+E       - separator
+E       - list:
+E         - listitem: Engineering
+E         - listitem: Human Resources
+E         - listitem: Administration
+E         - listitem: Client Services
+E         - listitem: Unassigned
+E       - text: 
+E       - paragraph: Employee Distribution by Location
+E       - separator
+E       - list:
+E         - listitem: Texas R&amp;D
+E         - listitem: Unassigned
+E       - paragraph: OrangeHRM OS 5.9.1
+E       - paragraph:
+E         - text: © 2005 - 2026
+E         - link "OrangeHRM, Inc":
+E           - /url: http://www.orangehrm.com
+E         - text: . All rights reserved.
+
+suites\test_orangehrm_e2e_full_suite.py:139: AssertionError</failure></testcase><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_admin_001_search_system_users[chromium]" time="14.900"><failure message="playwright._impl._errors.Error: Locator.fill: Error: strict mode violation: locator(&quot;div:has(label:has-text('Username')) input&quot;) resolved to 3 elements:&#10;    1) &lt;input data-v-1f99f73c=&quot;&quot; data-v-636d6b87=&quot;&quot; placeholder=&quot;Search&quot; class=&quot;oxd-input oxd-input--active&quot;/&gt; aka get_by_role(&quot;textbox&quot;, name=&quot;Search&quot;)&#10;    2) &lt;input data-v-1f99f73c=&quot;&quot; class=&quot;oxd-input oxd-input--active&quot;/&gt; aka get_by_role(&quot;textbox&quot;).nth(1)&#10;    3) &lt;input data-v-75e744cd=&quot;&quot; placeholder=&quot;Type for hints...&quot;/&gt; aka get_by_role(&quot;textbox&quot;, name=&quot;Type for hints...&quot;)&#10;&#10;Call log:&#10;  - waiting for locator(&quot;div:has(label:has-text('Username')) input&quot;)">authenticated_page = &lt;Page url='https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewSystemUsers'&gt;
+evidence = &lt;utils.visual_evidence.VisualEvidenceHelper object at 0x0000012455108DA0&gt;
+
+    def test_tc_admin_001_search_system_users(authenticated_page: Page, evidence):
+        admin = AdminPage(authenticated_page)
+        admin.navigate_to_admin()
+&gt;       admin.search_user("Admin")
+
+suites\test_orangehrm_e2e_full_suite.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+pages\admin_page.py:25: in search_user
+    self.username_input.fill(username)
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\sync_api\_generated.py:11640: in fill
+    self._sync(
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_locator.py:228: in fill
+    return await self._frame.fill(self._selector, strict=True, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_frame.py:641: in fill
+    await self._fill(**locals_to_params(locals()))
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_frame.py:653: in _fill
+    await self._channel.send("fill", self._timeout, locals_to_params(locals()))
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_connection.py:78: in send
+    return await self._connection.wrap_api_call(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;playwright._impl._connection.Connection object at 0x0000012454DBAE40&gt;
+cb = &lt;function Channel.send.&lt;locals&gt;.&lt;lambda&gt; at 0x00000124550EBEC0&gt;
+is_internal = False, title = None
+
+    async def wrap_api_call(
+        self, cb: Callable[[], Any], is_internal: bool = False, title: str = None
+    ) -&gt; Any:
+        if self._api_zone.get():
+            return await cb()
+        task = asyncio.current_task(self._loop)
+        parsed_st = _attach_api_call_information(
+            getattr(task, "__pw_stack__", None) or _capture_stack_trace(),
+            is_internal,
+            title,
+        )
+        self._api_zone.set(parsed_st)
+        try:
+            return await cb()
+        except Exception as error:
+&gt;           raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E           playwright._impl._errors.Error: Locator.fill: Error: strict mode violation: locator("div:has(label:has-text('Username')) input") resolved to 3 elements:
+E               1) &lt;input data-v-1f99f73c="" data-v-636d6b87="" placeholder="Search" class="oxd-input oxd-input--active"/&gt; aka get_by_role("textbox", name="Search")
+E               2) &lt;input data-v-1f99f73c="" class="oxd-input oxd-input--active"/&gt; aka get_by_role("textbox").nth(1)
+E               3) &lt;input data-v-75e744cd="" placeholder="Type for hints..."/&gt; aka get_by_role("textbox", name="Type for hints...")
+E           
+E           Call log:
+E             - waiting for locator("div:has(label:has-text('Username')) input")
+
+C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_connection.py:636: Error</failure></testcase><testcase classname="suites.test_orangehrm_e2e_full_suite" name="test_tc_dir_001_search_employee_card[chromium]" time="29.447" /></testsuite></testsuites>
