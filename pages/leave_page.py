@@ -7,7 +7,6 @@ class LeavePage(BasePage):
         self.apply_tab = page.get_by_role("link", name="Apply")
         self.my_leave_tab = page.get_by_role("link", name="My Leave")
         self.leave_type_dropdown = page.locator(".oxd-select-text").first
-        # Định vị scoped chính xác trong .oxd-input-group tránh strict mode violation
         self.from_date = page.locator(".oxd-input-group:has(label:has-text('From Date')) input.oxd-input")
         self.to_date = page.locator(".oxd-input-group:has(label:has-text('To Date')) input.oxd-input")
         self.apply_button = page.get_by_role("button", name="Apply")
@@ -26,6 +25,15 @@ class LeavePage(BasePage):
         else:
             self.page.get_by_role("option").nth(1).click()
             
+        # Xóa sạch ô date trước khi điền để tránh bị dính chuỗi ghép
+        self.from_date.click()
+        self.page.keyboard.press("Control+A")
+        self.page.keyboard.press("Backspace")
         self.from_date.fill(from_d)
+        
+        self.to_date.click()
+        self.page.keyboard.press("Control+A")
+        self.page.keyboard.press("Backspace")
         self.to_date.fill(to_d)
+        
         self.apply_button.click()
