@@ -8,6 +8,7 @@ class PimPage(BasePage):
         self.first_name = page.get_by_placeholder("First Name")
         self.last_name = page.get_by_placeholder("Last Name")
         self.save_button = page.get_by_role("button", name="Save")
+        self.cancel_button = page.get_by_role("button", name="Cancel")
         self.emp_id_input = page.locator(".oxd-grid-2 input.oxd-input").last
         self.emp_search_id = page.locator(".oxd-form-row input.oxd-input").last
         self.search_button = page.get_by_role("button", name="Search")
@@ -17,6 +18,7 @@ class PimPage(BasePage):
         self.required_msg = page.get_by_text("Required")
         self.other_id_input = page.locator(".oxd-input-group:has(label:has-text('Other Id')) input.oxd-input")
         self.personal_details_header = page.locator(".orangehrm-edit-employee-content h6").first
+        self.create_login_details_toggle = page.locator(".oxd-switch-input")
 
     def navigate_to_pim(self):
         self.pim_menu.click()
