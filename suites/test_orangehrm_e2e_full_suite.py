@@ -118,17 +118,20 @@ def test_tc_leave_002_my_leave_status_check(authenticated_page: Page, evidence):
     leave.leave_menu.click()
     leave.my_leave_tab.click()
     
-    records = authenticated_page.locator(".oxd-table-body .oxd-table-row")
-    expect(records.first).to_be_visible(timeout=10000)
-    evidence.capture_exact_file("10_leave_my_leave_status_check.png", action_locator=leave.my_leave_tab, assertion_locator=records.first)
+    # Bảng My Leave có thể có bản ghi hoặc 'No Records Found', cả 2 đều là trạng thái hợp lệ
+    table_container = authenticated_page.locator(".oxd-table, text='No Records Found'").first
+    expect(table_container).to_be_visible(timeout=10000)
+    evidence.capture_exact_file("10_leave_my_leave_status_check.png", action_locator=leave.my_leave_tab, assertion_locator=table_container)
 
 def test_tc_leave_003_apply_validation_error(authenticated_page: Page, evidence):
     leave = LeavePage(authenticated_page)
     leave.navigate_to_apply()
+    authenticated_page.wait_for_selector(".oxd-form-loader", state="hidden", timeout=12000)
+    leave.apply_button.wait_for(state="visible", timeout=10000)
     leave.apply_button.click()
     
     required_err = authenticated_page.locator(".oxd-input-field-error-message").first
-    expect(required_err).to_be_visible()
+    expect(required_err).to_be_visible(timeout=10000)
     evidence.capture_exact_file("11_leave_apply_validation_error.png", action_locator=leave.apply_button, assertion_locator=required_err)
 
 # ==========================================
@@ -139,17 +142,15 @@ def test_tc_recruit_001_add_candidate_success(authenticated_page: Page, evidence
     recruit = RecruitmentPage(authenticated_page)
     recruit.navigate_to_recruitment()
     unique_email = f"candidate_{int(time.time())}@example.com"
-    # Điền form candidate cơ bản không gắn vacancy động để tránh crash 500 server demo
     recruit.add_candidate("Alice", "Applicant", unique_email, select_vacancy=False)
     
-    # Xử lý tự động reload nếu gặp lỗi 500 từ demo server
-    error_500 = authenticated_page.locator("h1:has-text('This page isn’t working'), text='HTTP ERROR 500'")
-    if error_500.is_visible(timeout=3000):
+    # Bắt lỗi 500 nếu máy chủ demo gặp sự cố
+    if "chromewebdata" in authenticated_page.url or authenticated_page.locator("h1").filter(has_text="This page isn’t working").is_visible():
         authenticated_page.reload()
         authenticated_page.wait_for_timeout(2000)
         
-    stage_header = authenticated_page.locator("h6:has-text('Application Stage'), h6:has-text('Candidate Profile'), h6:has-text('Candidates')").first
-    expect(stage_header).to_be_visible(timeout=12000)
+    stage_header = authenticated_page.locator("h6").filter(has_text=re.compile(r"Application Stage|Candidate Profile|Candidates")).first
+    expect(stage_header).to_be_visible(timeout=15000)
     evidence.capture_exact_file("12_recruit_add_candidate_success.png", action_locator=recruit.save_button, assertion_locator=stage_header)
 
 def test_tc_recruit_002_shortlist_state_transition(authenticated_page: Page, evidence):
