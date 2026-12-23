@@ -15,7 +15,7 @@ class PimPage(BasePage):
         self.table_body = page.locator(".oxd-table-body")
         self.table_rows = page.locator(".oxd-table-body .oxd-table-row")
         self.required_msg = page.get_by_text("Required")
-        self.other_id_input = page.locator("div:has(label:has-text('Other Id')) input")
+        self.other_id_input = page.locator(".oxd-input-group:has(label:has-text('Other Id')) input.oxd-input")
         self.personal_details_header = page.locator(".orangehrm-edit-employee-content h6").first
 
     def navigate_to_pim(self):
