@@ -8,9 +8,10 @@ class AdminPage(BasePage):
         self.user_role_select = page.locator(".oxd-select-text").first
         self.emp_name_input = page.locator(".oxd-autocomplete-text-input input")
         self.status_select = page.locator(".oxd-select-text").nth(1)
-        self.username_input = page.locator("div:has(label:has-text('Username')) input")
-        self.password_input = page.locator("div:has(label:has-text('Password')) input").first
-        self.confirm_password = page.locator("div:has(label:has-text('Confirm Password')) input")
+        # Định vị chính xác ô Username trong form tìm kiếm (tránh strict mode violation)
+        self.username_input = page.locator(".oxd-input-group:has(label:has-text('Username')) input.oxd-input")
+        self.password_input = page.locator(".oxd-input-group:has(label:has-text('Password')) input[type='password']").first
+        self.confirm_password = page.locator(".oxd-input-group:has(label:has-text('Confirm Password')) input[type='password']")
         self.save_button = page.get_by_role("button", name="Save")
         self.search_button = page.get_by_role("button", name="Search")
         self.reset_button = page.get_by_role("button", name="Reset")
