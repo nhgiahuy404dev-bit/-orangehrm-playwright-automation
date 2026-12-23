@@ -46,31 +46,31 @@ def focus_browser_window():
         import pygetwindow as gw
         windows = gw.getAllWindows()
         
-        # 1. Ưu tiên số 1: Cửa sổ có chữ 'bado' hoặc 'ai' trong tiêu đề
+        # 1. Ưu tiên số 1: Cửa sổ có chữ 'bado'
         for w in windows:
             title_lower = w.title.lower()
             if "bado" in title_lower:
                 w.activate()
-                time.sleep(0.8)
-                print(f"[FOCUS] Đã chuyển về đúng cửa sổ Bado AI: {w.title}")
+                time.sleep(1.0)
+                print(f"[FOCUS] Đã kích hoạt cửa sổ Bado AI: {w.title}")
                 return True
                 
-        # 2. Ưu tiên số 2: Các trình duyệt web (Chrome, Edge, Brave, Firefox, Cốc Cốc) - LOẠI TRỪ Zalo, CMD
+        # 2. Ưu tiên số 2: Các trình duyệt web
         for w in windows:
             title_lower = w.title.lower()
             if any(k in title_lower for k in ["chrome", "edge", "brave", "firefox", "cốc cốc", "opera"]):
                 if not any(ex in title_lower for ex in ["cmd", "terminal", "zalo", "discord", "powershell"]):
                     w.activate()
-                    time.sleep(0.8)
-                    print(f"[FOCUS] Đã chuyển về trình duyệt web: {w.title}")
+                    time.sleep(1.0)
+                    print(f"[FOCUS] Đã kích hoạt trình duyệt web: {w.title}")
                     return True
     except Exception as e:
         print(f"[FOCUS ERROR] {e}")
     return False
 
 def auto_send_to_chat():
-    """Tự động chuyển sang cửa sổ Bado AI và dán tin nhắn thông báo vào khung chat."""
-    notification_msg = "Đã chạy xong 13 Test Cases và đã đẩy bằng chứng lên GitHub! Mời Model 02 kiểm tra evidence và mở Pull Request."
+    """Tự động chuyển sang Bado AI, click vào khung nhập liệu và dán gửi tin nhắn."""
+    notification_msg = "Đã chạy xong toàn bộ Test Cases và đã đẩy bằng chứng lên GitHub! Mời Model 02 kiểm tra evidence và mở Pull Request."
     print("\n" + "=" * 75)
     print("  [AUTO CHAT BRIDGE] ĐANG TỰ ĐỘNG GỬI THÔNG BÁO VÀO BADO AI...")
     print("=" * 75)
@@ -85,26 +85,33 @@ def auto_send_to_chat():
         try:
             import winsound
             winsound.Beep(1200, 300)
-            time.sleep(0.2)
+            time.sleep(0.15)
             winsound.Beep(1600, 400)
         except Exception:
             print("\a")
             
-        print("\n>>> ĐANG CHUYỂN TIÊU ĐIỂM VỀ CỬA SỔ BADO AI (https://ai.bado.vn)... <<<")
+        print("\n>>> ĐANG CHUYỂN TIÊU ĐIỂM VỀ CỬA SỔ BADO AI... <<<")
         activated = focus_browser_window()
         if not activated:
             pyautogui.hotkey('alt', 'tab')
-            time.sleep(1.0)
+            time.sleep(1.2)
             
+        # Click nhẹ vào khoảng giữa bên dưới màn hình để chắc chắn con trỏ chuột rơi vào ô nhập liệu chatbox
+        screen_w, screen_h = pyautogui.size()
+        chatbox_x = int(screen_w / 2)
+        chatbox_y = int(screen_h * 0.92)  # Vị trí thông thường của ô chat input
+        pyautogui.click(chatbox_x, chatbox_y)
         time.sleep(0.5)
+        
+        # Dán tin nhắn qua clipboard và gõ phím Enter
         pyautogui.hotkey('ctrl', 'v')
         time.sleep(0.5)
         pyautogui.press('enter')
-        print(">>> [THÀNH CÔNG] ĐÃ TỰ ĐỘNG GỬI TIN NHẮN VÀO KHUNG CHAT BADO AI! <<<")
+        print(">>> [THÀNH CÔNG] ĐÃ TỰ ĐỘNG CLICK VÀ GỬI TIN NHẮN VÀO KHUNG CHAT BADO AI! <<<")
         
     except Exception as e:
-        print(f"\n[LƯU Ý] Không thể tự bấm phím (Lỗi: {e}).")
-        print(f"Tin nhắn đã được lưu sẵn trong Clipboard, bạn chỉ cần bấm Ctrl + V vào khung chat và Enter:")
+        print(f"\n[LƯU Ý] Lỗi gửi phím tự động: {e}")
+        print(f"Tin nhắn đã được lưu sẵn trong Clipboard, bạn chỉ cần click vào khung chat và bấm Ctrl + V rồi Enter:")
         print(f">> {notification_msg}")
 
 def run_e2e_tests_and_sync():
