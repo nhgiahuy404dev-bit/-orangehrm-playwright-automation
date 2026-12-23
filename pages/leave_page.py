@@ -25,15 +25,12 @@ class LeavePage(BasePage):
         else:
             self.page.get_by_role("option").nth(1).click()
             
-        # Xóa sạch ô date trước khi điền để tránh bị dính chuỗi ghép
-        self.from_date.click()
-        self.page.keyboard.press("Control+A")
-        self.page.keyboard.press("Backspace")
-        self.from_date.fill(from_d)
-        
-        self.to_date.click()
-        self.page.keyboard.press("Control+A")
-        self.page.keyboard.press("Backspace")
-        self.to_date.fill(to_d)
-        
+        # Triệt để xóa giá trị cũ bằng JavaScript property setter và dispatch event
+        for input_loc, val in [(self.from_date, from_d), (self.to_date, to_d)]:
+            input_loc.wait_for(state="visible", timeout=5000)
+            input_loc.evaluate("el => el.value = ''")
+            input_loc.fill(val)
+            input_loc.press("Tab")
+            self.page.wait_for_timeout(200)
+            
         self.apply_button.click()
