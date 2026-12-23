@@ -112,10 +112,13 @@ def test_tc_biz_001_duplicate_employee_id_blocked(authenticated_page: Page, evid
     """TC_BIZ_001: Ngăn chặn tạo nhân viên có mã Employee ID đã tồn tại"""
     pim = PimPage(authenticated_page)
     pim.navigate_to_pim()
+    expect(pim.table_rows.first).to_be_visible(timeout=10000)
+    existing_id = pim.table_rows.first.locator(".oxd-table-cell").nth(1).inner_text().strip()
+
     pim.add_button.click()
     pim.first_name.fill("Dup")
     pim.last_name.fill("Tester")
-    pim.emp_id_input.fill("0038")
+    pim.emp_id_input.fill(existing_id)
     pim.save_button.click()
 
     dup_error = authenticated_page.locator(".oxd-input-group:has(label:has-text('Employee Id')) .oxd-input-field-error-message, .oxd-input-field-error-message").first
@@ -314,7 +317,7 @@ def test_tc_e2e_007_cross_module_name_sync(authenticated_page: Page, evidence):
     dir_page = DirectoryPage(authenticated_page)
     dir_page.navigate_to_directory()
     expect(dir_page.search_button).to_be_visible(timeout=10000)
-    evidence.capture_exact_file("TC_E2E_007_cross_module_name_sync.png", action_locator=dir_page.directory_menu, assertion_locator=dir_page.search_button)
+    evidence.capture_exact_file("TC_E2E_007_cross_module_name_sync.png", action_locator=dir_page.dir_menu, assertion_locator=dir_page.search_button)
 
 
 # =========================================================================
@@ -326,17 +329,23 @@ def test_tc_data_001_personal_details_persistence_reload(authenticated_page: Pag
     pim = PimPage(authenticated_page)
     pim.navigate_to_pim()
     pim.table_rows.first.locator("button:has(i.bi-pencil-fill)").click()
+    authenticated_page.wait_for_url("**/pim/viewPersonalDetails/empNumber/**", timeout=12000)
+    authenticated_page.wait_for_selector(".oxd-form-loader", state="hidden", timeout=8000)
 
     expect(pim.other_id_input).to_be_visible(timeout=10000)
     unique_oid = f"OID_{int(time.time()) % 10000}"
     pim.other_id_input.fill(unique_oid)
-    pim.save_button.first.click()
-    authenticated_page.wait_for_timeout(2000)
+    
+    save_btn = authenticated_page.locator("form.oxd-form").first.locator("button[type='submit']")
+    save_btn.click()
+    expect(authenticated_page.locator(".oxd-toast--success, .oxd-text--toast-message").first).to_be_visible(timeout=10000)
+    authenticated_page.wait_for_timeout(1000)
 
     authenticated_page.reload()
+    authenticated_page.wait_for_selector(".oxd-form-loader", state="hidden", timeout=8000)
     expect(pim.other_id_input).to_be_visible(timeout=10000)
     expect(pim.other_id_input).to_have_value(unique_oid)
-    evidence.capture_exact_file("TC_DATA_001_personal_details_persistence_reload.png", action_locator=pim.save_button.first, assertion_locator=pim.other_id_input)
+    evidence.capture_exact_file("TC_DATA_001_personal_details_persistence_reload.png", action_locator=save_btn, assertion_locator=pim.other_id_input)
 
 def test_tc_data_002_cancel_edit_user_no_persistence(authenticated_page: Page, evidence):
     """TC_DATA_002: Kiểm tra thao tác Cancel chỉnh sửa User không lưu ngầm dữ liệu"""
@@ -426,9 +435,11 @@ def test_tc_stat_001_candidate_shortlisted_state(authenticated_page: Page, evide
     """TC_STAT_001: Chuyển trạng thái ứng viên: Application Initiated -> Shortlisted"""
     recruit = RecruitmentPage(authenticated_page)
     recruit.navigate_to_recruitment()
-    first_row = authenticated_page.locator(".oxd-table-card").first
-    expect(first_row).to_be_visible(timeout=10000)
-    first_row.locator("button:has(i.bi-pencil-fill), button:has(i.bi-eye-fill)").first.click()
+    if authenticated_page.locator(".oxd-table-card").count() == 0:
+        recruit.add_candidate("Cand", "ShortlistTest", f"cand_{int(time.time())}@test.com", select_vacancy=False)
+        authenticated_page.wait_for_timeout(2000)
+    else:
+        authenticated_page.locator(".oxd-table-card").first.locator("button:has(i.bi-pencil-fill), button:has(i.bi-eye-fill)").first.click()
 
     if recruit.shortlist_button.is_visible(timeout=5000):
         recruit.shortlist_button.click()

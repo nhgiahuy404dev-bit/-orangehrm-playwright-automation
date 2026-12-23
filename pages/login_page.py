@@ -12,8 +12,16 @@ class LoginPage(BasePage):
         self.required_labels = page.locator(".oxd-input-group__message")
 
     def navigate(self):
-        self.page.goto(self.URL)
-        self.username_input.wait_for(state="visible")
+        import time
+        for attempt in range(3):
+            try:
+                self.page.goto(self.URL, timeout=40000)
+                self.username_input.wait_for(state="visible", timeout=15000)
+                return
+            except Exception:
+                if attempt == 2:
+                    raise
+                self.page.wait_for_timeout(2000)
 
     def login(self, username, password):
         self.username_input.fill(username)

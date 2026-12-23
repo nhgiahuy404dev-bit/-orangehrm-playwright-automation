@@ -4,6 +4,7 @@ class DirectoryPage(BasePage):
     def __init__(self, page):
         super().__init__(page)
         self.dir_menu = page.get_by_role("link", name="Directory")
+        self.directory_menu = self.dir_menu
         self.search_name_input = page.locator(".oxd-autocomplete-text-input input")
         self.search_button = page.get_by_role("button", name="Search")
         self.job_title_select = page.locator(".oxd-select-text").first
