@@ -18,7 +18,7 @@ suites/test_orangehrm_e2e_full_suite.py::test_tc_pim_004_search_reset_filter[chr
 suites/test_orangehrm_e2e_full_suite.py::test_tc_leave_001_apply_success[chromium] FAILED
 suites/test_orangehrm_e2e_full_suite.py::test_tc_leave_002_my_leave_status_check[chromium] FAILED
 suites/test_orangehrm_e2e_full_suite.py::test_tc_leave_003_apply_validation_error[chromium] FAILED
-suites/test_orangehrm_e2e_full_suite.py::test_tc_recruit_001_add_candidate_success[chromium] FAILED
+suites/test_orangehrm_e2e_full_suite.py::test_tc_recruit_001_add_candidate_success[chromium] PASSED
 suites/test_orangehrm_e2e_full_suite.py::test_tc_recruit_002_shortlist_state_transition[chromium] PASSED
 suites/test_orangehrm_e2e_full_suite.py::test_tc_admin_001_search_system_users[chromium] PASSED
 suites/test_orangehrm_e2e_full_suite.py::test_tc_dir_001_search_employee_card[chromium] PASSED
@@ -27,7 +27,7 @@ suites/test_orangehrm_e2e_full_suite.py::test_tc_dir_001_search_employee_card[ch
 __________________ test_tc_leave_001_apply_success[chromium] __________________
 
 authenticated_page = <Page url='https://opensource-demo.orangehrmlive.com/web/index.php/leave/applyLeave'>
-evidence = <utils.visual_evidence.VisualEvidenceHelper object at 0x000002000DC26450>
+evidence = <utils.visual_evidence.VisualEvidenceHelper object at 0x000001E0FE8302F0>
 
     def test_tc_leave_001_apply_success(authenticated_page: Page, evidence):
         leave = LeavePage(authenticated_page)
@@ -36,7 +36,7 @@ evidence = <utils.visual_evidence.VisualEvidenceHelper object at 0x000002000DC26
 
 suites\test_orangehrm_e2e_full_suite.py:101: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-pages\leave_page.py:20: in apply_leave
+pages\leave_page.py:25: in apply_leave
     self.leave_type_dropdown.click()
 C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\sync_api\_generated.py:11021: in click
     self._sync(
@@ -49,8 +49,8 @@ C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_i
     return await self._connection.wrap_api_call(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = <playwright._impl._connection.Connection object at 0x000002000DC27E90>
-cb = <function Channel.send.<locals>.<lambda> at 0x000002000DC57D80>
+self = <playwright._impl._connection.Connection object at 0x000001E0FE80E240>
+cb = <function Channel.send.<locals>.<lambda> at 0x000001E0FE8A7C40>
 is_internal = False, title = None
 
     async def wrap_api_call(
@@ -88,13 +88,13 @@ E                 - done scrolling
 E                 - <div data-v-d5bfe35b="" class="oxd-form-loader">…</div> intercepts pointer events
 E               - retrying click action
 E                 - waiting 100ms
-E               - waiting for element to be visible, enabled and stable
-E               - element is visible, enabled and stable
-E               - scrolling into view if needed
-E               - done scrolling
-E               - <div data-v-d5bfe35b="" class="oxd-form-loader">…</div> intercepts pointer events
-E             - retrying click action
-E               - waiting 500ms
+E               5 × waiting for element to be visible, enabled and stable
+E                 - element is visible, enabled and stable
+E                 - scrolling into view if needed
+E                 - done scrolling
+E                 - <div data-v-d5bfe35b="" class="oxd-form-loader">…</div> intercepts pointer events
+E               - retrying click action
+E                 - waiting 500ms
 E               - waiting for element to be visible, enabled and stable
 E             - element was detached from the DOM, retrying
 
@@ -102,145 +102,37 @@ C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_i
 ______________ test_tc_leave_002_my_leave_status_check[chromium] ______________
 
 authenticated_page = <Page url='https://opensource-demo.orangehrmlive.com/web/index.php/leave/viewMyLeaveList'>
-evidence = <utils.visual_evidence.VisualEvidenceHelper object at 0x000002000DBE48C0>
+evidence = <utils.visual_evidence.VisualEvidenceHelper object at 0x000001E0FE80DC10>
 
     def test_tc_leave_002_my_leave_status_check(authenticated_page: Page, evidence):
         leave = LeavePage(authenticated_page)
         leave.leave_menu.click()
         leave.my_leave_tab.click()
     
-        records = authenticated_page.locator(".oxd-table-body .oxd-table-row")
->       expect(records.first).to_be_visible(timeout=10000)
+        # B\u1ea3ng My Leave c\xf3 th\u1ec3 c\xf3 b\u1ea3n ghi ho\u1eb7c 'No Records Found', c\u1ea3 2 \u0111\u1ec1u l\xe0 tr\u1ea1ng th\xe1i h\u1ee3p l\u1ec7
+        table_container = authenticated_page.locator(".oxd-table, text='No Records Found'").first
+>       expect(table_container).to_be_visible(timeout=10000)
 E       AssertionError: Locator expected to be visible
 E       Actual value: None
-E       Error: element(s) not found 
+E       Error: Unexpected token "=" while parsing css selector ".oxd-table, text='No Records Found'". Did you mean to CSS.escape it? 
 E       Call log:
-E         - Expect "to_be_visible" locator(".oxd-table-body .oxd-table-row").first with timeout 10000ms
-E         - waiting for locator(".oxd-table-body .oxd-table-row").first
-E       
-E       Aria snapshot:
-E       - complementary:
-E         - navigation "Sidepanel":
-E           - link "client brand banner":
-E             - /url: https://www.orangehrm.com/
-E             - img "client brand banner"
-E           - textbox "Search"
-E           - button "\uf284"
-E           - separator
-E           - list:
-E             - listitem:
-E               - link "Admin":
-E                 - /url: /web/index.php/admin/viewAdminModule
-E             - listitem:
-E               - link "PIM":
-E                 - /url: /web/index.php/pim/viewPimModule
-E             - listitem:
-E               - link "Leave":
-E                 - /url: /web/index.php/leave/viewLeaveModule
-E             - listitem:
-E               - link "Time":
-E                 - /url: /web/index.php/time/viewTimeModule
-E             - listitem:
-E               - link "Recruitment":
-E                 - /url: /web/index.php/recruitment/viewRecruitmentModule
-E             - listitem:
-E               - link "My Info":
-E                 - /url: /web/index.php/pim/viewMyDetails
-E             - listitem:
-E               - link "Performance":
-E                 - /url: /web/index.php/performance/viewPerformanceModule
-E             - listitem:
-E               - link "Dashboard":
-E                 - /url: /web/index.php/dashboard/index
-E             - listitem:
-E               - link "Directory":
-E                 - /url: /web/index.php/directory/viewDirectory
-E             - listitem:
-E               - link "Maintenance":
-E                 - /url: /web/index.php/maintenance/viewMaintenanceModule
-E             - listitem:
-E               - link "Claim":
-E                 - /url: /web/index.php/claim/viewClaimModule
-E                 - img
-E                 - text: Claim
-E             - listitem:
-E               - link "Buzz":
-E                 - /url: /web/index.php/buzz/viewBuzz
-E       - banner:
-E         - heading "Leave" [level=6]
-E         - link "Upgrade":
-E           - /url: https://orangehrm.com/open-source/upgrade-to-advanced
-E           - button "Upgrade"
-E         - list:
-E           - listitem:
-E             - img "profile picture"
-E             - paragraph: manda user
-E             - text: \uf229
-E         - navigation "Topbar Menu":
-E           - list:
-E             - listitem:
-E               - link "Apply":
-E                 - /url: "#"
-E             - listitem:
-E               - link "My Leave":
-E                 - /url: "#"
-E             - listitem: Entitlements \uf282
-E             - listitem: Reports \uf282
-E             - listitem: Configure \uf282
-E             - listitem:
-E               - link "Leave List":
-E                 - /url: "#"
-E             - listitem:
-E               - link "Assign Leave":
-E                 - /url: "#"
-E             - button "\uf64e"
-E       - heading "My Leave List" [level=5]
-E       - button "\uf235"
-E       - separator
-E       - text: From Date
-E       - textbox "yyyy-dd-mm": 2026-01-01
-E       - text: \uf1f6 To Date
-E       - textbox "yyyy-dd-mm": 2026-31-12
-E       - text: \uf1f6 Show Leave with Status* Select \uf229 Rejected \uf62a Cancelled \uf62a Pending Approval \uf62a Scheduled \uf62a Taken \uf62a Leave Type -- Select -- \uf229
-E       - separator
-E       - paragraph: "* Required"
-E       - button "Reset"
-E       - button "Search"
-E       - text: No Records Found
-E       - table:
-E         - rowgroup:
-E           - row "\uf26e Date Employee Name Leave Type Leave Balance (Days) Number of Days Status Comments Actions":
-E             - columnheader "\uf26e":
-E               - checkbox "\uf26e"
-E               - text: \uf26e
-E             - columnheader "Date"
-E             - columnheader "Employee Name"
-E             - columnheader "Leave Type"
-E             - columnheader "Leave Balance (Days)"
-E             - columnheader "Number of Days"
-E             - columnheader "Status"
-E             - columnheader "Comments"
-E             - columnheader "Actions"
-E         - rowgroup
-E       - paragraph: OrangeHRM OS 5.9.1
-E       - paragraph:
-E         - text: © 2005 - 2026
-E         - link "OrangeHRM, Inc":
-E           - /url: http://www.orangehrm.com
-E         - text: . All rights reserved.
+E         - Expect "to_be_visible" .oxd-table, text='No Records Found' >> nth=0 with timeout 10000ms
+E         - waiting for .oxd-table, text='No Records Found' >> nth=0
 
-suites\test_orangehrm_e2e_full_suite.py:122: AssertionError
+suites\test_orangehrm_e2e_full_suite.py:123: AssertionError
 _____________ test_tc_leave_003_apply_validation_error[chromium] ______________
 
 authenticated_page = <Page url='https://opensource-demo.orangehrmlive.com/web/index.php/leave/applyLeave'>
-evidence = <utils.visual_evidence.VisualEvidenceHelper object at 0x000002000DB69C40>
+evidence = <utils.visual_evidence.VisualEvidenceHelper object at 0x000001E0FE80CEC0>
 
     def test_tc_leave_003_apply_validation_error(authenticated_page: Page, evidence):
         leave = LeavePage(authenticated_page)
         leave.navigate_to_apply()
+        authenticated_page.wait_for_selector(".oxd-form-loader", state="hidden", timeout=12000)
+        leave.apply_button.wait_for(state="visible", timeout=10000)
 >       leave.apply_button.click()
 
-suites\test_orangehrm_e2e_full_suite.py:128: 
+suites\test_orangehrm_e2e_full_suite.py:131: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\sync_api\_generated.py:11021: in click
     self._sync(
@@ -253,8 +145,8 @@ C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_i
     return await self._connection.wrap_api_call(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = <playwright._impl._connection.Connection object at 0x000002000DB69820>
-cb = <function Channel.send.<locals>.<lambda> at 0x000002000DC5CEA0>
+self = <playwright._impl._connection.Connection object at 0x000001E0FE80DA30>
+cb = <function Channel.send.<locals>.<lambda> at 0x000001E0FE8A4540>
 is_internal = False, title = None
 
     async def wrap_api_call(
@@ -303,60 +195,6 @@ E               - waiting for element to be visible, enabled and stable
 E             - element was detached from the DOM, retrying
 
 C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_connection.py:636: TimeoutError
-_____________ test_tc_recruit_001_add_candidate_success[chromium] _____________
-
-authenticated_page = <Page url='https://opensource-demo.orangehrmlive.com/web/index.php/recruitment/addCandidate'>
-evidence = <utils.visual_evidence.VisualEvidenceHelper object at 0x000002000DD8D940>
-
-    def test_tc_recruit_001_add_candidate_success(authenticated_page: Page, evidence):
-        recruit = RecruitmentPage(authenticated_page)
-        recruit.navigate_to_recruitment()
-        unique_email = f"candidate_{int(time.time())}@example.com"
-        # \u0110i\u1ec1n form candidate c\u01a1 b\u1ea3n kh\xf4ng g\u1eafn vacancy \u0111\u1ed9ng \u0111\u1ec3 tr\xe1nh crash 500 server demo
-        recruit.add_candidate("Alice", "Applicant", unique_email, select_vacancy=False)
-    
-        # X\u1eed l\xfd t\u1ef1 \u0111\u1ed9ng reload n\u1ebfu g\u1eb7p l\u1ed7i 500 t\u1eeb demo server
-        error_500 = authenticated_page.locator("h1:has-text('This page isn’t working'), text='HTTP ERROR 500'")
->       if error_500.is_visible(timeout=3000):
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-suites\test_orangehrm_e2e_full_suite.py:147: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\sync_api\_generated.py:12657: in is_visible
-    self._sync(self._impl_obj.is_visible(timeout=to_milliseconds(timeout)))
-C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_locator.py:569: in is_visible
-    return await self._frame.is_visible(
-C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_frame.py:434: in is_visible
-    return await self._channel.send(
-C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_connection.py:78: in send
-    return await self._connection.wrap_api_call(
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-self = <playwright._impl._connection.Connection object at 0x000002000E1043B0>
-cb = <function Channel.send.<locals>.<lambda> at 0x000002000DC57060>
-is_internal = False, title = None
-
-    async def wrap_api_call(
-        self, cb: Callable[[], Any], is_internal: bool = False, title: str = None
-    ) -> Any:
-        if self._api_zone.get():
-            return await cb()
-        task = asyncio.current_task(self._loop)
-        parsed_st = _attach_api_call_information(
-            getattr(task, "__pw_stack__", None) or _capture_stack_trace(),
-            is_internal,
-            title,
-        )
-        self._api_zone.set(parsed_st)
-        try:
-            return await cb()
-        except Exception as error:
->           raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
-E           playwright._impl._errors.Error: Locator.is_visible: Unexpected token "=" while parsing css selector "h1:has-text('This page isn’t working'), text='HTTP ERROR 500'". Did you mean to CSS.escape it?
-E           Call log:
-E               - checking visibility of h1:has-text('This page isn’t working'), text='HTTP ERROR 500'
-
-C:\Users\ADMIN\.pyenv\pyenv-win\versions\3.12.10\Lib\site-packages\playwright\_impl\_connection.py:636: Error
 ---- generated xml file: D:\Workspace\AI_Agents\evidence\results_perf.xml -----
 =========================== short test summary info ===========================
 FAILED suites/test_orangehrm_e2e_full_suite.py::test_tc_leave_001_apply_success[chromium] - playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
@@ -378,16 +216,21 @@ Call log:
       - <div data-v-d5bfe35b="" class="oxd-form-loader">…</div> intercepts pointer events
     - retrying click action
       - waiting 100ms
-    - waiting for element to be visible, enabled and stable
-    - element is visible, enabled and stable
-    - scrolling into view if needed
-    - done scrolling
-    - <div data-v-d5bfe35b="" class="oxd-form-loader">…</div> intercepts pointer events
-  - retrying click action
-    - waiting 500ms
+    5 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div data-v-d5bfe35b="" class="oxd-form-loader">…</div> intercepts pointer events
+    - retrying click action
+      - waiting 500ms
     - waiting for element to be visible, enabled and stable
   - element was detached from the DOM, retrying
-FAILED suites/test_orangehrm_e2e_full_suite.py::test_tc_leave_002_my_leave_status_check[chromium] - AssertionError: Locator expected to be visible\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect "to_be_visible" locator(".oxd-table-body .oxd-table-row").first with timeout 10000ms\n  - waiting for locator(".oxd-table-body .oxd-table-row").first\n\nAria snapshot:\n- complementary:\n  - navigation "Sidepanel":\n    - link "client brand banner":\n      - /url: https://www.orangehrm.com/\n      - img "client brand banner"\n    - textbox "Search"\n    - button "\uf284"\n    - separator\n    - list:\n      - listitem:\n        - link "Admin":\n          - /url: /web/index.php/admin/viewAdminModule\n      - listitem:\n        - link "PIM":\n          - /url: /web/index.php/pim/viewPimModule\n      - listitem:\n        - link "Leave":\n          - /url: /web/index.php/leave/viewLeaveModule\n      - listitem:\n        - link "Time":\n          - /url: /web/index.php/time/viewTimeModule\n      - listitem:\n        - link "Recruitment":\n          - /url: /web/index.php/recruitment/viewRecruitmentModule\n      - listitem:\n        - link "My Info":\n          - /url: /web/index.php/pim/viewMyDetails\n      - listitem:\n        - link "Performance":\n          - /url: /web/index.php/performance/viewPerformanceModule\n      - listitem:\n        - link "Dashboard":\n          - /url: /web/index.php/dashboard/index\n      - listitem:\n        - link "Directory":\n          - /url: /web/index.php/directory/viewDirectory\n      - listitem:\n        - link "Maintenance":\n          - /url: /web/index.php/maintenance/viewMaintenanceModule\n      - listitem:\n        - link "Claim":\n          - /url: /web/index.php/claim/viewClaimModule\n          - img\n          - text: Claim\n      - listitem:\n        - link "Buzz":\n          - /url: /web/index.php/buzz/viewBuzz\n- banner:\n  - heading "Leave" [level=6]\n  - link "Upgrade":\n    - /url: https://orangehrm.com/open-source/upgrade-to-advanced\n    - button "Upgrade"\n  - list:\n    - listitem:\n      - img "profile picture"\n      - paragraph: manda user\n      - text: \uf229\n  - navigation "Topbar Menu":\n    - list:\n      - listitem:\n        - link "Apply":\n          - /url: "#"\n      - listitem:\n        - link "My Leave":\n          - /url: "#"\n      - listitem: Entitlements \uf282\n      - listitem: Reports \uf282\n      - listitem: Configure \uf282\n      - listitem:\n        - link "Leave List":\n          - /url: "#"\n      - listitem:\n        - link "Assign Leave":\n          - /url: "#"\n      - button "\uf64e"\n- heading "My Leave List" [level=5]\n- button "\uf235"\n- separator\n- text: From Date\n- textbox "yyyy-dd-mm": 2026-01-01\n- text: \uf1f6 To Date\n- textbox "yyyy-dd-mm": 2026-31-12\n- text: \uf1f6 Show Leave with Status* Select \uf229 Rejected \uf62a Cancelled \uf62a Pending Approval \uf62a Scheduled \uf62a Taken \uf62a Leave Type -- Select -- \uf229\n- separator\n- paragraph: "* Required"\n- button "Reset"\n- button "Search"\n- text: No Records Found\n- table:\n  - rowgroup:\n    - row "\uf26e Date Employee Name Leave Type Leave Balance (Days) Number of Days Status Comments Actions":\n      - columnheader "\uf26e":\n        - checkbox "\uf26e"\n        - text: \uf26e\n      - columnheader "Date"\n      - columnheader "Employee Name"\n      - columnheader "Leave Type"\n      - columnheader "Leave Balance (Days)"\n      - columnheader "Number of Days"\n      - columnheader "Status"\n      - columnheader "Comments"\n      - columnheader "Actions"\n  - rowgroup\n- paragraph: OrangeHRM OS 5.9.1\n- paragraph:\n  - text: \xa9 2005 - 2026\n  - link "OrangeHRM, Inc":\n    - /url: http://www.orangehrm.com\n  - text: . All rights reserved.
+FAILED suites/test_orangehrm_e2e_full_suite.py::test_tc_leave_002_my_leave_status_check[chromium] - AssertionError: Locator expected to be visible
+Actual value: None
+Error: Unexpected token "=" while parsing css selector ".oxd-table, text='No Records Found'". Did you mean to CSS.escape it? 
+Call log:
+  - Expect "to_be_visible" .oxd-table, text='No Records Found' >> nth=0 with timeout 10000ms
+  - waiting for .oxd-table, text='No Records Found' >> nth=0
 FAILED suites/test_orangehrm_e2e_full_suite.py::test_tc_leave_003_apply_validation_error[chromium] - playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
 Call log:
   - waiting for get_by_role("button", name="Apply")
@@ -416,7 +259,4 @@ Call log:
     - waiting 500ms
     - waiting for element to be visible, enabled and stable
   - element was detached from the DOM, retrying
-FAILED suites/test_orangehrm_e2e_full_suite.py::test_tc_recruit_001_add_candidate_success[chromium] - playwright._impl._errors.Error: Locator.is_visible: Unexpected token "=" while parsing css selector "h1:has-text('This page isn’t working'), text='HTTP ERROR 500'". Did you mean to CSS.escape it?
-Call log:
-    - checking visibility of h1:has-text('This page isn’t working'), text='HTTP ERROR 500'
-================== 4 failed, 11 passed in 280.09s (0:04:40) ===================
+================== 3 failed, 12 passed in 330.12s (0:05:30) ===================
