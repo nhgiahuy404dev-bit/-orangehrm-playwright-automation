@@ -4,7 +4,7 @@ import os
 import time
 import datetime
 
-TARGET_BRANCH = "feature/QA-MISSION-05-bizlogic-data-integrity-e2e"
+TARGET_BRANCH = "feature/saucedemo-intelligence-14tcs"
 WORKSPACE_DIR = r"D:\Workspace\AI_Agents"
 
 def run_cmd(cmd, description="", check=False):
@@ -27,7 +27,6 @@ def sync_git_branch():
     print(f"  [GIT SYNC] ĐỒNG BỘ MÃ NGUỒN VỀ NHÁNH MỤC TIÊU: {TARGET_BRANCH}")
     print("=" * 75)
     
-    # 1. Đảm bảo chuyển đúng vào thư mục D:\Workspace\AI_Agents
     if os.path.exists(WORKSPACE_DIR):
         try:
             os.chdir(WORKSPACE_DIR)
@@ -35,14 +34,9 @@ def sync_git_branch():
         except Exception as e:
             print(f"[CWD ERROR] Không thể chuyển thư mục: {e}")
 
-    # 2. git fetch origin
     run_cmd("git fetch origin", "1. Tải danh sách nhánh mới từ remote (git fetch origin)")
-    
-    # 3. git checkout và trỏ đúng tới branch cần làm
     run_cmd(f"git checkout {TARGET_BRANCH}", f"2. Chuyển sang nhánh {TARGET_BRANCH}")
     run_cmd(f"git checkout -B {TARGET_BRANCH} origin/{TARGET_BRANCH}", f"2b. Đảm bảo liên kết chuẩn origin/{TARGET_BRANCH}")
-    
-    # 4. git pull origin TARGET_BRANCH
     run_cmd(f"git pull origin {TARGET_BRANCH}", f"3. Kéo code mới nhất (git pull origin {TARGET_BRANCH})")
 
 def ensure_dependencies():
@@ -57,12 +51,11 @@ def ensure_dependencies():
     run_cmd(f"{sys.executable} -m playwright install chromium", "Cài đặt trình duyệt Chromium cho Playwright")
 
 def focus_browser_window():
-    """Tìm chính xác cửa sổ trình duyệt đang mở trang web AI Bado (https://ai.bado.vn)."""
+    """Tìm chính xác cửa sổ trình duyệt đang mở trang web AI Bado."""
     try:
         import pygetwindow as gw
         windows = gw.getAllWindows()
         
-        # 1. Ưu tiên số 1: Cửa sổ có chữ 'bado'
         for w in windows:
             title_lower = w.title.lower()
             if "bado" in title_lower:
@@ -71,7 +64,6 @@ def focus_browser_window():
                 print(f"[FOCUS] Đã kích hoạt cửa sổ Bado AI: {w.title}")
                 return True
                 
-        # 2. Ưu tiên số 2: Các trình duyệt web
         for w in windows:
             title_lower = w.title.lower()
             if any(k in title_lower for k in ["chrome", "edge", "brave", "firefox", "cốc cốc", "opera"]):
@@ -86,7 +78,7 @@ def focus_browser_window():
 
 def auto_send_to_chat():
     """Tự động chuyển sang Bado AI, click vào khung nhập liệu và dán gửi tin nhắn."""
-    notification_msg = "Đã chạy xong toàn bộ 10 Test Cases cốt lõi Mission 05 và đã đẩy bằng chứng lên GitHub! Mời Model 04 kiểm tra và phê duyệt PR."
+    notification_msg = "Đã chạy xong toàn bộ 14 Test Cases SauceDemo và đã đẩy bằng chứng lên GitHub! Mời Model 04 kiểm tra và phê duyệt PR."
     print("\n" + "=" * 75)
     print("  [AUTO CHAT BRIDGE] ĐANG TỰ ĐỘNG GỬI THÔNG BÁO VÀO BADO AI...")
     print("=" * 75)
@@ -134,8 +126,8 @@ def run_e2e_tests_and_sync():
 
     start_time = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     print("\n" + "=" * 75)
-    print("  ORANGEHRM REAL BROWSER PLAYWRIGHT TEST EXECUTION & AUTO SYNC BRIDGE")
-    print("  MISSION 05: TOP 10 CORE TEST CASES (BUSINESS LOGIC, DATA INTEGRITY & E2E)")
+    print("  SAUCEDEMO REAL BROWSER PLAYWRIGHT TEST EXECUTION & AUTO SYNC BRIDGE")
+    print("  MISSION: 14 APPROVED EXPLORATORY & INTELLIGENCE TEST CASES")
     print(f"  Start Time: {start_time}")
     print(f"  Target Branch: {TARGET_BRANCH}")
     print("=" * 75)
@@ -145,15 +137,13 @@ def run_e2e_tests_and_sync():
     log_path = os.path.join(evidence_dir, "latest_terminal_log.txt")
     run_log_path = os.path.join(evidence_dir, "run_result.log")
     
-    test_file = "suites/test_orangehrm_mission05_suite.py"
-    if not os.path.exists(test_file):
-        test_file = "suites/test_orangehrm_e2e_full_suite.py"
+    test_file = "suites/test_saucedemo_intelligence_suite.py"
         
     pytest_cmd = [
         sys.executable, "-m", "pytest",
         test_file,
         "-v", "-s",
-        "--junitxml=evidence/results_perf.xml"
+        "--junitxml=evidence/results_saucedemo.xml"
     ]
     
     print(f"\n[INFO] Khởi chạy Playwright test: {' '.join(pytest_cmd)}")
