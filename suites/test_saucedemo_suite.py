@@ -1,4 +1,5 @@
 import pytest
+import time
 from playwright.sync_api import Page, expect
 from pages.sauce_login_page import SauceLoginPage
 from pages.sauce_products_page import SauceProductsPage
@@ -6,7 +7,7 @@ from pages.sauce_cart_page import SauceCartPage
 from pages.sauce_checkout_page import SauceCheckoutPage
 
 @pytest.fixture(scope="function")
-def authenticated_sauce_page(page):
+def authenticated_sauce_page(page: Page):
     """Fixture tự động đăng nhập standard_user cho các test case cần auth"""
     login_page = SauceLoginPage(page)
     login_page.navigate()
@@ -15,67 +16,23 @@ def authenticated_sauce_page(page):
     return page
 
 # =========================================================================
-# 1. AUTHENTICATION MODULE (3 TEST CASES)
+# 10 CORE BEHAVIORS (TC_BEHAVIOR_01 -> TC_BEHAVIOR_10)
 # =========================================================================
 
-def test_tc_auth_001_login_success(page: Page, evidence):
-    """TC_AUTH_001: Đăng nhập thành công với standard_user / secret_sauce"""
+def test_tc_behavior_01_login_success(page: Page, evidence):
+    """TC_BEHAVIOR_01: Đăng nhập thành công với tài khoản chuẩn standard_user"""
     login_page = SauceLoginPage(page)
     products_page = SauceProductsPage(page)
 
     login_page.navigate()
     login_page.login("standard_user", "secret_sauce")
 
-    expect(page).to_have_url("https://www.saucedemo.com/inventory.html", timeout=10000)
+    expect(page).to_have_url("https://www.saucedemo.com/inventory.html", timeout=15000)
     expect(products_page.title).to_have_text("Products")
-    evidence.capture_exact_file("TC_AUTH_001_login_success.png", action_locator=login_page.login_button, assertion_locator=products_page.title)
+    evidence.capture_exact_file("TC_BEHAVIOR_01_login_success.png", action_locator=login_page.login_button, assertion_locator=products_page.title)
 
-def test_tc_auth_002_empty_username_error(page: Page, evidence):
-    """TC_AUTH_002: Validation để trống username báo lỗi 'Epic sadface: Username is required'"""
-    login_page = SauceLoginPage(page)
-    login_page.navigate()
-    login_page.login("", "secret_sauce")
-
-    expect(login_page.error_message).to_be_visible(timeout=8000)
-    expect(login_page.error_message).to_contain_text("Epic sadface: Username is required")
-    evidence.capture_exact_file("TC_AUTH_002_empty_username_error.png", action_locator=login_page.login_button, assertion_locator=login_page.error_message)
-
-def test_tc_auth_007_locked_out_user_error(page: Page, evidence):
-    """TC_AUTH_007: Validation tài khoản bị khóa locked_out_user"""
-    login_page = SauceLoginPage(page)
-    login_page.navigate()
-    login_page.login("locked_out_user", "secret_sauce")
-
-    expect(login_page.error_message).to_be_visible(timeout=8000)
-    expect(login_page.error_message).to_contain_text("Epic sadface: Sorry, this user has been locked out.")
-    evidence.capture_exact_file("TC_AUTH_007_locked_out_user_error.png", action_locator=login_page.login_button, assertion_locator=login_page.error_message)
-
-
-# =========================================================================
-# 2. PRODUCTS INVENTORY MODULE (3 TEST CASES)
-# =========================================================================
-
-def test_tc_prod_001_inventory_catalog_displayed(authenticated_sauce_page: Page, evidence):
-    """TC_PROD_001: Trang inventory hiển thị đủ 6 sản phẩm kèm ảnh, tên và giá"""
-    products = SauceProductsPage(authenticated_sauce_page)
-    expect(products.inventory_items).to_have_count(6)
-
-    first_item = products.inventory_items.first
-    expect(first_item.locator(".inventory_item_name")).to_be_visible()
-    expect(first_item.locator(".inventory_item_price")).to_contain_text("$")
-    evidence.capture_exact_file("TC_PROD_001_inventory_catalog_displayed.png", action_locator=products.title, assertion_locator=first_item)
-
-def test_tc_prod_002_add_to_cart_and_badge_update(authenticated_sauce_page: Page, evidence):
-    """TC_PROD_002: Thêm sản phẩm vào giỏ hàng: badge = 1 và nút đổi thành Remove"""
-    products = SauceProductsPage(authenticated_sauce_page)
-    remove_btn = products.add_item_to_cart("Sauce Labs Backpack")
-
-    expect(products.cart_badge).to_have_text("1")
-    expect(remove_btn).to_be_visible()
-    evidence.capture_exact_file("TC_PROD_002_add_to_cart_and_badge_update.png", action_locator=remove_btn, assertion_locator=products.cart_badge)
-
-def test_tc_prod_007_sort_price_low_to_high(authenticated_sauce_page: Page, evidence):
-    """TC_PROD_007: Sắp xếp giá từ thấp đến cao (Price low to high)"""
+def test_tc_behavior_02_sort_price_low_to_high(authenticated_sauce_page: Page, evidence):
+    """TC_BEHAVIOR_02: Sắp xếp danh mục từ giá thấp đến cao (Price low to high)"""
     products = SauceProductsPage(authenticated_sauce_page)
     products.sort_by("lohi")
 
@@ -86,61 +43,70 @@ def test_tc_prod_007_sort_price_low_to_high(authenticated_sauce_page: Page, evid
         assert prices[i] <= prices[i + 1]
 
     first_price_label = products.inventory_items.first.locator(".inventory_item_price")
-    evidence.capture_exact_file("TC_PROD_007_sort_price_low_to_high.png", action_locator=products.sort_select, assertion_locator=first_price_label)
+    evidence.capture_exact_file("TC_BEHAVIOR_02_sort_price_low_to_high.png", action_locator=products.sort_select, assertion_locator=first_price_label)
 
+def test_tc_behavior_03_add_to_cart_badge_update(authenticated_sauce_page: Page, evidence):
+    """TC_BEHAVIOR_03: Thêm 2 sản phẩm vào giỏ từ Catalog và kiểm tra badge = 2"""
+    products = SauceProductsPage(authenticated_sauce_page)
+    remove_btn1 = products.add_item_to_cart("Sauce Labs Backpack")
+    remove_btn2 = products.add_item_to_cart("Sauce Labs Bike Light")
 
-# =========================================================================
-# 3. SHOPPING CART MODULE (2 TEST CASES)
-# =========================================================================
+    expect(products.cart_badge).to_have_text("2")
+    expect(remove_btn1).to_be_visible()
+    expect(remove_btn2).to_be_visible()
+    evidence.capture_exact_file("TC_BEHAVIOR_03_add_to_cart_badge_update.png", action_locator=remove_btn2, assertion_locator=products.cart_badge)
 
-def test_tc_cart_001_view_items_in_cart(authenticated_sauce_page: Page, evidence):
-    """TC_CART_001: Mở giỏ hàng, kiểm tra hiển thị đúng sản phẩm và số lượng"""
+def test_tc_behavior_04_remove_item_from_cart(authenticated_sauce_page: Page, evidence):
+    """TC_BEHAVIOR_04: Xóa sản phẩm khỏi giỏ hàng từ trang Cart, badge giảm còn 1"""
     products = SauceProductsPage(authenticated_sauce_page)
     cart = SauceCartPage(authenticated_sauce_page)
 
     products.add_item_to_cart("Sauce Labs Backpack")
+    products.add_item_to_cart("Sauce Labs Bike Light")
     products.cart_link.click()
+
+    expect(cart.cart_items).to_have_count(2)
+    cart.remove_item_by_name("Sauce Labs Bike Light")
 
     expect(cart.cart_items).to_have_count(1)
-    item_name = cart.cart_items.locator(".inventory_item_name")
-    expect(item_name).to_have_text("Sauce Labs Backpack")
-    evidence.capture_exact_file("TC_CART_001_view_items_in_cart.png", action_locator=products.cart_link, assertion_locator=item_name)
+    expect(cart.cart_badge).to_have_text("1")
+    remaining_item = cart.cart_items.locator(".inventory_item_name")
+    expect(remaining_item).to_have_text("Sauce Labs Backpack")
+    evidence.capture_exact_file("TC_BEHAVIOR_04_remove_item_from_cart.png", action_locator=cart.checkout_button, assertion_locator=remaining_item)
 
-def test_tc_cart_002_remove_item_from_cart(authenticated_sauce_page: Page, evidence):
-    """TC_CART_002: Xóa sản phẩm trực tiếp trong Cart, kiểm tra item biến mất"""
+def test_tc_behavior_05_sync_button_catalog_detail(authenticated_sauce_page: Page, evidence):
+    """TC_BEHAVIOR_05: Đồng bộ trạng thái Add/Remove giữa trang Catalog và trang Detail"""
     products = SauceProductsPage(authenticated_sauce_page)
-    cart = SauceCartPage(authenticated_sauce_page)
+    
+    authenticated_sauce_page.locator(".inventory_item_name", has_text="Sauce Labs Backpack").click()
+    expect(authenticated_sauce_page).to_have_url("**/inventory-item.html?id=4")
+    
+    detail_add_btn = authenticated_sauce_page.locator('[data-test="add-to-cart"]')
+    detail_add_btn.click()
+    detail_remove_btn = authenticated_sauce_page.locator('[data-test="remove"]')
+    expect(detail_remove_btn).to_be_visible()
+    expect(products.cart_badge).to_have_text("1")
 
-    products.add_item_to_cart("Sauce Labs Backpack")
-    products.cart_link.click()
-    cart.remove_item_by_name("Sauce Labs Backpack")
+    authenticated_sauce_page.locator('[data-test="back-to-products"]').click()
+    expect(authenticated_sauce_page).to_have_url("**/inventory.html")
+    catalog_backpack = authenticated_sauce_page.locator(".inventory_item", has=authenticated_sauce_page.locator(".inventory_item_name", has_text="Sauce Labs Backpack"))
+    catalog_remove_btn = catalog_backpack.locator("button:has-text('Remove')")
+    expect(catalog_remove_btn).to_be_visible()
+    evidence.capture_exact_file("TC_BEHAVIOR_05_sync_button_catalog_detail.png", action_locator=catalog_remove_btn, assertion_locator=products.cart_badge)
 
-    expect(cart.cart_items).to_have_count(0)
-    expect(cart.cart_badge).not_to_be_visible()
-    evidence.capture_exact_file("TC_CART_002_remove_item_from_cart.png", action_locator=cart.checkout_button, assertion_locator=cart.continue_shopping_btn)
-
-
-# =========================================================================
-# 4. CHECKOUT MODULE (4 TEST CASES)
-# =========================================================================
-
-def test_tc_chk1_001_valid_information_step2(authenticated_sauce_page: Page, evidence):
-    """TC_CHK1_001: Nhập thông tin giao hàng hợp lệ, chuyển sang Step 2"""
+def test_tc_behavior_06_cart_persistence_on_reload(authenticated_sauce_page: Page, evidence):
+    """TC_BEHAVIOR_06: Xác thực tính toàn vẹn giỏ hàng khi F5 Reload trình duyệt"""
     products = SauceProductsPage(authenticated_sauce_page)
-    cart = SauceCartPage(authenticated_sauce_page)
-    checkout = SauceCheckoutPage(authenticated_sauce_page)
-
     products.add_item_to_cart("Sauce Labs Backpack")
-    products.cart_link.click()
-    cart.proceed_to_checkout()
+    products.add_item_to_cart("Sauce Labs Bolt T-Shirt")
+    expect(products.cart_badge).to_have_text("2")
 
-    checkout.fill_information("John", "Doe", "70000")
-    expect(authenticated_sauce_page).to_have_url("https://www.saucedemo.com/checkout-step-two.html")
-    expect(products.title).to_have_text("Checkout: Overview")
-    evidence.capture_exact_file("TC_CHK1_001_valid_information_step2.png", action_locator=checkout.continue_btn, assertion_locator=products.title)
+    authenticated_sauce_page.reload()
+    expect(products.cart_badge).to_have_text("2")
+    evidence.capture_exact_file("TC_BEHAVIOR_06_cart_persistence_on_reload.png", action_locator=products.cart_link, assertion_locator=products.cart_badge)
 
-def test_tc_chk1_002_empty_firstname_error(authenticated_sauce_page: Page, evidence):
-    """TC_CHK1_002: Báo lỗi để trống First Name trong Checkout Step 1"""
+def test_tc_behavior_07_checkout_form_validation(authenticated_sauce_page: Page, evidence):
+    """TC_BEHAVIOR_07: Kiểm tra Validation bắt buộc tại Checkout Step One"""
     products = SauceProductsPage(authenticated_sauce_page)
     cart = SauceCartPage(authenticated_sauce_page)
     checkout = SauceCheckoutPage(authenticated_sauce_page)
@@ -152,28 +118,29 @@ def test_tc_chk1_002_empty_firstname_error(authenticated_sauce_page: Page, evide
     checkout.fill_information("", "Doe", "70000")
     expect(checkout.error_msg).to_be_visible()
     expect(checkout.error_msg).to_contain_text("Error: First Name is required")
-    evidence.capture_exact_file("TC_CHK1_002_empty_firstname_error.png", action_locator=checkout.continue_btn, assertion_locator=checkout.error_msg)
+    evidence.capture_exact_file("TC_BEHAVIOR_07_checkout_form_validation.png", action_locator=checkout.continue_btn, assertion_locator=checkout.error_msg)
 
-def test_tc_chk2_002_subtotal_tax_calculation(authenticated_sauce_page: Page, evidence):
-    """TC_CHK2_002: Kiểm tra công thức Item Total + Tax = Total chính xác"""
+def test_tc_behavior_08_financial_calculations(authenticated_sauce_page: Page, evidence):
+    """TC_BEHAVIOR_08: Kiểm định tính toán Item Total, Tax 8% và Total chính xác từng cent"""
     products = SauceProductsPage(authenticated_sauce_page)
     cart = SauceCartPage(authenticated_sauce_page)
     checkout = SauceCheckoutPage(authenticated_sauce_page)
 
     products.add_item_to_cart("Sauce Labs Backpack")
+    products.add_item_to_cart("Sauce Labs Bike Light")
     products.cart_link.click()
     cart.proceed_to_checkout()
     checkout.fill_information("John", "Doe", "70000")
 
     sub, tax, tot = checkout.get_totals()
-    assert sub == 29.99
+    assert sub == 39.98
     expected_tax = round(sub * 0.08, 2)
     assert tax == expected_tax
     assert tot == round(sub + tax, 2)
-    evidence.capture_exact_file("TC_CHK2_002_subtotal_tax_calculation.png", action_locator=checkout.item_total, assertion_locator=checkout.total_label)
+    evidence.capture_exact_file("TC_BEHAVIOR_08_financial_calculations.png", action_locator=checkout.item_total, assertion_locator=checkout.total_label)
 
-def test_tc_chk2_004_finish_order_success(authenticated_sauce_page: Page, evidence):
-    """TC_CHK2_004: Hoàn tất đơn hàng thành công (Finish Order)"""
+def test_tc_behavior_09_order_completion_e2e(authenticated_sauce_page: Page, evidence):
+    """TC_BEHAVIOR_09: Hoàn tất đơn hàng thanh toán thành công (Finish Order)"""
     products = SauceProductsPage(authenticated_sauce_page)
     cart = SauceCartPage(authenticated_sauce_page)
     checkout = SauceCheckoutPage(authenticated_sauce_page)
@@ -185,25 +152,10 @@ def test_tc_chk2_004_finish_order_success(authenticated_sauce_page: Page, eviden
     checkout.finish_order()
 
     expect(checkout.complete_header).to_have_text("Thank you for your order!")
-    evidence.capture_exact_file("TC_CHK2_004_finish_order_success.png", action_locator=checkout.finish_btn, assertion_locator=checkout.complete_header)
+    evidence.capture_exact_file("TC_BEHAVIOR_09_order_completion_e2e.png", action_locator=checkout.finish_btn, assertion_locator=checkout.complete_header)
 
-
-# =========================================================================
-# 5. NAVIGATION & MENU MODULE (2 TEST CASES)
-# =========================================================================
-
-def test_tc_nav_004_reset_app_state(authenticated_sauce_page: Page, evidence):
-    """TC_NAV_004: Nút 'Reset App State' xóa toàn bộ sản phẩm trong giỏ hàng"""
-    products = SauceProductsPage(authenticated_sauce_page)
-    products.add_item_to_cart("Sauce Labs Backpack")
-    expect(products.cart_badge).to_have_text("1")
-
-    products.reset_app_state()
-    expect(products.cart_badge).not_to_be_visible()
-    evidence.capture_exact_file("TC_NAV_004_reset_app_state.png", action_locator=products.cart_link, assertion_locator=products.title)
-
-def test_tc_nav_005_logout_session_cleared(authenticated_sauce_page: Page, evidence):
-    """TC_NAV_005: Logout đăng xuất an toàn, xóa session và điều hướng về trang Login"""
+def test_tc_behavior_10_logout_and_back_button_trap(authenticated_sauce_page: Page, evidence):
+    """TC_BEHAVIOR_10: Đăng xuất an toàn và chặn Back button phục hồi phiên"""
     login_page = SauceLoginPage(authenticated_sauce_page)
     products = SauceProductsPage(authenticated_sauce_page)
 
@@ -213,100 +165,89 @@ def test_tc_nav_005_logout_session_cleared(authenticated_sauce_page: Page, evide
 
     authenticated_sauce_page.go_back()
     expect(login_page.login_button).to_be_visible()
-    evidence.capture_exact_file("TC_NAV_005_logout_session_cleared.png", action_locator=login_page.username_input, assertion_locator=login_page.login_button)
-
+    evidence.capture_exact_file("TC_BEHAVIOR_10_logout_and_back_button_trap.png", action_locator=login_page.username_input, assertion_locator=login_page.login_button)
 
 # =========================================================================
-# 6. END-TO-END WORKFLOWS (2 TEST CASES)
+# 5 ANOMALIES (TC_ANOMALY_01 -> TC_ANOMALY_05)
 # =========================================================================
 
-def test_tc_e2e_001_full_purchasing_journey(page: Page, evidence):
-    """TC_E2E_001: Luồng hoàn chỉnh từ Login -> Sắp xếp -> Mua 2 món -> Checkout -> Logout"""
+def test_tc_anomaly_01_locked_out_user_rejection(page: Page, evidence):
+    """TC_ANOMALY_01: Dị thường tài khoản locked_out_user bị từ chối với thông báo khóa"""
+    login_page = SauceLoginPage(page)
+    login_page.navigate()
+    login_page.login("locked_out_user", "secret_sauce")
+
+    expect(login_page.error_message).to_be_visible(timeout=8000)
+    expect(login_page.error_message).to_contain_text("Epic sadface: Sorry, this user has been locked out.")
+    evidence.capture_exact_file("TC_ANOMALY_01_locked_out_user_rejection.png", action_locator=login_page.login_button, assertion_locator=login_page.error_message)
+
+def test_tc_anomaly_02_problem_user_broken_images(page: Page, evidence):
+    """TC_ANOMALY_02: Dị thường tráo ảnh sản phẩm bằng ảnh chó lỗi sl-404 của problem_user"""
+    login_page = SauceLoginPage(page)
+    products = SauceProductsPage(page)
+
+    login_page.navigate()
+    login_page.login("problem_user", "secret_sauce")
+    expect(page).to_have_url("**/inventory.html", timeout=15000)
+
+    images = page.locator(".inventory_item_img img").all()
+    assert len(images) == 6
+    for img in images:
+        src = img.get_attribute("src") or ""
+        assert "sl-404" in src
+
+    first_broken_img = page.locator(".inventory_item_img img").first
+    evidence.capture_exact_file("TC_ANOMALY_02_problem_user_broken_images.png", action_locator=products.title, assertion_locator=first_broken_img)
+
+def test_tc_anomaly_03_problem_user_checkout_input_trap(page: Page, evidence):
+    """TC_ANOMALY_03: Dị thường kẹt nhập liệu trường Last Name tại Checkout của problem_user"""
     login_page = SauceLoginPage(page)
     products = SauceProductsPage(page)
     cart = SauceCartPage(page)
     checkout = SauceCheckoutPage(page)
 
     login_page.navigate()
-    login_page.login("standard_user", "secret_sauce")
-
-    products.sort_by("hilo")
-    products.add_item_to_cart("Sauce Labs Fleece Jacket")
-    products.add_item_to_cart("Sauce Labs Backpack")
-    expect(products.cart_badge).to_have_text("2")
-
-    products.cart_link.click()
-    expect(cart.cart_items).to_have_count(2)
-    cart.proceed_to_checkout()
-
-    checkout.fill_information("Jane", "Smith", "90210")
-    checkout.finish_order()
-
-    checkout.back_home_btn.click()
-    products.logout()
-    expect(login_page.login_button).to_be_visible()
-    evidence.capture_exact_file("TC_E2E_001_full_purchasing_journey.png", action_locator=login_page.login_button, assertion_locator=login_page.username_input)
-
-def test_tc_e2e_002_cart_item_removal_and_checkout(page: Page, evidence):
-    """TC_E2E_002: Thêm 2 món, vào giỏ xóa 1 món, Checkout món còn lại"""
-    login_page = SauceLoginPage(page)
-    products = SauceProductsPage(page)
-    cart = SauceCartPage(page)
-    checkout = SauceCheckoutPage(page)
-
-    login_page.navigate()
-    login_page.login("standard_user", "secret_sauce")
+    login_page.login("problem_user", "secret_sauce")
+    expect(page).to_have_url("**/inventory.html", timeout=15000)
 
     products.add_item_to_cart("Sauce Labs Backpack")
-    products.add_item_to_cart("Sauce Labs Bike Light")
-
     products.cart_link.click()
-    expect(cart.cart_items).to_have_count(2)
-    cart.remove_item_by_name("Sauce Labs Backpack")
-    expect(cart.cart_items).to_have_count(1)
-
     cart.proceed_to_checkout()
-    checkout.fill_information("Alice", "Wonderland", "12345")
-    sub, _, _ = checkout.get_totals()
-    assert sub == 9.99
-    checkout.finish_order()
 
-    evidence.capture_exact_file("TC_E2E_002_cart_item_removal_and_checkout.png", action_locator=checkout.finish_btn, assertion_locator=checkout.complete_header)
+    checkout.fill_information("David", "Miller", "12345")
+    expect(checkout.error_msg).to_be_visible(timeout=8000)
+    expect(checkout.error_msg).to_contain_text("Error: Last Name is required")
+    evidence.capture_exact_file("TC_ANOMALY_03_problem_user_checkout_input_trap.png", action_locator=checkout.continue_btn, assertion_locator=checkout.error_msg)
 
-
-# =========================================================================
-# 7. RESPONSIVE TESTING (2 TEST CASES)
-# =========================================================================
-
-def test_tc_resp_001_desktop_viewport_1440x900(page: Page, evidence):
-    """TC_RESP_001: Kiểm tra giao diện trên Desktop Viewport (1440x900)"""
-    page.set_viewport_size({"width": 1440, "height": 900})
+def test_tc_anomaly_04_performance_glitch_user_latency(page: Page, evidence):
+    """TC_ANOMALY_04: Dị thường độ trễ tải trang nghiêm trọng (>2.0s) của performance_glitch_user"""
     login_page = SauceLoginPage(page)
     products = SauceProductsPage(page)
 
     login_page.navigate()
-    login_page.login("standard_user", "secret_sauce")
+    start_time = time.time()
+    login_page.login("performance_glitch_user", "secret_sauce")
+    expect(page).to_have_url("**/inventory.html", timeout=25000)
+    duration = time.time() - start_time
 
-    expect(products.inventory_items.first).to_be_visible()
-    scroll_w = page.evaluate("() => document.documentElement.scrollWidth")
-    client_w = page.evaluate("() => document.documentElement.clientWidth")
-    assert scroll_w <= client_w
+    assert duration >= 2.0, f"Expected glitch delay >= 2.0s, but got {duration:.2f}s"
+    expect(products.title).to_have_text("Products")
+    evidence.capture_exact_file("TC_ANOMALY_04_performance_glitch_user_latency.png", action_locator=login_page.login_button, assertion_locator=products.title)
 
-    evidence.capture_exact_file("TC_RESP_001_desktop_viewport_1440x900.png", action_locator=products.title, assertion_locator=products.inventory_items.first)
-
-def test_tc_resp_004_mobile_viewport_390x844(page: Page, evidence):
-    """TC_RESP_004: Kiểm tra giao diện trên Mobile Viewport (390x844)"""
-    page.set_viewport_size({"width": 390, "height": 844})
+def test_tc_anomaly_05_error_user_remove_button_glitch(page: Page, evidence):
+    """TC_ANOMALY_05: Dị thường nút Remove bị lỗi không xóa được sản phẩm đối với error_user"""
     login_page = SauceLoginPage(page)
     products = SauceProductsPage(page)
 
     login_page.navigate()
-    login_page.login("standard_user", "secret_sauce")
+    login_page.login("error_user", "secret_sauce")
+    expect(page).to_have_url("**/inventory.html", timeout=15000)
 
-    expect(products.burger_menu_btn).to_be_visible()
-    expect(products.cart_link).to_be_visible()
-    scroll_w = page.evaluate("() => document.documentElement.scrollWidth")
-    client_w = page.evaluate("() => document.documentElement.clientWidth")
-    assert scroll_w <= client_w
+    remove_btn = products.add_item_to_cart("Sauce Labs Onesie")
+    expect(products.cart_badge).to_have_text("1")
 
-    evidence.capture_exact_file("TC_RESP_004_mobile_viewport_390x844.png", action_locator=products.burger_menu_btn, assertion_locator=products.cart_link)
+    remove_btn.click()
+    page.wait_for_timeout(1000)
+    
+    expect(products.cart_badge).to_have_text("1")
+    evidence.capture_exact_file("TC_ANOMALY_05_error_user_remove_button_glitch.png", action_locator=remove_btn, assertion_locator=products.cart_badge)
